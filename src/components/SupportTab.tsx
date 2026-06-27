@@ -1,0 +1,226 @@
+import React, { useState, useEffect } from "react";
+import { Phone, Users, Shield, Trash2, Plus, AlertCircle, MessageCircle } from "lucide-react";
+import { motion, AnimatePresence } from "motion/react";
+import { useTranslation } from "react-i18next";
+import { db, subscribe } from "../utils/db";
+import { SupportContact } from "../types";
+
+export default function SupportTab() {
+  const { t } = useTranslation();
+  const [contacts, setContacts] = useState<SupportContact[]>([]);
+  const [name, setName] = useState<string>("");
+  const [phone, setPhone] = useState<string>("");
+  const [relationship, setRelationship] = useState<string>("Best Friend");
+  const [showAddForm, setShowAddForm] = useState<boolean>(false);
+
+  useEffect(() => {
+    setContacts(db.getContacts());
+    return subscribe("contacts", () => {
+      setContacts(db.getContacts());
+    });
+  }, []);
+
+  const handleAdd = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!name.trim() || !phone.trim()) return;
+
+    if (contacts.length >= 3) {
+      alert(t("To preserve direct focus during a crisis, you can save up to 3 trusted contacts in your local Support Circle.", "To preserve direct focus during a crisis, you can save up to 3 trusted contacts in your local Support Circle."));
+      return;
+    }
+
+    db.saveContact({
+      name: name.trim(),
+      phone: phone.trim(),
+      relationship,
+    });
+
+    setName("");
+    setPhone("");
+    setRelationship("Best Friend");
+    setShowAddForm(false);
+  };
+
+  const handleDelete = (id: string) => {
+    if (confirm(t("Are you sure you want to remove this contact from your Support Circle?", "Are you sure you want to remove this contact from your Support Circle?"))) {
+      db.deleteContact(id);
+    }
+  };
+
+  return (
+    <div className="max-w-4xl mx-auto space-y-8" id="support-tab-container">
+      {/* Header card */}
+      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 text-white flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden">
+        <div className="space-y-2 text-center md:text-left">
+          <div className="flex items-center justify-center md:justify-start gap-2 text-indigo-400">
+            <Users className="w-5 h-5" />
+            <h1 className="text-xl font-bold">{t("Local Support Circle", "Local Support Circle")}</h1>
+          </div>
+          <h2 className="text-2xl font-bold tracking-tight">{t("Your Accountability Lifelines", "Your Accountability Lifelines")}</h2>
+          <p className="text-slate-400 text-sm max-w-lg leading-relaxed">
+            {t("When you're about to check an ex's profile, reaching out to a friend is the fastest way to shatter the obsessive loop. Save up to 3 trusted lifelines.", "When you're about to check an ex's profile, reaching out to a friend is the fastest way to shatter the obsessive loop. Save up to 3 trusted lifelines.")}
+          </p>
+        </div>
+
+        {contacts.length < 3 ? (
+          <button
+            onClick={() => setShowAddForm(!showAddForm)}
+            className="px-5 py-3 bg-indigo-500 hover:bg-indigo-600 text-white rounded-xl text-xs font-bold shadow-lg shadow-indigo-500/20 transition-all cursor-pointer shrink-0"
+          >
+            {showAddForm ? t("Cancel Contact", "Cancel Contact") : t("Add Accountability Lifeline", "Add Accountability Lifeline")}
+          </button>
+        ) : (
+          <div className="bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs px-4 py-3 rounded-xl font-medium max-w-[200px] text-center">
+            {t("✨ Support Circle Full! (3 of 3)", "✨ Support Circle Full! (3 of 3)")}
+          </div>
+        )}
+      </div>
+
+      {/* Add Form */}
+      <AnimatePresence>
+        {showAddForm && contacts.length < 3 && (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.95 }}
+            className="bg-slate-900 border border-slate-800 rounded-2xl p-5 text-white"
+          >
+            <form onSubmit={handleAdd} className="space-y-4">
+              <h3 className="text-sm font-semibold text-indigo-300">{t("Add Trusted Accountability Partner", "Add Trusted Accountability Partner")}</h3>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                  <label className="block text-xs text-slate-400 font-medium mb-1">{t("Full Name / Tag", "Full Name / Tag")}</label>
+                  <input
+                    type="text"
+                    required
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder={t("e.g. Sarah J. (Best Friend)", "e.g. Sarah J. (Best Friend)")}
+                    className="w-full text-xs px-3 py-2 bg-slate-850 border border-slate-850 rounded-lg text-white focus:outline-none focus:border-indigo-500"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs text-slate-400 font-medium mb-1">{t("Phone Number (direct SMS/Call)", "Phone Number (direct SMS/Call)")}</label>
+                  <input
+                    type="tel"
+                    required
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="e.g. 555-0192"
+                    className="w-full text-xs px-3 py-2 bg-slate-850 border border-slate-850 rounded-lg text-white focus:outline-none focus:border-indigo-500"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs text-slate-400 font-medium mb-1">{t("Relationship", "Relationship")}</label>
+                  <select
+                    value={relationship}
+                    onChange={(e) => setRelationship(e.target.value)}
+                    className="w-full text-xs px-3 py-2 bg-slate-850 border border-slate-850 rounded-lg text-white focus:outline-none focus:border-indigo-500"
+                  >
+                    <option value="Best Friend">{t("Best Friend", "Best Friend")}</option>
+                    <option value="Sibling">{t("Sibling", "Sibling")}</option>
+                    <option value="Parent">{t("Parent", "Parent")}</option>
+                    <option value="Therapist / Counselor">{t("Therapist / Counselor", "Therapist / Counselor")}</option>
+                    <option value="Sponsor">{t("Sponsor", "Sponsor")}</option>
+                    <option value="Close Friend">{t("Close Friend", "Close Friend")}</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="flex justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={() => setShowAddForm(false)}
+                  className="px-4 py-2 bg-slate-850 hover:bg-slate-800 rounded-xl text-xs font-semibold"
+                >
+                  {t("Cancel", "Cancel")}
+                </button>
+                <button
+                  type="submit"
+                  className="px-4 py-2 bg-indigo-500 hover:bg-indigo-600 rounded-xl text-xs font-semibold shadow-md"
+                >
+                  {t("Save Partner", "Save Partner")}
+                </button>
+              </div>
+            </form>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Grid of Support Contacts */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {contacts.map((contact) => (
+          <div
+            key={contact.id}
+            className="bg-slate-900 border border-slate-800 rounded-2xl p-5 text-white relative group flex flex-col justify-between shadow-lg hover:shadow-xl transition-shadow min-h-[180px]"
+            id={`support-card-${contact.id}`}
+          >
+            {/* Delete button */}
+            <button
+              onClick={() => handleDelete(contact.id)}
+              className="absolute top-4 right-4 p-1.5 text-slate-500 hover:text-red-400 hover:bg-red-500/10 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+              title="Delete contact"
+            >
+              <Trash2 className="w-3.5 h-3.5" />
+            </button>
+
+            <div>
+              <span className="bg-indigo-500/10 border border-indigo-500/10 px-2.5 py-0.5 rounded-full text-[10px] text-indigo-400 font-semibold tracking-wide">
+                {t(contact.relationship, contact.relationship)}
+              </span>
+
+              <h3 className="text-lg font-bold text-slate-100 mt-2.5">{contact.name}</h3>
+              <p className="text-xs font-mono text-slate-400 mt-0.5">{contact.phone}</p>
+            </div>
+
+            {/* Tap targets: minimum touch targets 44px as specified! */}
+            <div className="flex gap-3 mt-6">
+              <a
+                href={`tel:${contact.phone}`}
+                className="flex-1 py-3 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-colors shadow-lg shadow-emerald-500/15 min-h-[44px]"
+                id={`call-partner-${contact.id}`}
+              >
+                <Phone className="w-4 h-4" /> {t("Call Partner", "Call Partner")}
+              </a>
+              <a
+                href={`sms:${contact.phone}`}
+                className="flex-1 py-3 bg-slate-800 hover:bg-slate-750 text-slate-200 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 border border-slate-700/60 transition-colors min-h-[44px]"
+                id={`sms-partner-${contact.id}`}
+              >
+                <MessageCircle className="w-4 h-4" /> {t("Send Text", "Send Text")}
+              </a>
+            </div>
+          </div>
+        ))}
+
+        {contacts.length === 0 && !showAddForm && (
+          <div className="col-span-1 md:col-span-3 bg-slate-900 border border-dashed border-slate-800 rounded-2xl p-12 text-center text-slate-500">
+            <Users className="w-12 h-12 mx-auto text-slate-700 mb-3 animate-pulse" />
+            <h3 className="text-sm font-semibold text-slate-300">{t("No Lifelines Added Yet", "No Lifelines Added Yet")}</h3>
+            <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
+              {t("Add up to 3 trusted partners. During your next intense urge, you can trigger calls or pre-written text checks instantly.", "Add up to 3 trusted partners. During your next intense urge, you can trigger calls or pre-written text checks instantly.")}
+            </p>
+            <button
+              onClick={() => setShowAddForm(true)}
+              className="mt-4 px-4 py-2 bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/20 text-indigo-400 rounded-xl text-xs font-bold"
+            >
+              {t("Add Your First Support Contact", "Add Your First Support Contact")}
+            </button>
+          </div>
+        )}
+      </div>
+
+      {/* Safety Notice Card */}
+      <div className="bg-slate-950/40 border border-slate-850 rounded-xl p-4 flex gap-3 text-xs text-slate-400">
+        <Shield className="w-5 h-5 text-indigo-400 shrink-0 mt-0.5" />
+        <div className="space-y-1">
+          <p className="font-semibold text-slate-300">{t("Privacy & Support Circle Security", "Privacy & Support Circle Security")}</p>
+          <p>
+            {t("Your support circle contacts are stored 100% locally in your browser's IndexedDB / storage. They are never sent to a server, never synced to any cloud, and are completely private to your device.", "Your support circle contacts are stored 100% locally in your browser's IndexedDB / storage. They are never sent to a server, never synced to any cloud, and are completely private to your device.")}
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}

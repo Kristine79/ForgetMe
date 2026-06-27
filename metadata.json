@@ -1,0 +1,6 @@
+{
+  "name": "No Contact Shield",
+  "description": "A privacy-first progressive web app that helps you pause and practice mindfulness before checking an ex-partner's profiles after a breakup.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

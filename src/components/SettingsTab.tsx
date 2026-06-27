@@ -1,0 +1,791 @@
+import React, { useState, useEffect } from "react";
+import {
+  ShieldAlert,
+  Smartphone,
+  Lock,
+  Database,
+  FileText,
+  Key,
+  Download,
+  Upload,
+  Sparkles,
+  Trash2,
+  AlertCircle,
+  Clock,
+  CheckCircle,
+  HelpCircle,
+  CheckCircle2,
+  RefreshCw,
+} from "lucide-react";
+import { motion, AnimatePresence } from "motion/react";
+import { db, subscribe } from "../utils/db";
+import { PinSettings, ProtectionModeState, TriggerDomain, AntiRelapsePlan } from "../types";
+import { useTranslation } from "react-i18next";
+import { Globe } from "lucide-react";
+
+export default function SettingsTab() {
+  const { t, i18n } = useTranslation();
+  
+  const language = i18n.language;
+  const setLanguage = (lang: string) => i18n.changeLanguage(lang);
+
+  // Triggers state (so users can add/delete triggers in Settings too)
+  const [triggers, setTriggers] = useState<TriggerDomain[]>([]);
+  const [newTrigName, setNewTrigName] = useState<string>("");
+  const [newTrigUrl, setNewTrigUrl] = useState<string>("");
+
+  // Protection mode states
+  const [protection, setProtection] = useState<ProtectionModeState>({
+    isActive: false,
+    expiresAt: null,
+    durationHours: null,
+  });
+  const [countdownStr, setCountdownStr] = useState<string>("");
+
+  // PIN states
+  const [pinSettings, setPinSettings] = useState<PinSettings>({ isEnabled: false, pinHash: "" });
+  const [newPin, setNewPin] = useState<string>("");
+  const [confirmPin, setConfirmPin] = useState<string>("");
+  const [pinError, setPinError] = useState<string>("");
+  const [showPinSetup, setShowPinSetup] = useState<boolean>(false);
+
+  // Anti-Relapse builder states
+  const [vulnerabilities, setVulnerabilities] = useState<string>("");
+  const [blockerSteps, setBlockerSteps] = useState<string>("");
+  const [letterToSelf, setLetterToSelf] = useState<string>("");
+  const [savedPlans, setSavedPlans] = useState<AntiRelapsePlan[]>([]);
+  const [aiGenerating, setAiGenerating] = useState<boolean>(false);
+  const [aiError, setAiError] = useState<string>("");
+
+  // Wizard OS selection
+  const [osWizard, setOsWizard] = useState<"ios" | "android">("ios");
+
+  // Load state on mount
+  useEffect(() => {
+    setTriggers(db.getTriggers());
+    setProtection(db.getProtectionState());
+    setPinSettings(db.getPinSettings());
+    setSavedPlans(db.getPlans());
+
+    // Subscriptions
+    const subTrig = subscribe("triggers", () => setTriggers(db.getTriggers()));
+    const subProt = subscribe("protection", () => setProtection(db.getProtectionState()));
+    const subPin = subscribe("pin", () => setPinSettings(db.getPinSettings()));
+    const subPlan = subscribe("plans", () => setSavedPlans(db.getPlans()));
+
+    return () => {
+      subTrig();
+      subProt();
+      subPin();
+      subPlan();
+    };
+  }, []);
+
+  // Cooldown countdown timer
+  useEffect(() => {
+    if (!protection.isActive || !protection.expiresAt) return;
+
+    const timer = setInterval(() => {
+      const diff = protection.expiresAt! - Date.now();
+      if (diff <= 0) {
+        db.setProtectionState(null); // expired
+        setCountdownStr("");
+        clearInterval(timer);
+      } else {
+        const hrs = Math.floor(diff / (1000 * 60 * 60));
+        const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const secs = Math.floor((diff % (1000 * 60)) / 1000);
+        setCountdownStr(
+          `${hrs.toString().padStart(2, "0")}:${mins.toString().padStart(2, "0")}:${secs
+            .toString()
+            .padStart(2, "0")}`
+        );
+      }
+    }, 1000);
+
+    return () => clearInterval(timer);
+  }, [protection]);
+
+  // Handle Triggers
+  const handleAddTrigger = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newTrigName || !newTrigUrl) return;
+
+    db.saveTrigger({
+      name: newTrigName,
+      url: newTrigUrl.startsWith("http") ? newTrigUrl : `https://${newTrigUrl}`,
+      delaySeconds: 15,
+    });
+
+    setNewTrigName("");
+    setNewTrigUrl("");
+  };
+
+  const handleDeleteTrigger = (id: string) => {
+    db.deleteTrigger(id);
+  };
+
+  // Handle Protection Lock
+  const triggerProtection = (hours: number) => {
+    db.setProtectionState(hours);
+  };
+
+  const clearProtection = () => {
+    if (confirm("Are you sure you want to deactivate Protection Mode? Adding friction is key to breakup healing.")) {
+      db.setProtectionState(null);
+    }
+  };
+
+  // Handle PIN Passcode
+  const handleTogglePin = () => {
+    if (pinSettings.isEnabled) {
+      if (confirm("Are you sure you want to disable PIN lock? This removes the visual guard lock from your local database.")) {
+        db.setPinSettings({ isEnabled: false, pinHash: "" });
+        setNewPin("");
+        setConfirmPin("");
+      }
+    } else {
+      setShowPinSetup(true);
+    }
+  };
+
+  const handleSavePin = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (newPin.length !== 4 || isNaN(Number(newPin))) {
+      setPinError("Passcode must be exactly 4 digits.");
+      return;
+    }
+    if (newPin !== confirmPin) {
+      setPinError("Passcodes do not match.");
+      return;
+    }
+
+    db.setPinSettings({
+      isEnabled: true,
+      pinHash: newPin,
+    });
+    setNewPin("");
+    setConfirmPin("");
+    setPinError("");
+    setShowPinSetup(false);
+  };
+
+  // Handle Anti Relapse Plan
+  const handleCreatePlan = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!vulnerabilities || !blockerSteps) return;
+
+    const basePlan: AntiRelapsePlan = {
+      id: `plan-${Date.now()}`,
+      createdAt: Date.now(),
+      vulnerabilities: vulnerabilities.split("\n").filter((x) => x.trim()),
+      blockerSteps: blockerSteps.split("\n").filter((x) => x.trim()),
+      safeAlternatives: [
+        "Launch NCS Guided breathing",
+        "Call support lifeline",
+        "Splash ice cold water",
+      ],
+      letterToSelf: letterToSelf,
+    };
+
+    // Auto-save local plan
+    db.savePlan(basePlan);
+    setVulnerabilities("");
+    setBlockerSteps("");
+    setLetterToSelf("");
+  };
+
+  // Gemini AI advice enhancement
+  const handleEnhanceWithAI = async (planId: string) => {
+    const plan = savedPlans.find((p) => p.id === planId);
+    if (!plan) return;
+
+    setAiGenerating(true);
+    setAiError("");
+
+    try {
+      const response = await fetch("/api/anti-relapse", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          vulnerabilities: plan.vulnerabilities,
+          blockerSteps: plan.blockerSteps,
+          letterToSelf: plan.letterToSelf,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Could not communicate with server-side AI advice portal.");
+      }
+
+      const data = await response.json();
+      if (data.advice) {
+        const updatedPlans = savedPlans.map((p) => {
+          if (p.id === planId) {
+            return { ...p, aiAdvice: data.advice };
+          }
+          return p;
+        });
+        // Save the updated list to local
+        localStorage.setItem("ncs_plans", JSON.stringify(updatedPlans));
+        setSavedPlans(updatedPlans);
+      }
+    } catch (err: any) {
+      setAiError(err.message || "Something went wrong while generating steps.");
+    } finally {
+      setAiGenerating(false);
+    }
+  };
+
+  const handleDeletePlan = (id: string) => {
+    db.deletePlan(id);
+  };
+
+  // Backups
+  const handleExport = () => {
+    const dataStr = db.exportAllData();
+    const dataUri = "data:application/json;charset=utf-8," + encodeURIComponent(dataStr);
+    const exportFileDefaultName = `no_contact_shield_backup_${Date.now()}.json`;
+
+    const linkElement = document.createElement("a");
+    linkElement.setAttribute("href", dataUri);
+    linkElement.setAttribute("download", exportFileDefaultName);
+    linkElement.click();
+  };
+
+  const handleImport = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const fileReader = new FileReader();
+    if (e.target.files && e.target.files[0]) {
+      fileReader.readAsText(e.target.files[0], "UTF-8");
+      fileReader.onload = (event) => {
+        if (event.target?.result) {
+          const success = db.importAllData(event.target.result as string);
+          if (success) {
+            alert("Local database backup imported successfully!");
+          } else {
+            alert("Failed to parse JSON backup. Make sure the file format is valid.");
+          }
+        }
+      };
+    }
+  };
+
+  const handleWipeData = () => {
+    if (
+      confirm(
+        "🚨 DANGER! This will permanently erase ALL urges, journal entries, support circle contacts, and custom reality checks on this browser. This action is irreversible. Continue?"
+      )
+    ) {
+      db.clearAllData();
+      alert("Local data wiped clean.");
+    }
+  };
+
+  return (
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 max-w-6xl mx-auto text-white pb-12" id="settings-tab-container">
+      {/* LEFT PANEL: PROTECTION & TRIGGER DIRECTORY (lg:col-span-6) */}
+      <div className="lg:col-span-6 space-y-8">
+        
+        {/* Language Selection */}
+        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <Globe className="w-5 h-5 text-indigo-400" />
+              <h2 className="text-base font-bold text-slate-200">{t("Language Settings")}</h2>
+            </div>
+            <div className="flex bg-slate-800 rounded-lg p-0.5 text-xs">
+              <button
+                onClick={() => setLanguage("en")}
+                className={`px-3 py-1.5 rounded-md font-semibold transition-colors ${
+                  language.startsWith("en") ? "bg-indigo-500 text-white" : "text-slate-400 hover:text-white"
+                }`}
+              >
+                English
+              </button>
+              <button
+                onClick={() => setLanguage("ru")}
+                className={`px-3 py-1.5 rounded-md font-semibold transition-colors ${
+                  language.startsWith("ru") ? "bg-indigo-500 text-white" : "text-slate-400 hover:text-white"
+                }`}
+              >
+                Русский
+              </button>
+            </div>
+          </div>
+          <p className="text-xs text-slate-400 leading-relaxed">
+            {t("Choose your preferred language for the application.")}
+          </p>
+        </div>
+
+        {/* 1. Trigger Domain Freeze (Protection Mode) */}
+        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl relative overflow-hidden">
+          <div className="flex items-center gap-2 mb-3">
+            <Clock className="w-5 h-5 text-rose-400" />
+            <h2 className="text-base font-bold text-slate-200">{t("Trigger link Freeze Mode", "Trigger link Freeze Mode")}</h2>
+          </div>
+          <p className="text-xs text-slate-400 mb-4 leading-relaxed">
+            {t("Going through a severe relapse craving? Freeze Saved ex-partner profiles. During active Protection Mode, clicking saved triggers inside the app is completely deactivated to protect your boundaries.", "Going through a severe relapse craving? Freeze Saved ex-partner profiles. During active Protection Mode, clicking saved triggers inside the app is completely deactivated to protect your boundaries.")}
+          </p>
+
+          {protection.isActive ? (
+            <div className="bg-rose-500/10 border border-rose-500/20 rounded-xl p-4 text-center">
+              <span className="relative flex h-3 w-3 mx-auto mb-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-3 w-3 bg-rose-500"></span>
+              </span>
+              <p className="text-xs text-rose-400 font-bold uppercase tracking-wider">{t("Freeze Lock Active")}</p>
+              <p className="text-3xl font-black font-mono text-white tracking-widest my-2">
+                {countdownStr || "00:00:00"}
+              </p>
+              <button
+                onClick={clearProtection}
+                className="mt-2.5 px-3 py-1 bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/20 rounded-lg text-[10px] font-semibold text-rose-300 transition-colors"
+              >
+                {t("Request early deactivate (requires cooling check)")}
+              </button>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              <p className="text-xs text-slate-500 font-semibold">{t("Freeze durations:")}</p>
+              <div className="grid grid-cols-3 gap-2">
+                <button
+                  onClick={() => triggerProtection(1)}
+                  className="py-2.5 bg-slate-800 hover:bg-slate-750 border border-slate-700/40 rounded-xl text-xs font-bold transition-all hover:border-blue-500/30"
+                >
+                  {t("❄️ 1 Hour Freeze")}
+                </button>
+                <button
+                  onClick={() => triggerProtection(3)}
+                  className="py-2.5 bg-slate-800 hover:bg-slate-750 border border-slate-700/40 rounded-xl text-xs font-bold transition-all hover:border-blue-500/30"
+                >
+                  {t("❄️ 3 Hour Freeze")}
+                </button>
+                <button
+                  onClick={() => triggerProtection(24)}
+                  className="py-2.5 bg-slate-800 hover:bg-slate-750 border border-slate-700/40 rounded-xl text-xs font-bold transition-all hover:border-blue-500/30"
+                >
+                  {t("❄️ 24 Hour Freeze")}
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* 2. Trigger Directory Directory */}
+        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl">
+          <div className="flex items-center gap-2 mb-3">
+            <ShieldAlert className="w-5 h-5 text-blue-400" />
+            <h2 className="text-base font-bold text-slate-200">{t("Saved ex-partner Trigger profiles")}</h2>
+          </div>
+          <p className="text-xs text-slate-400 mb-4 leading-relaxed">
+            {t("Input profiles you obsessively search (e.g., Ex's Instagram). Clicking these inside our app triggers an honest 15-second delay screen with reflection prompts to help you reconsider.")}
+          </p>
+
+          <form onSubmit={handleAddTrigger} className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-4">
+            <input
+              type="text"
+              required
+              value={newTrigName}
+              onChange={(e) => setNewTrigName(e.target.value)}
+              placeholder={t("Display Name (e.g. Ex's TikTok)")}
+              className="text-xs px-3 py-2 bg-slate-850 border border-slate-800 rounded-lg text-white"
+            />
+            <div className="flex gap-2">
+              <input
+                type="text"
+                required
+                value={newTrigUrl}
+                onChange={(e) => setNewTrigUrl(e.target.value)}
+                placeholder={t("URL (e.g. instagram.com/ex)")}
+                className="flex-1 text-xs px-3 py-2 bg-slate-850 border border-slate-800 rounded-lg text-white"
+              />
+              <button
+                type="submit"
+                className="px-3 bg-blue-500 hover:bg-blue-600 rounded-lg font-bold text-xs"
+              >
+                {t("Add")}
+              </button>
+            </div>
+          </form>
+
+          {/* Trigger list */}
+          <div className="space-y-2 max-h-[160px] overflow-y-auto">
+            {triggers.map((triggerItem) => (
+              <div
+                key={triggerItem.id}
+                className="flex items-center justify-between p-2.5 bg-slate-850 border border-slate-800 rounded-xl"
+              >
+                <div>
+                  <p className="text-xs font-semibold text-slate-200">{triggerItem.name}</p>
+                  <p className="text-[10px] text-slate-500 truncate max-w-[200px]">{triggerItem.url}</p>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <span className="text-[9px] bg-blue-500/10 text-blue-400 border border-blue-500/10 px-1.5 py-0.5 rounded font-bold font-mono">
+                    15s Delay
+                  </span>
+                  <button
+                    onClick={() => handleDeleteTrigger(triggerItem.id)}
+                    className="p-1 text-slate-500 hover:text-red-400"
+                    title="Delete trigger"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* 3. System Restrictions step-by-step Wizard */}
+        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl">
+          <div className="flex items-center justify-between mb-3">
+            <div className="flex items-center gap-2">
+              <Smartphone className="w-5 h-5 text-indigo-400" />
+              <h2 className="text-base font-bold text-slate-200">{t("System restriction Guide")}</h2>
+            </div>
+            <div className="flex bg-slate-800 rounded-lg p-0.5 text-xs">
+              <button
+                onClick={() => setOsWizard("ios")}
+                className={`px-2 py-1 rounded-md font-semibold transition-colors ${
+                  osWizard === "ios" ? "bg-indigo-500 text-white" : "text-slate-400 hover:text-white"
+                }`}
+              >
+                iOS
+              </button>
+              <button
+                onClick={() => setOsWizard("android")}
+                className={`px-2 py-1 rounded-md font-semibold transition-colors ${
+                  osWizard === "android" ? "bg-indigo-500 text-white" : "text-slate-400 hover:text-white"
+                }`}
+              >
+                Android
+              </button>
+            </div>
+          </div>
+
+          <p className="text-xs text-slate-400 mb-4 leading-relaxed">
+            {t("PWAs cannot block external native apps at the OS level due to sandbox safety. To enforce real, unbreakable block barriers on your device, use your phone's built-in parental features:")}
+          </p>
+
+          <div className="bg-slate-850 border border-slate-800 rounded-xl p-4 text-xs space-y-3">
+            {osWizard === "ios" ? (
+              <ol className="list-decimal pl-4 space-y-2 text-slate-300">
+                <li>
+                  {t("Go to", "Go to")} <span className="font-semibold text-white">{t("Settings → Screen Time", "Settings → Screen Time")}</span>.
+                </li>
+                <li>
+                  {t("Tap", "Tap")} <span className="font-semibold text-white">{t("Content & Privacy Restrictions", "Content & Privacy Restrictions")}</span> {t("and turn it on.", "and turn it on.")}
+                </li>
+                <li>
+                  {t("Tap", "Tap")} <span className="font-semibold text-white">{t("Store, Web, Siri & Game Center", "Store, Web, Siri & Game Center")}</span> → <span className="font-semibold text-white">{t("Web Content", "Web Content")}</span>.
+                </li>
+                <li>
+                  {t("Change to", "Change to")} <span className="font-semibold text-white">{t("Limit Adult Websites", "Limit Adult Websites")}</span> {t("or", "or")} <span className="font-semibold text-white">{t("Allowed Websites Only", "Allowed Websites Only")}</span>.
+                </li>
+                <li>
+                  {t("Under", "Under")} <span className="font-semibold text-rose-400">{t("Never Allow", "Never Allow")}</span>{t(", add your ex's exact profile URL paths (e.g. ", ", add your ex's exact profile URL paths (e.g. ")}<code className="bg-slate-900 px-1 py-0.5 rounded text-[10px] text-pink-300">instagram.com/their_username</code>).
+                </li>
+                <li>
+                  <span className="text-indigo-400 font-semibold">{t("Protip:", "Protip:")}</span> {t("Have a trusted support partner type and lock this Screen Time menu with a passcode you do not know!", "Have a trusted support partner type and lock this Screen Time menu with a passcode you do not know!")}
+                </li>
+              </ol>
+            ) : (
+              <ol className="list-decimal pl-4 space-y-2 text-slate-300">
+                <li>
+                  {t("Open your phone's", "Open your phone's")} <span className="font-semibold text-white">{t("Settings", "Settings")}</span> {t("app.", "app.")}
+                </li>
+                <li>
+                  {t("Tap", "Tap")} <span className="font-semibold text-white">{t("Digital Wellbeing & Parental Controls", "Digital Wellbeing & Parental Controls")}</span>.
+                </li>
+                <li>
+                  {t("Select", "Select")} <span className="font-semibold text-white">{t("App Timers", "App Timers")}</span>.
+                </li>
+                <li>
+                  {t("Find social media apps (Instagram, TikTok, Facebook) and set a strict", "Find social media apps (Instagram, TikTok, Facebook) and set a strict")} <span className="font-semibold text-white">{t("1 Minute Daily Limit", "1 Minute Daily Limit")}</span>.
+                </li>
+                <li>
+                  {t("Alternatively, utilize Google's", "Alternatively, utilize Google's")} <span className="font-semibold text-white">{t("Focus Mode", "Focus Mode")}</span> {t("(inside Wellbeing) to schedule blocking locks during your most vulnerable hours (e.g., 9:00 PM to 2:00 AM).", "(inside Wellbeing) to schedule blocking locks during your most vulnerable hours (e.g., 9:00 PM to 2:00 AM).")}
+                </li>
+                <li>
+                  {t("For browser locks, download blocking extensions (like BlockSite) on Chrome and block target profile sub-paths completely.", "For browser locks, download blocking extensions (like BlockSite) on Chrome and block target profile sub-paths completely.")}
+                </li>
+              </ol>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* RIGHT PANEL: ANTI-RELAPSE & PASSCODE/DATA (lg:col-span-6) */}
+      <div className="lg:col-span-6 space-y-8">
+        {/* 1. Offline Anti-Relapse Plan Generator */}
+        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
+          <div className="flex items-center gap-2">
+            <FileText className="w-5 h-5 text-emerald-400" />
+            <h2 className="text-base font-bold text-slate-200">{t("Anti-Relapse Strategy guide")}</h2>
+          </div>
+          <p className="text-xs text-slate-400 leading-relaxed">
+            {t("Document your specific vulnerable circumstances and construct a concrete, offline backup action plan.")}
+          </p>
+
+          <form onSubmit={handleCreatePlan} className="space-y-3">
+            <div>
+              <label className="block text-[11px] text-slate-500 font-bold mb-1 uppercase tracking-wider">
+                {t("1. My Core Breakup Vulnerabilities")}
+              </label>
+              <textarea
+                required
+                value={vulnerabilities}
+                onChange={(e) => setVulnerabilities(e.target.value)}
+                rows={2}
+                placeholder={t("List times/situations where you slip (one per line)\ne.g., Late nights alone\ne.g., Seeing mutual friends post")}
+                className="w-full text-xs p-2.5 bg-slate-850 border border-slate-800 rounded-lg text-white"
+              />
+            </div>
+
+            <div>
+              <label className="block text-[11px] text-slate-500 font-bold mb-1 uppercase tracking-wider">
+                {t("2. Action Steps To Intercept Spiral")}
+              </label>
+              <textarea
+                required
+                value={blockerSteps}
+                onChange={(e) => setBlockerSteps(e.target.value)}
+                rows={2}
+                placeholder={t("Steps you promise to perform instead (one per line)\ne.g., Put phone on kitchen counter\ne.g., Call brother instantly")}
+                className="w-full text-xs p-2.5 bg-slate-850 border border-slate-800 rounded-lg text-white"
+              />
+            </div>
+
+            <div>
+              <label className="block text-[11px] text-slate-500 font-bold mb-1 uppercase tracking-wider">
+                {t("3. Letter to my Vulnerable Self")}
+              </label>
+              <textarea
+                required
+                value={letterToSelf}
+                onChange={(e) => setLetterToSelf(e.target.value)}
+                rows={3}
+                placeholder={t("Remind yourself why you chose No Contact. This will look like a guiding compass when cravings are high.")}
+                className="w-full text-xs p-2.5 bg-slate-850 border border-slate-800 rounded-lg text-white"
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="w-full py-2 bg-emerald-500 hover:bg-emerald-600 rounded-xl font-bold text-xs"
+            >
+              {t("Compile & Save Strategy Guidebook 📝")}
+            </button>
+          </form>
+
+          {/* Compiled Plan Archives */}
+          {savedPlans.length > 0 && (
+            <div className="space-y-4 pt-2 border-t border-slate-800 max-h-[300px] overflow-y-auto">
+              <h4 className="text-xs font-bold text-slate-400 uppercase tracking-widest">{t("Active Breakup Guides")}</h4>
+              {savedPlans.map((plan) => (
+                <div key={plan.id} className="bg-slate-850 border border-slate-800 p-4 rounded-xl space-y-3 relative group text-xs">
+                  <button
+                    onClick={() => handleDeletePlan(plan.id)}
+                    className="absolute top-3 right-3 text-slate-500 hover:text-red-400 cursor-pointer"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+
+                  <div className="text-[10px] text-slate-500 font-mono">
+                    Compiled: {new Date(plan.createdAt).toLocaleDateString()}
+                  </div>
+
+                  <div>
+                    <span className="font-semibold text-rose-400 block mb-0.5">{t("⚠️ Vulnerable States:")}</span>
+                    <ul className="list-disc pl-4 space-y-0.5 text-slate-300">
+                      {plan.vulnerabilities.map((v, i) => (
+                        <li key={i}>{v}</li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div>
+                    <span className="font-semibold text-blue-300 block mb-0.5">{t("🛡️ Emergency Steps:")}</span>
+                    <ul className="list-decimal pl-4 space-y-0.5 text-slate-300">
+                      {plan.blockerSteps.map((s, i) => (
+                        <li key={i}>{s}</li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {plan.letterToSelf && (
+                    <div className="bg-slate-900/40 p-2.5 rounded-lg border border-slate-800 italic text-slate-300">
+                      "{plan.letterToSelf}"
+                    </div>
+                  )}
+
+                  {/* AI Enhancement Section */}
+                  {plan.aiAdvice ? (
+                    <div className="bg-indigo-500/5 border border-indigo-500/10 p-3 rounded-lg text-indigo-300 space-y-1">
+                      <p className="font-bold flex items-center gap-1">
+                        <Sparkles className="w-3.5 h-3.5 text-indigo-400 animate-pulse" /> {t("✨ Custom AI Advice Checklist:")}
+                      </p>
+                      <p className="text-[11px] leading-relaxed whitespace-pre-wrap">{plan.aiAdvice}</p>
+                    </div>
+                  ) : (
+                    <button
+                      onClick={() => handleEnhanceWithAI(plan.id)}
+                      disabled={aiGenerating}
+                      className="w-full py-1.5 bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/20 rounded-lg text-indigo-300 font-semibold text-[11px] flex items-center justify-center gap-1 cursor-pointer disabled:opacity-50"
+                    >
+                      {aiGenerating ? (
+                        <>
+                          <RefreshCw className="w-3 h-3 animate-spin" /> Tailoring emergency guidelines...
+                        </>
+                      ) : (
+                        <>
+                          <Sparkles className="w-3.5 h-3.5 text-indigo-400" /> Enhance steps with server AI Advice
+                        </>
+                      )}
+                    </button>
+                  )}
+                  {aiError && plan.id === savedPlans[0].id && (
+                    <p className="text-[10px] text-red-400">{aiError}</p>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* 2. Visual Passcode Locking Settings */}
+        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <Lock className="w-5 h-5 text-indigo-400" />
+              <h2 className="text-base font-bold text-slate-200">{t("Local PIN Lock")}</h2>
+            </div>
+            <button
+              onClick={handleTogglePin}
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                pinSettings.isEnabled
+                  ? "bg-red-500/15 text-red-400 border border-red-500/25 hover:bg-red-500/25"
+                  : "bg-indigo-500 text-white hover:bg-indigo-600"
+              }`}
+            >
+              {pinSettings.isEnabled ? t("Disable Passcode") : t("Enable Passcode")}
+            </button>
+          </div>
+
+          <p className="text-xs text-slate-400 leading-relaxed">
+            {t("Configure a visual 4-digit numeric lock when launching the application. Perfect for keeping family or friends from opening your journal and triggers if they pick up your phone.")}
+          </p>
+
+          <AnimatePresence>
+            {showPinSetup && (
+              <motion.form
+                initial={{ opacity: 0, y: -5 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -5 }}
+                onSubmit={handleSavePin}
+                className="p-4 bg-slate-850 border border-slate-800 rounded-xl space-y-3"
+              >
+                <h3 className="text-xs font-bold text-indigo-300 uppercase tracking-widest">
+                  {t("Set 4-Digit PIN")}
+                </h3>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-[10px] text-slate-400 font-semibold mb-1">
+                      {t("Enter passcode (4 numbers)")}
+                    </label>
+                    <input
+                      type="password"
+                      maxLength={4}
+                      required
+                      value={newPin}
+                      onChange={(e) => setNewPin(e.target.value)}
+                      placeholder="****"
+                      className="w-full text-center tracking-widest font-bold text-sm px-3 py-1.5 bg-slate-900 border border-slate-800 rounded-lg text-white focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[10px] text-slate-400 font-semibold mb-1">
+                      {t("Re-enter passcode")}
+                    </label>
+                    <input
+                      type="password"
+                      maxLength={4}
+                      required
+                      value={confirmPin}
+                      onChange={(e) => setConfirmPin(e.target.value)}
+                      placeholder="****"
+                      className="w-full text-center tracking-widest font-bold text-sm px-3 py-1.5 bg-slate-900 border border-slate-800 rounded-lg text-white focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                {pinError && <p className="text-[10px] text-red-400">{pinError}</p>}
+
+                <div className="flex justify-end gap-1.5 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowPinSetup(false);
+                      setPinError("");
+                    }}
+                    className="px-3 py-1 bg-slate-800 hover:bg-slate-750 rounded text-xs"
+                  >
+                    {t("Cancel")}
+                  </button>
+                  <button
+                    type="submit"
+                    className="px-3 py-1 bg-indigo-500 hover:bg-indigo-600 rounded text-xs font-bold"
+                  >
+                    {t("Save Passcode")}
+                  </button>
+                </div>
+              </motion.form>
+            )}
+          </AnimatePresence>
+        </div>
+
+        {/* 3. Data Administration backups */}
+        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
+          <div className="flex items-center gap-2">
+            <Database className="w-5 h-5 text-indigo-400" />
+            <h2 className="text-base font-bold text-slate-200">{t("Backup & Privacy Controls")}</h2>
+          </div>
+          <p className="text-xs text-slate-400 leading-relaxed">
+            {t("Everything stays offline in your browser's IndexedDB. Export your records as a secure JSON backup, restore files, or completely wipe everything with one tap.")}
+          </p>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {/* Export */}
+            <button
+              onClick={handleExport}
+              className="py-3 bg-slate-800 hover:bg-slate-750 border border-slate-700/40 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+            >
+              <Download className="w-4 h-4 text-blue-400" /> {t("Export Backup (JSON)")}
+            </button>
+
+            {/* Import */}
+            <label className="py-3 bg-slate-800 hover:bg-slate-750 border border-slate-700/40 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer text-center relative">
+              <Upload className="w-4 h-4 text-emerald-400" /> {t("Import Backup (JSON)")}
+              <input
+                type="file"
+                accept=".json"
+                onChange={handleImport}
+                className="hidden"
+              />
+            </label>
+          </div>
+
+          <div className="pt-2 border-t border-slate-800">
+            <button
+              onClick={handleWipeData}
+              className="w-full py-3 bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 rounded-xl text-xs font-bold text-red-400 flex items-center justify-center gap-2 transition-colors cursor-pointer"
+            >
+              <Trash2 className="w-4 h-4" /> {t("Wipe Entire Local Database 🚨")}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

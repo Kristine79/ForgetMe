@@ -1,0 +1,470 @@
+import {
+  UrgeEvent,
+  JournalEntry,
+  RealityCheckCard,
+  SupportContact,
+  TriggerDomain,
+  PinSettings,
+  ProtectionModeState,
+  AntiRelapsePlan,
+} from "../types";
+
+// Simple pub/sub system to notify components when data changes
+type DBEvent = "urges" | "journals" | "cards" | "contacts" | "triggers" | "pin" | "protection" | "plans";
+const listeners: Record<DBEvent, Set<() => void>> = {
+  urges: new Set(),
+  journals: new Set(),
+  cards: new Set(),
+  contacts: new Set(),
+  triggers: new Set(),
+  pin: new Set(),
+  protection: new Set(),
+  plans: new Set(),
+};
+
+export function subscribe(event: DBEvent, callback: () => void): () => void {
+  listeners[event].add(callback);
+  return () => {
+    listeners[event].delete(callback);
+  };
+}
+
+function notify(event: DBEvent) {
+  listeners[event].forEach((cb) => cb());
+}
+
+// Default system reality checks
+const DEFAULT_REALITY_CHECKS: RealityCheckCard[] = [
+  {
+    id: "rc-1",
+    cognitiveDistortion: "They are happier, completely over it, and thriving without me right now.",
+    objectiveReality: "Social media is a curated highlight reel designed to project happiness. Everyone experiences grief, loneliness, and confusion after a breakup, regardless of what they post.",
+  },
+  {
+    id: "rc-2",
+    cognitiveDistortion: "If I just check their profile one last time, I will finally get the closure I need to move on.",
+    objectiveReality: "Checking their profile rarely brings peace. Instead, it restarts the grief cycle, feeds the obsessive loop, and leaves you with new details to over-analyze.",
+  },
+  {
+    id: "rc-3",
+    cognitiveDistortion: "They were my absolute soulmate. I will never find anyone who understands me like they did.",
+    objectiveReality: "Grief magnifies the good and edits out the friction. While your bond was real, there are millions of people in the world, and you are capable of building deep, healthy love again.",
+  },
+  {
+    id: "rc-4",
+    cognitiveDistortion: "If I don't check in or remind them of my existence, they will completely forget about me forever.",
+    objectiveReality: "A breakup is a major life transition; they have not forgotten you. Constantly checking or staying in contact prevents both of you from processing the separation.",
+  },
+  {
+    id: "rc-5",
+    cognitiveDistortion: "I just want to make sure they are safe and okay. It's coming from a place of pure care.",
+    objectiveReality: "While you do care, this is often a clever excuse your brain makes to bypass your boundary and seek a temporary dopamine hit of connection. They have their own support system now.",
+  },
+];
+
+// Default trigger domains
+const DEFAULT_TRIGGERS: TriggerDomain[] = [
+  { id: "tr-1", name: "Instagram Profile", url: "https://instagram.com", delaySeconds: 15 },
+  { id: "tr-2", name: "Facebook Profile", url: "https://facebook.com", delaySeconds: 15 },
+  { id: "tr-3", name: "TikTok Feed", url: "https://tiktok.com", delaySeconds: 15 },
+  { id: "tr-4", name: "X / Twitter", url: "https://x.com", delaySeconds: 15 },
+];
+
+// Generate 3 weeks of demo urge events for analytical charts
+function generateDemoUrges(): UrgeEvent[] {
+  const urges: UrgeEvent[] = [];
+  const now = Date.now();
+  const oneDay = 24 * 60 * 60 * 1000;
+
+  const triggers = ["Saw an old photo", "Felt lonely late at night", "Heard our favorite song", "Wanted to share good news", "Wondered if they are dating", "Boredom / empty room", "Saw mutual friend's story"];
+  const emotions = ["Grief", "Anxiety", "Anger", "Numbness", "Nostalgia", "Loneliness", "FOMO"];
+  const remedies = ["Guided Breathing", "Called Support Contact", "Wrote in Journal", "Read Reality Checks", "Took a long walk", "Splashed cold water", "Left phone in other room"];
+
+  // 3 weeks = 21 days
+  for (let i = 21; i >= 0; i--) {
+    const dayTimestamp = now - i * oneDay;
+    // Generate 1-3 urges per day with some days having none
+    const count = Math.floor(Math.random() * 3);
+    for (let c = 0; c < count; c++) {
+      // Hour of day: bias towards late night (21:00 - 02:00) and evening
+      let hour = Math.floor(Math.random() * 24);
+      if (Math.random() > 0.4) {
+        const nightHours = [21, 22, 23, 0, 1, 2];
+        hour = nightHours[Math.floor(Math.random() * nightHours.length)];
+      }
+
+      const urgeTime = new Date(dayTimestamp);
+      urgeTime.setHours(hour, Math.floor(Math.random() * 60));
+
+      const intensity = Math.floor(Math.random() * 7) + 3; // 3 to 10
+      const trigger = triggers[Math.floor(Math.random() * triggers.length)];
+      const emotion = emotions[Math.floor(Math.random() * emotions.length)];
+      const whatHelped = remedies[Math.floor(Math.random() * remedies.length)];
+
+      urges.push({
+        id: `urge-demo-${i}-${c}`,
+        timestamp: urgeTime.getTime(),
+        intensity,
+        trigger,
+        emotion,
+        whatHelped,
+        notes: `Demo notes: Managed to delay and overcome this urge using ${whatHelped}.`,
+      });
+    }
+  }
+  return urges.sort((a, b) => b.timestamp - a.timestamp);
+}
+
+function generateDemoJournals(): JournalEntry[] {
+  const journals: JournalEntry[] = [];
+  const now = Date.now();
+  const oneDay = 24 * 60 * 60 * 1000;
+
+  const demoEntries = [
+    {
+      emotion: "Grief",
+      trigger: "Saw a post by a mutual friend.",
+      whatNeeded: "Validation & Reassurance",
+      notes: "I miss the daily updates. It feels like an entire part of my routine is completely gone. Journaling helps me put the thoughts somewhere.",
+      daysAgo: 1,
+    },
+    {
+      emotion: "Loneliness",
+      trigger: "Friday night alone at home.",
+      whatNeeded: "Deep Connection",
+      notes: "Everyone else seems busy. I wanted to text them so badly just to say hey. Called Sarah from my support circle instead, and we talked for 20 mins. It really helped calm me down.",
+      daysAgo: 2,
+    },
+    {
+      emotion: "Anger",
+      trigger: "Thinking about the final argument.",
+      whatNeeded: "Closure & Justice",
+      notes: "It was so unfair how they twisted things. I want to write a long angry text to explain my side, but I know it won't change anything and will only reopen the wound. Writing it here instead.",
+      daysAgo: 4,
+    },
+    {
+      emotion: "Anxiety",
+      trigger: "Heard they were going to the same concert.",
+      whatNeeded: "Physical Safety & Peace",
+      notes: "My heart is racing. I'm afraid of running into them. I need to establish a game plan with my friends so I feel safe and supported.",
+      daysAgo: 6,
+    },
+    {
+      emotion: "Nostalgia",
+      trigger: "Scent of their laundry detergent in a store.",
+      whatNeeded: "Comfort",
+      notes: "A wave of memories hit me in the grocery store aisle. It's wild how sensory details can transport you. I allowed myself to cry in the car. It's okay to feel the sadness.",
+      daysAgo: 8,
+    },
+    {
+      emotion: "Numbness",
+      trigger: "Waking up from a dream where we were still together.",
+      whatNeeded: "Grounding",
+      notes: "Waking up was hard. The transition from the dream to reality feels like a cold splash of water. Practiced the 90-second breathing immediately.",
+      daysAgo: 11,
+    },
+    {
+      emotion: "Grief",
+      trigger: "Our anniversary date passed.",
+      whatNeeded: "Self-Compassion",
+      notes: "I survived today. I bought myself my favorite dinner and stayed off social media entirely. Small victories count.",
+      daysAgo: 14,
+    },
+    {
+      emotion: "FOMO",
+      trigger: "Wondering if they went out this weekend.",
+      whatNeeded: "Independence",
+      notes: "My mind is running wild with scenarios of them having a blast. I need to focus on what I am doing for myself right now. I am building my own life.",
+      daysAgo: 16,
+    },
+    {
+      emotion: "Loneliness",
+      trigger: "Slight cold, wishing someone was here to make soup.",
+      whatNeeded: "Nurturing / Care",
+      notes: "Being sick alone is the ultimate lonely feeling. Ordered takeout soup and watched a childhood movie. I am fully capable of taking care of myself.",
+      daysAgo: 19,
+    },
+    {
+      emotion: "Hopeful",
+      trigger: "A whole morning went by without thinking of them.",
+      whatNeeded: "Progress Recognition",
+      notes: "I realized around noon that I hadn't thought about them yet today. It's a tiny shift, but it shows my brain is slowly healing. There is light at the end of the tunnel.",
+      daysAgo: 21,
+    },
+  ];
+
+  for (const entry of demoEntries) {
+    journals.push({
+      id: `journal-demo-${entry.daysAgo}`,
+      timestamp: now - entry.daysAgo * oneDay,
+      emotion: entry.emotion,
+      trigger: entry.trigger,
+      whatNeeded: entry.whatNeeded,
+      notes: entry.notes,
+    });
+  }
+
+  return journals;
+}
+
+// Storage Helpers
+export const db = {
+  // Initialize storage with seeds if empty
+  init: () => {
+    const urgesExist = localStorage.getItem("ncs_urges");
+    if (!urgesExist) {
+      localStorage.setItem("ncs_urges", JSON.stringify(generateDemoUrges()));
+      localStorage.setItem("ncs_journals", JSON.stringify(generateDemoJournals()));
+      localStorage.setItem(
+        "ncs_contacts",
+        JSON.stringify([
+          { id: "c-1", name: "Sarah (Best Friend)", phone: "555-0192", relationship: "Best Friend" },
+          { id: "c-2", name: "David (Brother)", phone: "555-0143", relationship: "Sibling" },
+        ])
+      );
+      localStorage.setItem("ncs_cards", JSON.stringify(DEFAULT_REALITY_CHECKS));
+      localStorage.setItem("ncs_triggers", JSON.stringify(DEFAULT_TRIGGERS));
+      localStorage.setItem("ncs_pin", JSON.stringify({ isEnabled: false, pinHash: "" }));
+      localStorage.setItem("ncs_protection", JSON.stringify({ isActive: false, expiresAt: null, durationHours: null }));
+      localStorage.setItem("ncs_plans", JSON.stringify([]));
+    }
+  },
+
+  // Urges
+  getUrges: (): UrgeEvent[] => {
+    return JSON.parse(localStorage.getItem("ncs_urges") || "[]");
+  },
+  saveUrge: (urge: Omit<UrgeEvent, "id" | "timestamp"> & { id?: string; timestamp?: number }) => {
+    const list = db.getUrges();
+    const newUrge: UrgeEvent = {
+      id: urge.id || `urge-${Date.now()}-${Math.random().toString(36).substr(2, 4)}`,
+      timestamp: urge.timestamp || Date.now(),
+      intensity: urge.intensity,
+      trigger: urge.trigger,
+      emotion: urge.emotion,
+      whatHelped: urge.whatHelped,
+      notes: urge.notes,
+    };
+    list.unshift(newUrge);
+    localStorage.setItem("ncs_urges", JSON.stringify(list));
+    notify("urges");
+  },
+
+  // Journals
+  getJournals: (): JournalEntry[] => {
+    return JSON.parse(localStorage.getItem("ncs_journals") || "[]");
+  },
+  saveJournal: (entry: Omit<JournalEntry, "id" | "timestamp">) => {
+    const list = db.getJournals();
+    const newEntry: JournalEntry = {
+      id: `journal-${Date.now()}`,
+      timestamp: Date.now(),
+      emotion: entry.emotion,
+      trigger: entry.trigger,
+      whatNeeded: entry.whatNeeded,
+      notes: entry.notes,
+    };
+    list.unshift(newEntry);
+    localStorage.setItem("ncs_journals", JSON.stringify(list));
+    notify("journals");
+  },
+  deleteJournal: (id: string) => {
+    const list = db.getJournals().filter((x) => x.id !== id);
+    localStorage.setItem("ncs_journals", JSON.stringify(list));
+    notify("journals");
+  },
+
+  // Reality Checks
+  getCards: (): RealityCheckCard[] => {
+    const stored = localStorage.getItem("ncs_cards");
+    if (!stored) return DEFAULT_REALITY_CHECKS;
+    return JSON.parse(stored);
+  },
+  saveCard: (card: Omit<RealityCheckCard, "id">) => {
+    const list = db.getCards();
+    const newCard: RealityCheckCard = {
+      id: `card-${Date.now()}`,
+      cognitiveDistortion: card.cognitiveDistortion,
+      objectiveReality: card.objectiveReality,
+      isCustom: true,
+    };
+    list.push(newCard);
+    localStorage.setItem("ncs_cards", JSON.stringify(list));
+    notify("cards");
+  },
+  deleteCard: (id: string) => {
+    const list = db.getCards().filter((x) => x.id !== id);
+    localStorage.setItem("ncs_cards", JSON.stringify(list));
+    notify("cards");
+  },
+
+  // Support Contacts
+  getContacts: (): SupportContact[] => {
+    return JSON.parse(localStorage.getItem("ncs_contacts") || "[]");
+  },
+  saveContact: (contact: Omit<SupportContact, "id"> & { id?: string }) => {
+    const list = db.getContacts();
+    if (contact.id) {
+      const idx = list.findIndex((c) => c.id === contact.id);
+      if (idx !== -1) {
+        list[idx] = { ...list[idx], ...contact };
+      }
+    } else {
+      if (list.length >= 3) return; // Limit to 3 contacts
+      list.push({
+        id: `contact-${Date.now()}`,
+        name: contact.name,
+        phone: contact.phone,
+        relationship: contact.relationship,
+      });
+    }
+    localStorage.setItem("ncs_contacts", JSON.stringify(list));
+    notify("contacts");
+  },
+  deleteContact: (id: string) => {
+    const list = db.getContacts().filter((c) => c.id !== id);
+    localStorage.setItem("ncs_contacts", JSON.stringify(list));
+    notify("contacts");
+  },
+
+  // Trigger Domains
+  getTriggers: (): TriggerDomain[] => {
+    const stored = localStorage.getItem("ncs_triggers");
+    if (!stored) return DEFAULT_TRIGGERS;
+    return JSON.parse(stored);
+  },
+  saveTrigger: (trigger: Omit<TriggerDomain, "id">) => {
+    const list = db.getTriggers();
+    const newTrig: TriggerDomain = {
+      id: `trigger-${Date.now()}`,
+      name: trigger.name,
+      url: trigger.url,
+      delaySeconds: trigger.delaySeconds,
+    };
+    list.push(newTrig);
+    localStorage.setItem("ncs_triggers", JSON.stringify(list));
+    notify("triggers");
+  },
+  deleteTrigger: (id: string) => {
+    const list = db.getTriggers().filter((t) => t.id !== id);
+    localStorage.setItem("ncs_triggers", JSON.stringify(list));
+    notify("triggers");
+  },
+
+  // Protection Mode
+  getProtectionState: (): ProtectionModeState => {
+    const empty = { isActive: false, expiresAt: null, durationHours: null };
+    const stored = localStorage.getItem("ncs_protection");
+    if (!stored) return empty;
+    const state = JSON.parse(stored) as ProtectionModeState;
+
+    // Check if expired
+    if (state.isActive && state.expiresAt && Date.now() > state.expiresAt) {
+      const expiredState = empty;
+      localStorage.setItem("ncs_protection", JSON.stringify(expiredState));
+      return expiredState;
+    }
+    return state;
+  },
+  setProtectionState: (hours: number | null) => {
+    if (hours === null) {
+      const cleared = { isActive: false, expiresAt: null, durationHours: null };
+      localStorage.setItem("ncs_protection", JSON.stringify(cleared));
+    } else {
+      const expiresAt = Date.now() + hours * 60 * 60 * 1000;
+      const state = { isActive: true, expiresAt, durationHours: hours };
+      localStorage.setItem("ncs_protection", JSON.stringify(state));
+    }
+    notify("protection");
+  },
+
+  // PIN
+  getPinSettings: (): PinSettings => {
+    return JSON.parse(localStorage.getItem("ncs_pin") || '{"isEnabled":false,"pinHash":""}');
+  },
+  setPinSettings: (settings: PinSettings) => {
+    localStorage.setItem("ncs_pin", JSON.stringify(settings));
+    notify("pin");
+  },
+
+  // Anti Relapse Plans
+  getPlans: (): AntiRelapsePlan[] => {
+    return JSON.parse(localStorage.getItem("ncs_plans") || "[]");
+  },
+  savePlan: (plan: AntiRelapsePlan) => {
+    const list = db.getPlans();
+    list.unshift(plan);
+    localStorage.setItem("ncs_plans", JSON.stringify(list));
+    notify("plans");
+  },
+  deletePlan: (id: string) => {
+    const list = db.getPlans().filter((p) => p.id !== id);
+    localStorage.setItem("ncs_plans", JSON.stringify(list));
+    notify("plans");
+  },
+
+  // Database Management
+  exportAllData: (): string => {
+    const data = {
+      urges: db.getUrges(),
+      journals: db.getJournals(),
+      cards: db.getCards(),
+      contacts: db.getContacts(),
+      triggers: db.getTriggers(),
+      pin: db.getPinSettings(),
+      protection: db.getProtectionState(),
+      plans: db.getPlans(),
+    };
+    return JSON.stringify(data, null, 2);
+  },
+
+  importAllData: (jsonStr: string): boolean => {
+    try {
+      const data = JSON.parse(jsonStr);
+      if (data.urges) localStorage.setItem("ncs_urges", JSON.stringify(data.urges));
+      if (data.journals) localStorage.setItem("ncs_journals", JSON.stringify(data.journals));
+      if (data.cards) localStorage.setItem("ncs_cards", JSON.stringify(data.cards));
+      if (data.contacts) localStorage.setItem("ncs_contacts", JSON.stringify(data.contacts));
+      if (data.triggers) localStorage.setItem("ncs_triggers", JSON.stringify(data.triggers));
+      if (data.pin) localStorage.setItem("ncs_pin", JSON.stringify(data.pin));
+      if (data.protection) localStorage.setItem("ncs_protection", JSON.stringify(data.protection));
+      if (data.plans) localStorage.setItem("ncs_plans", JSON.stringify(data.plans));
+
+      // notify all
+      notify("urges");
+      notify("journals");
+      notify("cards");
+      notify("contacts");
+      notify("triggers");
+      notify("pin");
+      notify("protection");
+      notify("plans");
+      return true;
+    } catch (e) {
+      console.error("Failed to import backup data", e);
+      return false;
+    }
+  },
+
+  clearAllData: () => {
+    localStorage.removeItem("ncs_urges");
+    localStorage.removeItem("ncs_journals");
+    localStorage.removeItem("ncs_contacts");
+    localStorage.removeItem("ncs_cards");
+    localStorage.removeItem("ncs_triggers");
+    localStorage.removeItem("ncs_pin");
+    localStorage.removeItem("ncs_protection");
+    localStorage.removeItem("ncs_plans");
+    // re-initialize empty state
+    db.init();
+    // notify
+    notify("urges");
+    notify("journals");
+    notify("cards");
+    notify("contacts");
+    notify("triggers");
+    notify("pin");
+    notify("protection");
+    notify("plans");
+  },
+};
