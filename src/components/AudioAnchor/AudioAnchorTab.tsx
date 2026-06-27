@@ -1,0 +1,241 @@
+import React, { useState, useEffect } from 'react';
+import {
+  Volume2,
+  Mic,
+  Radio,
+  Library,
+  Play,
+  Square,
+  Heart,
+  Sparkles,
+} from 'lucide-react';
+import { audioAnchorService } from '../../services/audioAnchorService';
+import { SoundLibrary } from './SoundLibrary';
+import { AnchorRecorder } from './AnchorRecorder';
+import { BinauralBeats } from './BinauralBeats';
+import { AnchorPlayer } from './AnchorPlayer';
+import { MyAnchors } from './MyAnchors';
+import type { AudioAnchor } from '../../types/audioAnchor';
+import { subscribe } from '../../utils/db';
+import { useTranslation } from 'react-i18next';
+
+export const AudioAnchorTab: React.FC = () => {
+  const { t } = useTranslation();
+  const [activeTab, setActiveTab] = useState('library');
+  const [playingAnchor, setPlayingAnchor] = useState<AudioAnchor | null>(null);
+  const [showRecorder, setShowRecorder] = useState(false);
+  const [showBinaural, setShowBinaural] = useState(false);
+
+  const [anchors, setAnchors] = useState<AudioAnchor[]>([]);
+  const [favorites, setFavorites] = useState<AudioAnchor[]>([]);
+
+  const loadData = async () => {
+    setAnchors(await audioAnchorService.getAllAnchors());
+    setFavorites(await audioAnchorService.getFavorites());
+  };
+
+  useEffect(() => {
+    loadData();
+    return subscribe("audioAnchors", loadData);
+  }, []);
+
+  const handlePlayAnchor = async (anchor: AudioAnchor) => {
+    if (playingAnchor?.id === anchor.id) {
+      await audioAnchorService.stopPlayback();
+      setPlayingAnchor(null);
+    } else {
+      await audioAnchorService.playAnchor(anchor);
+      setPlayingAnchor(anchor);
+    }
+  };
+
+  const handleStop = async () => {
+    await audioAnchorService.stopPlayback();
+    setPlayingAnchor(null);
+  };
+
+  const handleToggleFavorite = async (anchor: AudioAnchor) => {
+    await audioAnchorService.updateAnchor(anchor.id, {
+      isFavorite: !anchor.isFavorite,
+    });
+  };
+
+  const handleSaveRecording = async (anchor: AudioAnchor) => {
+    await audioAnchorService.saveAnchor(anchor);
+    setShowRecorder(false);
+  };
+
+  const handleDeleteAnchor = async (id: string) => {
+    if (playingAnchor?.id === id) {
+      await handleStop();
+    }
+    await audioAnchorService.deleteAnchor(id);
+  };
+
+  return (
+    <div className="space-y-4 pb-24">
+      <div className="flex items-center justify-between">
+        <div>
+          <h2 className="text-2xl font-bold text-violet-800 dark:text-violet-200">
+            🎧 {t("Audio Anchor", "Аудио-якорь")}
+          </h2>
+          <p className="text-sm text-slate-500 dark:text-slate-400">
+            {t("Sounds and affirmations for quick calming", "Звуки и аффирмации для быстрого успокоения")}
+          </p>
+        </div>
+        <div className="flex gap-2">
+          <button
+            onClick={() => setShowRecorder(true)}
+            className="flex items-center px-3 py-1.5 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-lg text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+          >
+            <Mic className="w-4 h-4 mr-1" />
+            {t("Record", "Записать")}
+          </button>
+          <button
+            onClick={() => setShowBinaural(true)}
+            className="flex items-center px-3 py-1.5 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-lg text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+          >
+            <Radio className="w-4 h-4 mr-1" />
+            {t("Beats", "Ритмы")}
+          </button>
+        </div>
+      </div>
+
+      {playingAnchor && (
+        <div className="p-4 bg-gradient-to-r from-violet-50 to-purple-50 dark:from-violet-950/30 dark:to-purple-950/30 border border-violet-200 dark:border-violet-800 rounded-xl shadow-sm">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full bg-violet-100 dark:bg-violet-900 flex items-center justify-center animate-pulse">
+                <Volume2 className="w-5 h-5 text-violet-500" />
+              </div>
+              <div>
+                <p className="font-medium text-sm text-slate-800 dark:text-slate-200">{playingAnchor.name}</p>
+                <p className="text-xs text-violet-600 dark:text-violet-400 font-medium">{t("Playing now", "Сейчас играет")}</p>
+              </div>
+            </div>
+            <button 
+              onClick={handleStop}
+              className="p-2 bg-white dark:bg-slate-800 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors border border-slate-200 dark:border-slate-700"
+            >
+              <Square className="w-4 h-4 text-slate-700 dark:text-slate-300" />
+            </button>
+          </div>
+        </div>
+      )}
+
+      <div className="flex border-b border-slate-200 dark:border-slate-800 mt-6">
+        {[
+          { id: 'library', icon: Library, label: t('Library', 'Библиотека') },
+          { id: 'my_anchors', icon: Sparkles, label: t('My Anchors', 'Мои якоря') },
+          { id: 'favorites', icon: Heart, label: t('Favorites', 'Избранное') }
+        ].map(tab => (
+          <button
+            key={tab.id}
+            onClick={() => setActiveTab(tab.id)}
+            className={`flex-1 flex items-center justify-center gap-2 py-3 text-sm font-medium border-b-2 transition-colors ${
+              activeTab === tab.id
+                ? 'border-violet-500 text-violet-600 dark:text-violet-400'
+                : 'border-transparent text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200'
+            }`}
+          >
+            <tab.icon className="w-4 h-4" />
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="mt-4">
+        {activeTab === 'library' && (
+          <SoundLibrary
+            playingSoundId={playingAnchor?.soundId || null}
+            onPlay={(soundId, volume) => {
+              const anchor: AudioAnchor = {
+                id: `builtin_${soundId}`,
+                name: soundId,
+                type: 'soundscape',
+                createdAt: Date.now(),
+                useCount: 0,
+                isFavorite: false,
+                soundId,
+                volume,
+                fadeInDuration: 2000,
+                autoPlayOnUrge: false,
+              };
+              handlePlayAnchor(anchor);
+            }}
+            onStop={handleStop}
+          />
+        )}
+
+        {activeTab === 'my_anchors' && (
+          <MyAnchors
+            anchors={anchors}
+            playingAnchorId={playingAnchor?.id || null}
+            onPlay={handlePlayAnchor}
+            onStop={handleStop}
+            onFavorite={handleToggleFavorite}
+            onDelete={handleDeleteAnchor}
+            onRecordNew={() => setShowRecorder(true)}
+          />
+        )}
+
+        {activeTab === 'favorites' && (
+          <div className="space-y-3">
+            {favorites?.length === 0 ? (
+              <div className="text-center py-10 bg-slate-50 dark:bg-slate-900 border border-dashed border-slate-200 dark:border-slate-800 rounded-2xl">
+                <div className="text-4xl mb-3">💜</div>
+                <p className="text-slate-700 dark:text-slate-300 font-medium">{t("No favorite anchors", "Нет избранных якорей")}</p>
+                <p className="text-xs text-slate-500 mt-1">
+                  {t("Tap the heart icon to add favorites", "Нажми на сердечко, чтобы добавить в избранное")}
+                </p>
+              </div>
+            ) : (
+              <div className="space-y-3">
+                {favorites?.map(anchor => (
+                  <AnchorPlayer
+                    key={anchor.id}
+                    anchor={anchor}
+                    isPlaying={playingAnchor?.id === anchor.id}
+                    onPlay={() => handlePlayAnchor(anchor)}
+                    onStop={handleStop}
+                    onFavorite={() => handleToggleFavorite(anchor)}
+                    onDelete={() => handleDeleteAnchor(anchor.id)}
+                  />
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+
+      {showRecorder && (
+        <AnchorRecorder
+          onSave={handleSaveRecording}
+          onClose={() => setShowRecorder(false)}
+        />
+      )}
+
+      {showBinaural && (
+        <BinauralBeats
+          onClose={() => setShowBinaural(false)}
+          onPlay={(preset, volume) => {
+            const anchor: AudioAnchor = {
+              id: `binaural_${preset.id}`,
+              name: preset.nameRu,
+              type: 'binaural_beats',
+              createdAt: Date.now(),
+              useCount: 0,
+              isFavorite: false,
+              binauralPreset: preset,
+              volume,
+              fadeInDuration: 3000,
+              autoPlayOnUrge: false,
+            };
+            handlePlayAnchor(anchor);
+            setShowBinaural(false);
+          }}
+        />
+      )}
+    </div>
+  );
+};

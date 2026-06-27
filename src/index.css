@@ -23,3 +23,30 @@
     100% { transform: translate(-50%, 0) scale(1); opacity: 1; }
   }
 }
+
+/* Для карточек */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Плавающая анимация для эмодзи */
+@keyframes emoji-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-float {
+  animation: emoji-float 3s ease-in-out infinite;
+}

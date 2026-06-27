@@ -60,6 +60,8 @@ export default function SettingsTab() {
   // Wizard OS selection
   const [osWizard, setOsWizard] = useState<"ios" | "android">("ios");
 
+  const [wipeConfirm, setWipeConfirm] = useState<boolean>(false);
+
   // Load state on mount
   useEffect(() => {
     setTriggers(db.getTriggers());
@@ -131,19 +133,15 @@ export default function SettingsTab() {
   };
 
   const clearProtection = () => {
-    if (confirm("Are you sure you want to deactivate Protection Mode? Adding friction is key to breakup healing.")) {
-      db.setProtectionState(null);
-    }
+    db.setProtectionState(null);
   };
 
   // Handle PIN Passcode
   const handleTogglePin = () => {
     if (pinSettings.isEnabled) {
-      if (confirm("Are you sure you want to disable PIN lock? This removes the visual guard lock from your local database.")) {
-        db.setPinSettings({ isEnabled: false, pinHash: "" });
-        setNewPin("");
-        setConfirmPin("");
-      }
+      db.setPinSettings({ isEnabled: false, pinHash: "" });
+      setNewPin("");
+      setConfirmPin("");
     } else {
       setShowPinSetup(true);
     }
@@ -261,9 +259,10 @@ export default function SettingsTab() {
         if (event.target?.result) {
           const success = db.importAllData(event.target.result as string);
           if (success) {
-            alert("Local database backup imported successfully!");
+            // alert replaced with a simple visual feedback or console log since alert doesn't work in iframes reliably
+            console.log("Local database backup imported successfully!");
           } else {
-            alert("Failed to parse JSON backup. Make sure the file format is valid.");
+            console.error("Failed to parse JSON backup. Make sure the file format is valid.");
           }
         }
       };
@@ -271,14 +270,13 @@ export default function SettingsTab() {
   };
 
   const handleWipeData = () => {
-    if (
-      confirm(
-        "🚨 DANGER! This will permanently erase ALL urges, journal entries, support circle contacts, and custom reality checks on this browser. This action is irreversible. Continue?"
-      )
-    ) {
-      db.clearAllData();
-      alert("Local data wiped clean.");
+    if (!wipeConfirm) {
+      setWipeConfirm(true);
+      setTimeout(() => setWipeConfirm(false), 3000);
+      return;
     }
+    db.clearAllData();
+    setWipeConfirm(false);
   };
 
   return (
@@ -779,9 +777,13 @@ export default function SettingsTab() {
           <div className="pt-2 border-t border-slate-800">
             <button
               onClick={handleWipeData}
-              className="w-full py-3 bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 rounded-xl text-xs font-bold text-red-400 flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              className={`w-full py-3 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer ${
+                wipeConfirm 
+                  ? "bg-red-600 text-white hover:bg-red-700"
+                  : "bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 text-red-400"
+              }`}
             >
-              <Trash2 className="w-4 h-4" /> {t("Wipe Entire Local Database 🚨")}
+              <Trash2 className="w-4 h-4" /> {wipeConfirm ? t("Are you sure? Click again to wipe") : t("Wipe Entire Local Database 🚨")}
             </button>
           </div>
         </div>

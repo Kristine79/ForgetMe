@@ -11,7 +11,7 @@ import {
 import { processGardenAction } from "./gardenEngine";
 
 // Simple pub/sub system to notify components when data changes
-type DBEvent = "urges" | "journals" | "cards" | "contacts" | "triggers" | "pin" | "protection" | "plans" | "garden" | "futureLetters" | "triggerZones" | "locationRecords";
+type DBEvent = "urges" | "journals" | "cards" | "contacts" | "triggers" | "pin" | "protection" | "plans" | "garden" | "futureLetters" | "triggerZones" | "locationRecords" | "audioAnchors";
 const listeners: Record<DBEvent, Set<() => void>> = {
   urges: new Set(),
   journals: new Set(),
@@ -25,6 +25,7 @@ const listeners: Record<DBEvent, Set<() => void>> = {
   futureLetters: new Set(),
   triggerZones: new Set(),
   locationRecords: new Set(),
+  audioAnchors: new Set(),
 };
 
 export function subscribe(event: DBEvent, callback: () => void): () => void {
@@ -245,6 +246,7 @@ export const db = {
       localStorage.setItem("ncs_letterDeliveries", JSON.stringify([]));
       localStorage.setItem("ncs_triggerZones", JSON.stringify([]));
       localStorage.setItem("ncs_locationRecords", JSON.stringify([]));
+      localStorage.setItem("ncs_audioAnchors", JSON.stringify([]));
     }
   },
 
@@ -541,6 +543,30 @@ export const db = {
     notify("locationRecords");
   },
 
+  getAudioAnchors: (): any[] => {
+    return JSON.parse(localStorage.getItem("ncs_audioAnchors") || "[]");
+  },
+  saveAudioAnchor: (anchor: any) => {
+    const list = db.getAudioAnchors();
+    list.push(anchor);
+    localStorage.setItem("ncs_audioAnchors", JSON.stringify(list));
+    notify("audioAnchors");
+  },
+  updateAudioAnchor: (id: string, updates: any) => {
+    const list = db.getAudioAnchors();
+    const idx = list.findIndex((a: any) => a.id === id);
+    if (idx !== -1) {
+      list[idx] = { ...list[idx], ...updates };
+      localStorage.setItem("ncs_audioAnchors", JSON.stringify(list));
+      notify("audioAnchors");
+    }
+  },
+  deleteAudioAnchor: (id: string) => {
+    const list = db.getAudioAnchors().filter((a: any) => a.id !== id);
+    localStorage.setItem("ncs_audioAnchors", JSON.stringify(list));
+    notify("audioAnchors");
+  },
+
   // Database Management
   exportAllData: (): string => {
     const data = {
@@ -557,6 +583,7 @@ export const db = {
       letterDeliveries: db.getLetterDeliveries(),
       triggerZones: db.getTriggerZones(),
       locationRecords: db.getLocationRecords(),
+      audioAnchors: db.getAudioAnchors(),
     };
     return JSON.stringify(data, null, 2);
   },
@@ -577,6 +604,7 @@ export const db = {
       if (data.letterDeliveries) localStorage.setItem("ncs_letterDeliveries", JSON.stringify(data.letterDeliveries));
       if (data.triggerZones) localStorage.setItem("ncs_triggerZones", JSON.stringify(data.triggerZones));
       if (data.locationRecords) localStorage.setItem("ncs_locationRecords", JSON.stringify(data.locationRecords));
+      if (data.audioAnchors) localStorage.setItem("ncs_audioAnchors", JSON.stringify(data.audioAnchors));
 
       // notify all
       notify("urges");
@@ -591,6 +619,7 @@ export const db = {
       notify("futureLetters");
       notify("triggerZones");
       notify("locationRecords");
+      notify("audioAnchors");
       return true;
     } catch (e) {
       console.error("Failed to import backup data", e);
@@ -612,6 +641,7 @@ export const db = {
     localStorage.removeItem("ncs_letterDeliveries");
     localStorage.removeItem("ncs_triggerZones");
     localStorage.removeItem("ncs_locationRecords");
+    localStorage.removeItem("ncs_audioAnchors");
     // re-initialize empty state
     db.init();
     // notify
@@ -627,5 +657,6 @@ export const db = {
     notify("futureLetters");
     notify("triggerZones");
     notify("locationRecords");
+    notify("audioAnchors");
   },
 };

@@ -1,0 +1,236 @@
+/**
+ * @copyright Copyright (c) 2024 [Your Full Name]
+ * @license No Contact Shield - Dual License (MIT Non-Commercial / Commercial)
+ * @see https://github.com/[username]/no-contact-shield
+ */
+
+import React, { useState, useEffect } from 'react';
+import { 
+  Mail, 
+  MailOpen, 
+  Clock, 
+  Lock, 
+  Sparkles,
+  ChevronRight,
+} from 'lucide-react';
+import type { FutureLetter } from '../../types/letters';
+
+const Badge = ({ children, variant, className, ...props }: any) => {
+  return (
+    <div className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 ${className || ''}`} {...props}>
+      {children}
+    </div>
+  );
+};
+
+const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+  ({ className, ...props }, ref) => (
+    <div
+      ref={ref}
+      className={`rounded-xl border border-slate-200 bg-white text-slate-950 shadow dark:border-slate-800 dark:bg-slate-950 dark:text-slate-50 ${className || ''}`}
+      {...props}
+    />
+  )
+)
+Card.displayName = "Card"
+
+interface LetterEnvelopeProps {
+  letter: FutureLetter;
+  onClick?: () => void;
+  animation?: 'sealed' | 'opening' | 'opened';
+}
+
+const MOOD_COLORS: Record<string, string> = {
+  hopeful: 'from-blue-400 to-indigo-500',
+  grateful: 'from-amber-400 to-orange-500',
+  determined: 'from-purple-400 to-pink-500',
+  honest: 'from-teal-400 to-cyan-500',
+  forgiving: 'from-green-400 to-emerald-500',
+};
+
+const MOOD_EMOJIS: Record<string, string> = {
+  hopeful: '💙',
+  grateful: '🙏',
+  determined: '✨',
+  honest: '💭',
+  forgiving: '🕊️',
+};
+
+export const LetterEnvelope: React.FC<LetterEnvelopeProps> = ({
+  letter,
+  onClick,
+  animation = 'sealed',
+}) => {
+  const [isAnimating, setIsAnimating] = useState(false);
+  const [showSparkles, setShowSparkles] = useState(false);
+
+  const isDelivered = letter.isRead || letter.deliveryDate <= Date.now();
+  const daysLeft = Math.max(0, Math.ceil((letter.deliveryDate - Date.now()) / (24 * 60 * 60 * 1000)));
+  const gradient = MOOD_COLORS[letter.mood] || 'from-indigo-400 to-purple-500';
+
+  useEffect(() => {
+    if (animation === 'opening') {
+      setIsAnimating(true);
+      setShowSparkles(true);
+      const timer = setTimeout(() => {
+        setIsAnimating(false);
+        setShowSparkles(false);
+      }, 2000);
+      return () => clearTimeout(timer);
+    }
+  }, [animation]);
+
+  if (animation === 'opened') {
+    // Открытое письмо
+    return (
+      <Card
+        className={`relative overflow-hidden cursor-pointer hover:shadow-lg transition-all`}
+        onClick={onClick}
+      >
+        <div className={`absolute inset-0 bg-gradient-to-br ${gradient} opacity-10`} />
+        <div className="relative p-4">
+          <div className="flex items-start gap-3">
+            <div className="text-3xl">{MOOD_EMOJIS[letter.mood] || '💌'}</div>
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center gap-2">
+                <h3 className="font-semibold text-gray-800 dark:text-gray-200 truncate">
+                  {letter.title}
+                </h3>
+                {letter.reaction && (
+                  <span className="text-lg">{letter.reaction}</span>
+                )}
+              </div>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5 line-clamp-2">
+                {letter.content}
+              </p>
+              <div className="flex items-center gap-2 mt-2">
+                <Badge variant="outline" className="text-xs">
+                  <MailOpen className="w-3 h-3 mr-1" />
+                  Прочитано {letter.readAt ? new Date(letter.readAt).toLocaleDateString('ru-RU') : ''}
+                </Badge>
+              </div>
+            </div>
+            <ChevronRight className="w-5 h-5 text-gray-400 flex-shrink-0" />
+          </div>
+        </div>
+      </Card>
+    );
+  }
+
+  // Запечатанный конверт
+  return (
+    <Card
+      className={`relative overflow-hidden cursor-pointer transition-all duration-500 ${
+        isAnimating ? 'scale-105 shadow-2xl' : 'hover:shadow-lg hover:-translate-y-0.5'
+      } ${isDelivered ? 'border-indigo-300 dark:border-indigo-700' : 'border-gray-200 dark:border-gray-700'}`}
+      onClick={onClick}
+    >
+      {/* Фон */}
+      <div className={`absolute inset-0 bg-gradient-to-br ${gradient} ${
+        isDelivered ? 'opacity-20' : 'opacity-5'
+      } transition-opacity duration-500`} />
+
+      {/* Эффект открытия */}
+      {isAnimating && (
+        <div className="absolute inset-0 flex items-center justify-center z-10">
+          <div className="text-6xl animate-bounce">✉️</div>
+        </div>
+      )}
+
+      {/* Частицы */}
+      {showSparkles && (
+        <div className="absolute inset-0 pointer-events-none">
+          {Array.from({ length: 8 }).map((_, i) => (
+            <div
+              key={i}
+              className="absolute animate-fall"
+              style={{
+                left: `${10 + Math.random() * 80}%`,
+                animationDelay: `${Math.random() * 0.5}s`,
+                animationDuration: `${1 + Math.random() * 2}s`,
+                fontSize: `${1 + Math.random()}rem`,
+              }}
+            >
+              ✨
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* Содержимое */}
+      <div className={`relative p-4 ${isAnimating ? 'opacity-0' : 'opacity-100'} transition-opacity`}>
+        {/* Печать */}
+        <div className="absolute top-3 right-3">
+          {isDelivered ? (
+            <div className="w-10 h-10 rounded-full bg-indigo-100 dark:bg-indigo-900/50 flex items-center justify-center animate-pulse">
+              <Sparkles className="w-5 h-5 text-indigo-500" />
+            </div>
+          ) : (
+            <div className="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
+              <Lock className="w-4 h-4 text-gray-400" />
+            </div>
+          )}
+        </div>
+
+        {/* Иконка конверта */}
+        <div className="mb-3">
+          <div className={`text-4xl transition-all duration-300 ${
+            isDelivered ? 'animate-bounce' : ''
+          }`}>
+            {isDelivered ? '💌' : '✉️'}
+          </div>
+        </div>
+
+        {/* Информация */}
+        <div>
+          <h3 className="font-semibold text-gray-800 dark:text-gray-200 truncate pr-12">
+            {letter.title}
+          </h3>
+          
+          <div className="flex items-center gap-2 mt-1">
+            {isDelivered ? (
+              <Badge className="bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 text-xs">
+                <MailOpen className="w-3 h-3 mr-1" />
+                Доставлено
+              </Badge>
+            ) : (
+              <Badge variant="outline" className="text-xs">
+                <Clock className="w-3 h-3 mr-1" />
+                {daysLeft === 0 ? 'Сегодня' :
+                 daysLeft === 1 ? 'Завтра' :
+                 `${daysLeft} ${daysLeft < 5 ? 'дня' : 'дней'}`}
+              </Badge>
+            )}
+            <Badge variant="outline" className="text-xs">
+              {MOOD_EMOJIS[letter.mood]}
+            </Badge>
+          </div>
+
+          {/* Дата */}
+          <p className="text-xs text-gray-400 mt-2">
+            {isDelivered
+              ? `Доставлено: ${new Date(letter.deliveryDate).toLocaleDateString('ru-RU', {
+                  day: 'numeric',
+                  month: 'long',
+                })}`
+              : `Будет доставлено: ${new Date(letter.deliveryDate).toLocaleDateString('ru-RU', {
+                  day: 'numeric',
+                  month: 'long',
+                })}`
+            }
+          </p>
+        </div>
+
+        {/* Индикатор "новое" */}
+        {isDelivered && !letter.isRead && (
+          <div className="absolute bottom-3 right-3">
+            <span className="relative flex h-3 w-3">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-3 w-3 bg-red-500" />
+            </span>
+          </div>
+        )}
+      </div>
+    </Card>
+  );
+};

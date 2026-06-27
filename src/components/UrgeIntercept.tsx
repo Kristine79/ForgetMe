@@ -6,6 +6,7 @@ import { db } from "../utils/db";
 import { SupportContact } from "../types";
 import { CoachDialog } from "./AICoach/CoachDialog";
 import { processGardenAction } from "../utils/gardenEngine";
+import { audioAnchorService } from "../services/audioAnchorService";
 
 interface UrgeInterceptProps {
   onBack: () => void;
@@ -33,6 +34,23 @@ export default function UrgeIntercept({ onBack }: UrgeInterceptProps) {
   const [selectedAlternative, setSelectedAlternative] = useState<string>("Guided Breathing");
   const [notes, setNotes] = useState<string>("");
   const [showCoach, setShowCoach] = useState<boolean>(false);
+
+  useEffect(() => {
+    // Attempt to auto-play anchor if configured
+    let didPlay = false;
+    audioAnchorService.getAutoPlayAnchor().then((anchor) => {
+      if (anchor) {
+        audioAnchorService.playAnchor(anchor);
+        didPlay = true;
+      }
+    });
+
+    return () => {
+      if (didPlay) {
+        audioAnchorService.stopPlayback();
+      }
+    };
+  }, []);
 
   const contacts = db.getContacts();
   const realityChecks = db.getCards();

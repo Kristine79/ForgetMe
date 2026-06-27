@@ -1,25 +1,263 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { MapPin, Navigation, AlertTriangle, Plus } from 'lucide-react';
+import { ZONE_TYPE_ICONS, ALERT_COLORS } from '../../types/location';
 import type { TriggerZone, GeoCoordinate } from '../../types/location';
-import { useTranslation } from 'react-i18next';
+
+const Badge = ({ children, variant, className, ...props }: any) => {
+  return (
+    <div className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 ${className || ''}`} {...props}>
+      {children}
+    </div>
+  );
+};
+
+const UICard = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+  ({ className, ...props }, ref) => (
+    <div
+      ref={ref}
+      className={`rounded-xl border border-slate-200 bg-white text-slate-950 shadow dark:border-slate-800 dark:bg-slate-950 dark:text-slate-50 ${className || ''}`}
+      {...props}
+    />
+  )
+)
+UICard.displayName = "Card"
 
 interface LocationMapProps {
   zones: TriggerZone[];
-  currentLocation: GeoCoordinate | null;
-  suggestions: GeoCoordinate[];
+  currentLocation?: GeoCoordinate | null;
+  suggestions?: GeoCoordinate[];
+  onAddZone?: (coordinate: GeoCoordinate) => void;
+  onSelectZone?: (zone: TriggerZone) => void;
 }
 
-export const LocationMap: React.FC<LocationMapProps> = ({ zones, currentLocation, suggestions }) => {
-  const { t } = useTranslation();
-  return (
-    <div className="bg-slate-100 dark:bg-slate-800/50 rounded-xl p-6 text-center border border-slate-200 dark:border-slate-800">
-      <div className="text-4xl mb-3">🗺️</div>
-      <h3 className="font-medium text-slate-800 dark:text-slate-200 mb-1">{t("Map visualization", "Визуализация карты")}</h3>
-      <p className="text-sm text-slate-500">{t("This feature requires a map provider integration.", "Эта функция требует интеграции с картографическим сервисом.")}</p>
+// Преобразование координат в позиции на холсте
+const coordToPixel = (
+  coord: GeoCoordinate,
+  center: GeoCoordinate,
+  scale: number,
+  width: number,
+  height: number
+): { x: number; y: number } => {
+  const x = width / 2 + (coord.longitude - center.longitude) * scale * 100000;
+  const y = height / 2 - (coord.latitude - center.latitude) * scale * 100000;
+  return { x: Math.max(20, Math.min(width - 20, x)), y: Math.max(20, Math.min(height - 20, y)) };
+};
+
+export const LocationMap: React.FC<LocationMapProps> = ({
+  zones,
+  currentLocation,
+  suggestions = [],
+  onAddZone,
+  onSelectZone,
+}) => {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [dimensions, setDimensions] = useState({ width: 400, height: 300 });
+  const [hoveredZone, setHoveredZone] = useState<TriggerZone | null>(null);
+  const [tooltipPos, setTooltipPos] = useState({ x: 0, y: 0 });
+
+  // Адаптивный размер
+  useEffect(() => {
+    const updateSize = () => {
+      if (containerRef.current) {
+        const width = containerRef.current.clientWidth;
+        setDimensions({ width, height: Math.round(width * 0.6) });
+      }
+    };
+    updateSize();
+    window.addEventListener('resize', updateSize);
+    return () => window.removeEventListener('resize', updateSize);
+  }, []);
+
+  // Отрисовка карты
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const { width, height } = dimensions;
+    canvas.width = width * 2;
+    canvas.height = height * 2;
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
+    ctx.scale(2, 2);
+
+    // Центр карты
+    let center: GeoCoordinate;
+    if (currentLocation) {
+      center = currentLocation;
+    } else if (zones.length > 0) {
+      center = zones[0].center;
+    } else {
+      center = { latitude: 55.7558, longitude: 37.6173, accuracy: 0, timestamp: Date.now() };
+    }
+
+    const scale = 0.0005;
+
+    // Фон
+    const bgGradient = ctx.createLinearGradient(0, 0, width, height);
+    bgGradient.addColorStop(0, '#e0f2fe');
+    bgGradient.addColorStop(0.5, '#f0fdf4');
+    bgGradient.addColorStop(1, '#fef3c7');
+    ctx.fillStyle = bgGradient;
+    ctx.fillRect(0, 0, width, height);
+
+    // Сетка
+    ctx.strokeStyle = 'rgba(0,0,0,0.05)';
+    ctx.lineWidth = 0.5;
+    const gridSize = 40;
+    for (let x = 0; x < width; x += gridSize) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, height);
+      ctx.stroke();
+    }
+    for (let y = 0; y < height; y += gridSize) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(width, y);
+      ctx.stroke();
+    }
+
+    // Зоны
+    zones.filter(z => z.isActive).forEach(zone => {
+      const pos = coordToPixel(zone.center, center, scale, width, height);
+      const radiusInPixels = Math.max(15, zone.radius * scale * 10);
+
+      // Радиус зоны
+      const zoneGradient = ctx.createRadialGradient(pos.x, pos.y, 0, pos.x, pos.y, radiusInPixels);
+      zoneGradient.addColorStop(0, 'rgba(239, 68, 68, 0.2)');
+      zoneGradient.addColorStop(0.7, 'rgba(239, 68, 68, 0.1)');
+      zoneGradient.addColorStop(1, 'rgba(239, 68, 68, 0)');
+      ctx.fillStyle = zoneGradient;
+      ctx.beginPath();
+      ctx.arc(pos.x, pos.y, radiusInPixels, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Граница зоны
+      ctx.strokeStyle = 'rgba(239, 68, 68, 0.5)';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([5, 5]);
+      ctx.beginPath();
+      ctx.arc(pos.x, pos.y, radiusInPixels, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Иконка зоны
+      ctx.fillStyle = '#ef4444';
+      ctx.beginPath();
+      ctx.arc(pos.x, pos.y, 10, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = 'white';
+      ctx.font = '14px serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(ZONE_TYPE_ICONS[zone.type] || '📍', pos.x, pos.y);
+    });
+
+    // Текущая позиция
+    if (currentLocation) {
+      const pos = coordToPixel(currentLocation, center, scale, width, height);
       
-      <div className="mt-4 text-xs text-slate-400 flex flex-wrap justify-center gap-3">
-        <span>📍 {t("Zones:", "Зон:")} {zones.length}</span>
-        <span>🧍 {t("Current location:", "Текущая позиция:")} {currentLocation ? t("Found", "Найдена") : t("Unknown", "Неизвестна")}</span>
-      </div>
+      // Пульсирующий круг
+      const pulseGradient = ctx.createRadialGradient(pos.x, pos.y, 0, pos.x, pos.y, 20);
+      pulseGradient.addColorStop(0, 'rgba(59, 130, 246, 0.5)');
+      pulseGradient.addColorStop(1, 'rgba(59, 130, 246, 0)');
+      ctx.fillStyle = pulseGradient;
+      ctx.beginPath();
+      ctx.arc(pos.x, pos.y, 20, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Точка
+      ctx.fillStyle = '#3b82f6';
+      ctx.beginPath();
+      ctx.arc(pos.x, pos.y, 6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = 'white';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+
+    // Предложенные зоны
+    suggestions.forEach((coord, i) => {
+      const pos = coordToPixel(coord, center, scale, width, height);
+      ctx.fillStyle = 'rgba(168, 85, 247, 0.6)';
+      ctx.beginPath();
+      ctx.arc(pos.x, pos.y, 8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = 'white';
+      ctx.font = '10px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('?', pos.x, pos.y);
+    });
+  }, [zones, currentLocation, suggestions, dimensions]);
+
+  // Обработка клика для добавления зоны
+  const handleCanvasClick = (e: React.MouseEvent<HTMLCanvasElement>) => {
+    if (!canvasRef.current || !onAddZone) return;
+    const rect = canvasRef.current.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    
+    // Грубое преобразование обратно в координаты
+    const center = currentLocation || { latitude: 55.7558, longitude: 37.6173, accuracy: 0, timestamp: Date.now() };
+    const scale = 0.0005;
+    const lon = center.longitude + (x - dimensions.width / 2) / (scale * 100000);
+    const lat = center.latitude - (y - dimensions.height / 2) / (scale * 100000);
+    
+    onAddZone({ latitude: lat, longitude: lon, accuracy: 10, timestamp: Date.now() });
+  };
+
+  return (
+    <div ref={containerRef}>
+      <UICard className="overflow-hidden">
+        <div className="relative">
+          <canvas
+            ref={canvasRef}
+            className="w-full cursor-crosshair"
+            onClick={handleCanvasClick}
+          />
+          
+          {/* Подсказка */}
+          {onAddZone && (
+            <div className="absolute bottom-2 left-2 bg-white/80 dark:bg-gray-800/80 backdrop-blur rounded-full px-3 py-1 text-xs flex items-center gap-1">
+              <Plus className="w-3 h-3" />
+              <span>Нажми на карту, чтобы добавить зону</span>
+            </div>
+          )}
+
+          {/* Легенда */}
+          <div className="absolute top-2 right-2 space-y-1">
+            {zones.filter(z => z.isActive).slice(0, 3).map(zone => (
+              <Badge 
+                key={zone.id} 
+                className="bg-white/80 dark:bg-gray-800/80 backdrop-blur cursor-pointer text-xs"
+                onClick={() => onSelectZone?.(zone)}
+              >
+                {ZONE_TYPE_ICONS[zone.type]} {zone.name}
+              </Badge>
+            ))}
+            {currentLocation && (
+              <Badge className="bg-blue-100/80 dark:bg-blue-900/50 backdrop-blur text-xs">
+                <Navigation className="w-3 h-3 mr-1" /> Вы здесь
+              </Badge>
+            )}
+          </div>
+        </div>
+
+        {/* Инфо */}
+        <div className="p-3 border-t">
+          <div className="flex items-center justify-between text-xs text-gray-500">
+            <span>📍 {zones.filter(z => z.isActive).length} активных зон</span>
+            {currentLocation && (
+              <span>🟢 Местоположение определено</span>
+            )}
+          </div>
+        </div>
+      </UICard>
     </div>
   );
 };
