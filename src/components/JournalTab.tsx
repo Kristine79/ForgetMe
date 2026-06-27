@@ -5,6 +5,8 @@ import { useTranslation } from "react-i18next";
 import { db, subscribe } from "../utils/db";
 import { JournalEntry } from "../types";
 
+import { processGardenAction } from "../utils/gardenEngine";
+
 export default function JournalTab() {
   const { t } = useTranslation();
   const [entries, setEntries] = useState<JournalEntry[]>([]);
@@ -54,6 +56,10 @@ export default function JournalTab() {
       whatNeeded,
       notes,
     });
+
+    const gardenState = db.getGardenState();
+    const result = processGardenAction('journal_written', gardenState);
+    db.updateGardenState(result);
 
     // Reset form
     setTrigger("");

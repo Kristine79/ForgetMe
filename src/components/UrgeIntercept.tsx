@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { db } from "../utils/db";
 import { SupportContact } from "../types";
 import { CoachDialog } from "./AICoach/CoachDialog";
+import { processGardenAction } from "../utils/gardenEngine";
 
 interface UrgeInterceptProps {
   onBack: () => void;
@@ -146,8 +147,14 @@ export default function UrgeIntercept({ onBack }: UrgeInterceptProps) {
       trigger: trigger === "other" ? customTrigger : trigger,
       emotion,
       whatHelped: selectedAlternative,
-      notes: notes || `Sat through urge. Intensity went from ${intensity}/10 to ${postIntensity}/10.`,
+      notes: notes || t("Sat through urge. Intensity went from {{intensity}}/10 to {{postIntensity}}/10.", { intensity, postIntensity, defaultValue: `Sat through urge. Intensity went from ${intensity}/10 to ${postIntensity}/10.` }),
     });
+    
+    // Trigger Garden progress
+    const gardenState = db.getGardenState();
+    const result = processGardenAction('urge_surfed', gardenState);
+    db.updateGardenState(result);
+
     onBack();
   };
 

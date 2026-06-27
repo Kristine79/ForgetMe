@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { useTranslation } from "react-i18next";
 import { db, subscribe } from "../utils/db";
 import { RealityCheckCard } from "../types";
+import { processGardenAction } from "../utils/gardenEngine";
 
 export default function RealityCheckTab() {
   const { t } = useTranslation();
@@ -147,7 +148,15 @@ export default function RealityCheckTab() {
             <div
               key={card.id}
               className="relative h-[240px] perspective-1000 cursor-pointer group"
-              onClick={() => setFlippedCardId(isFlipped ? null : card.id)}
+              onClick={() => {
+                if (!isFlipped) {
+                  // Only count when flipping to the truth
+                  const gardenState = db.getGardenState();
+                  const result = processGardenAction('reality_check_done', gardenState);
+                  db.updateGardenState(result);
+                }
+                setFlippedCardId(isFlipped ? null : card.id);
+              }}
               id={`reality-card-${card.id}`}
             >
               <div

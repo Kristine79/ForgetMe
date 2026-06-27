@@ -1,0 +1,116 @@
+import React, { useState } from 'react';
+import type { GeoCoordinate, TriggerZoneType } from '../../types/location';
+import { useTranslation } from 'react-i18next';
+import { ZONE_TYPE_LABELS, ZONE_TYPE_ICONS } from '../../types/location';
+import { X, MapPin } from 'lucide-react';
+
+interface AddTriggerZoneProps {
+  currentLocation: GeoCoordinate;
+  onSave: (data: {
+    name: string;
+    type: TriggerZoneType;
+    center: GeoCoordinate;
+    radius: number;
+    safeAlternative?: string;
+  }) => void;
+  onClose: () => void;
+}
+
+export const AddTriggerZone: React.FC<AddTriggerZoneProps> = ({ currentLocation, onSave, onClose }) => {
+  const { t } = useTranslation();
+  const [name, setName] = useState('');
+  const [type, setType] = useState<TriggerZoneType>('custom');
+  const [radius, setRadius] = useState(100);
+  const [safeAlternative, setSafeAlternative] = useState('');
+
+  const handleSave = () => {
+    if (!name.trim()) return;
+    onSave({
+      name: name.trim(),
+      type,
+      center: currentLocation, // Using current location for now
+      radius,
+      safeAlternative: safeAlternative.trim() || undefined
+    });
+  };
+
+  return (
+    <div className="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+      <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl w-full max-w-md border border-slate-200 dark:border-slate-800 shadow-xl relative">
+        <button onClick={onClose} className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+          <X className="w-5 h-5" />
+        </button>
+        
+        <h3 className="text-xl font-bold mb-4 text-slate-800 dark:text-slate-200">{t("Add Trigger Zone", "Добавить триггерную зону")}</h3>
+        
+        <div className="space-y-4">
+          <div>
+            <label className="text-xs font-medium text-slate-500 block mb-1">{t("Name", "Название")}</label>
+            <input 
+              value={name} 
+              onChange={e => setName(e.target.value)}
+              placeholder={t("e.g., Cafe on Arbat", "Например, Кафе на Арбате")}
+              className="w-full p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100"
+            />
+          </div>
+
+          <div>
+            <label className="text-xs font-medium text-slate-500 block mb-2">{t("Zone Type", "Тип зоны")}</label>
+            <div className="grid grid-cols-2 gap-2">
+              {(Object.entries(ZONE_TYPE_LABELS) as [TriggerZoneType, string][]).map(([key, label]) => (
+                <button
+                  key={key}
+                  onClick={() => setType(key)}
+                  className={`p-2 text-sm rounded-lg border transition-colors flex items-center justify-center gap-2 ${
+                    type === key 
+                      ? 'border-indigo-500 bg-indigo-50 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-300' 
+                      : 'border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'
+                  }`}
+                >
+                  <span>{ZONE_TYPE_ICONS[key]}</span>
+                  <span>{t(label, label)}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <label className="text-xs font-medium text-slate-500 block mb-1">{t("Radius (meters)", "Радиус (в метрах)")}: {radius}</label>
+            <input 
+              type="range" 
+              min="50" max="500" step="10"
+              value={radius}
+              onChange={e => setRadius(Number(e.target.value))}
+              className="w-full"
+            />
+          </div>
+
+          <div>
+            <label className="text-xs font-medium text-slate-500 block mb-1">{t("Safe Alternative Action", "Альтернативное действие (безопасное)")}</label>
+            <input 
+              value={safeAlternative} 
+              onChange={e => setSafeAlternative(e.target.value)}
+              placeholder={t("e.g., Call a friend", "Например, Позвонить другу")}
+              className="w-full p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100"
+            />
+          </div>
+
+          <div className="bg-sky-50 dark:bg-sky-900/20 p-3 rounded-lg flex items-start gap-2 border border-sky-100 dark:border-sky-800/50 mt-2">
+            <MapPin className="w-4 h-4 text-sky-600 dark:text-sky-400 mt-0.5 flex-shrink-0" />
+            <p className="text-xs text-sky-700 dark:text-sky-300">
+              {t("Zone will be created at your current location.", "Зона будет создана в вашем текущем местоположении.")}
+            </p>
+          </div>
+
+          <button 
+            onClick={handleSave}
+            disabled={!name.trim()}
+            className="w-full py-3 bg-indigo-500 text-white rounded-xl font-medium mt-4 disabled:opacity-50"
+          >
+            {t("Save Zone", "Сохранить зону")}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};

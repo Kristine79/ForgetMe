@@ -4,7 +4,7 @@
  */
 
 import { useState, useEffect } from "react";
-import { Shield, BookOpen, Activity, Users, Settings, Glasses, Brain } from "lucide-react";
+import { Shield, BookOpen, Activity, Users, Settings, Glasses, Brain, Leaf, Mail, MapPin } from "lucide-react";
 import JournalTab from "./components/JournalTab";
 import RealityCheckTab from "./components/RealityCheckTab";
 import SupportTab from "./components/SupportTab";
@@ -13,12 +13,16 @@ import SettingsTab from "./components/SettingsTab";
 import PINLock from "./components/PINLock";
 import UrgeIntercept from "./components/UrgeIntercept";
 import { CoachDialog } from "./components/AICoach/CoachDialog";
+import GardenTab from "./components/Garden/GardenTab";
+import { FutureLetterTab } from "./components/FutureLetter/FutureLetterTab";
+import { WriteLetter } from "./components/FutureLetter/WriteLetter";
+import { LocationTriggersTab } from "./components/LocationTriggers/LocationTriggersTab";
 import { db, subscribe } from "./utils/db";
 import { PinSettings, TriggerDomain, ProtectionModeState } from "./types";
 import { motion, AnimatePresence } from "motion/react";
 import { useTranslation } from "react-i18next";
 
-type TabType = "home" | "journal" | "reality" | "support" | "insights" | "settings";
+type TabType = "home" | "journal" | "reality" | "support" | "insights" | "settings" | "garden" | "letters" | "write_letter" | "locations";
 
 export default function App() {
   const { t } = useTranslation();
@@ -199,6 +203,10 @@ export default function App() {
                   </div>
                 </div>
               )}
+              {activeTab === "garden" && <GardenTab />}
+              {activeTab === "letters" && <FutureLetterTab onWriteNew={() => setActiveTab("write_letter")} />}
+              {activeTab === "write_letter" && <WriteLetter onComplete={() => setActiveTab("letters")} onCancel={() => setActiveTab("letters")} />}
+              {activeTab === "locations" && <LocationTriggersTab />}
               {activeTab === "journal" && <JournalTab />}
               {activeTab === "reality" && <RealityCheckTab />}
               {activeTab === "support" && <SupportTab />}
@@ -212,9 +220,12 @@ export default function App() {
       {/* Bottom Navigation */}
       {!interceptActive && (
         <nav className="sticky bottom-0 z-40 bg-slate-950/90 backdrop-blur-xl border-t border-slate-800/80 pb-safe">
-          <div className="max-w-md mx-auto flex items-center justify-between px-2 py-2">
+          <div className="max-w-md mx-auto flex items-center justify-between px-2 py-2 overflow-x-auto">
             {[
               { id: "home", icon: Shield, label: t("Home") },
+              { id: "letters", icon: Mail, label: t("Letters", "Letters") },
+              { id: "garden", icon: Leaf, label: t("Garden", "Garden") },
+              { id: "locations", icon: MapPin, label: t("Map", "Карта") },
               { id: "journal", icon: BookOpen, label: t("Journal") },
               { id: "reality", icon: Glasses, label: t("Mirrors") },
               { id: "support", icon: Users, label: t("Support") },
