@@ -28,7 +28,7 @@ const Card = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={`rounded-2xl border border-zinc-200 bg-white text-zinc-950 shadow dark:border-zinc-800 dark:bg-[#0f0f0f] dark:text-zinc-50 ${className || ""}`}
+    className={`rounded-2xl border border-zinc-200 bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-2xl border-none text-zinc-200 ${className || ""}`}
     {...props}
   />
 ));
@@ -53,7 +53,7 @@ const Button = ({
       "bg-zinc-900 text-white hover:bg-zinc-900/90 dark:bg-zinc-50 dark:text-zinc-900",
   };
   const sizes: any = {
-    sm: "h-9 px-3 text-xs",
+    sm: "h-9 px-3 text-sm",
     default: "h-10 px-4 py-2",
     lg: "h-11 rounded-md px-8",
     icon: "h-10 w-10",
@@ -72,7 +72,7 @@ const Button = ({
 const Badge = ({ children, variant, className, ...props }: any) => {
   return (
     <div
-      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 ${className || ""}`}
+      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-sm font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 ${className || ""}`}
       {...props}
     >
       {children}
@@ -105,10 +105,10 @@ interface BinauralBeatsProps {
 }
 
 const BRAINWAVE_ICONS: Record<BrainwaveState, React.ReactNode> = {
-  delta: <Moon className="w-4 h-4" />,
-  theta: <Sparkles className="w-4 h-4" />,
-  alpha: <Heart className="w-4 h-4" />,
-  beta: <Zap className="w-4 h-4" />,
+  delta: <Moon strokeWidth={1.5} className="w-4 h-4" />,
+  theta: <Sparkles strokeWidth={1.5} className="w-4 h-4" />,
+  alpha: <Heart strokeWidth={1.5} className="w-4 h-4" />,
+  beta: <Zap strokeWidth={1.5} className="w-4 h-4" />,
 };
 
 const BRAINWAVE_LABELS: Record<BrainwaveState, string> = {
@@ -150,19 +150,19 @@ export const BinauralBeats: React.FC<BinauralBeatsProps> = ({
     <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
       <Card className="w-full max-w-md max-h-[90vh] overflow-y-auto p-6">
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-xl font-bold tracking-tight flex items-center gap-2">
+          <h3 className="text-2xl font-bold tracking-tight flex items-center gap-2">
             <Radio className="w-5 h-5 text-purple-500" />
             Бинауральные ритмы
           </h3>
           <Button variant="ghost" size="sm" onClick={onClose}>
-            <X className="w-4 h-4" />
+            <X strokeWidth={1.5} className="w-4 h-4" />
           </Button>
         </div>
 
         <div className="space-y-4">
           {/* Информация */}
-          <div className="p-3 bg-purple-50 dark:bg-purple-950/30 rounded-xl text-xs text-gray-600 dark:text-gray-300">
-            <Info className="w-3 h-3 inline mr-1" />
+          <div className="p-3 bg-purple-50 dark:bg-purple-950/30 rounded-xl text-sm text-zinc-600 dark:text-zinc-400">
+            <Info strokeWidth={1.5} className="w-3 h-3 inline mr-1" />
             Используй наушники! Бинауральные ритмы работают только при
             раздельном звуке в левом и правом ухе.
           </div>
@@ -172,7 +172,7 @@ export const BinauralBeats: React.FC<BinauralBeatsProps> = ({
             <Button
               variant={activeState === "all" ? "default" : "outline"}
               size="sm"
-              className="text-xs"
+              className="text-sm"
               onClick={() => setActiveState("all")}
             >
               Все
@@ -182,7 +182,7 @@ export const BinauralBeats: React.FC<BinauralBeatsProps> = ({
                 key={state}
                 variant={activeState === state ? "default" : "outline"}
                 size="sm"
-                className="text-xs"
+                className="text-sm"
                 onClick={() => setActiveState(state)}
               >
                 {BRAINWAVE_ICONS[state]}
@@ -200,14 +200,14 @@ export const BinauralBeats: React.FC<BinauralBeatsProps> = ({
               }}
             >
               <div className="flex items-center gap-2 mb-1">
-                <span className="text-lg">
+                <span className="text-xl">
                   {BRAINWAVE_INFO[activeState].emoji}
                 </span>
-                <span className="font-medium text-sm">
+                <span className="font-medium text-base">
                   {BRAINWAVE_INFO[activeState].benefitRu}
                 </span>
               </div>
-              <p className="text-xs text-gray-500">
+              <p className="text-sm text-zinc-500">
                 Частоты: {BRAINWAVE_INFO[activeState].range}
               </p>
             </div>
@@ -242,15 +242,15 @@ export const BinauralBeats: React.FC<BinauralBeatsProps> = ({
                       }}
                     >
                       {isSelected ? (
-                        <Square className="w-3 h-3" />
+                        <Square strokeWidth={1.5} className="w-3 h-3" />
                       ) : (
-                        <Play className="w-3 h-3 ml-0.5" />
+                        <Play strokeWidth={1.5} className="w-3 h-3 ml-0.5" />
                       )}
                     </Button>
 
                     <div className="flex-1 min-w-0">
-                      <h4 className="font-medium text-sm">{preset.nameRu}</h4>
-                      <p className="text-xs text-gray-500 dark:text-gray-400 truncate">
+                      <h4 className="font-medium text-base">{preset.nameRu}</h4>
+                      <p className="text-sm text-zinc-500 dark:text-zinc-400 truncate">
                         {preset.description}
                       </p>
                       <div className="flex items-center gap-2 mt-1">
@@ -274,7 +274,7 @@ export const BinauralBeats: React.FC<BinauralBeatsProps> = ({
 
           {/* Громкость */}
           <div>
-            <label className="text-xs font-medium text-gray-500 mb-2 block">
+            <label className="text-sm font-medium text-zinc-500 mb-2 block">
               Громкость: {volume}%
             </label>
             <Slider
@@ -286,7 +286,7 @@ export const BinauralBeats: React.FC<BinauralBeatsProps> = ({
           </div>
 
           {/* Предупреждение */}
-          <p className="text-[10px] text-gray-400 text-center">
+          <p className="text-[10px] text-zinc-400 text-center">
             ⚠️ Не рекомендуется при эпилепсии. Начинай с низкой громкости.
           </p>
         </div>

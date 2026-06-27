@@ -64,12 +64,12 @@ export default function PINLock({ storedHash, onUnlock }: PINLockProps) {
     >
       <div className="text-center mb-8">
         <div className="mx-auto bg-purple-500/10 text-purple-400 p-4 rounded-full w-16 h-16 flex items-center justify-center mb-4 border border-purple-500/20">
-          <Lock className="w-8 h-8" />
+          <Lock strokeWidth={1.5} className="w-8 h-8" />
         </div>
-        <h1 className="text-2xl font-semibold tracking-tight">
+        <h1 className="text-3xl font-semibold tracking-tight">
           {t("Shield Locked", "Shield Locked")}
         </h1>
-        <p className="text-zinc-400 text-sm mt-1">
+        <p className="text-zinc-400 text-base leading-relaxed mt-1">
           {t(
             "Enter your 4-digit privacy passcode",
             "Enter your 4-digit privacy passcode",
@@ -80,10 +80,10 @@ export default function PINLock({ storedHash, onUnlock }: PINLockProps) {
       {cooldown > 0 ? (
         <div className="text-center p-4 bg-red-500/10 border border-red-500/20 rounded-2xl mb-6 max-w-xs">
           <ShieldAlert className="w-8 h-8 text-red-400 mx-auto mb-2 animate-bounce" />
-          <p className="text-red-400 text-sm font-medium">
+          <p className="text-red-400 text-sm font-bold uppercase tracking-wider">
             {t("Passcode lockout active", "Passcode lockout active")}
           </p>
-          <p className="text-xs text-zinc-400 mt-1">
+          <p className="text-sm text-zinc-400 mt-1">
             {t("Please wait {{count}}s before trying again.", {
               count: cooldown,
               defaultValue: `Please wait ${cooldown}s before trying again.`,
@@ -118,7 +118,7 @@ export default function PINLock({ storedHash, onUnlock }: PINLockProps) {
             <button
               key={num}
               onClick={() => handleKeyPress(num)}
-              className="w-16 h-16 mx-auto rounded-full bg-zinc-800 hover:bg-zinc-700 active:bg-zinc-600 transition-colors flex items-center justify-center text-xl font-medium border border-zinc-700/50"
+              className="w-16 h-16 mx-auto rounded-full bg-zinc-800 hover:bg-zinc-700 active:bg-zinc-600 transition-colors flex items-center justify-center text-2xl font-medium border border-zinc-700/50"
               id={`pin-btn-${num}`}
             >
               {num}
@@ -126,14 +126,14 @@ export default function PINLock({ storedHash, onUnlock }: PINLockProps) {
           ))}
           <button
             onClick={() => setPin("")}
-            className="w-16 h-16 mx-auto flex items-center justify-center text-xs font-semibold text-zinc-400 hover:text-white"
+            className="w-16 h-16 mx-auto flex items-center justify-center text-sm font-semibold text-zinc-400 hover:text-white"
             id="pin-btn-clear"
           >
             {t("Clear", "Clear")}
           </button>
           <button
             onClick={() => handleKeyPress("0")}
-            className="w-16 h-16 mx-auto rounded-full bg-zinc-800 hover:bg-zinc-700 active:bg-zinc-600 transition-colors flex items-center justify-center text-xl font-medium border border-zinc-700/50"
+            className="w-16 h-16 mx-auto rounded-full bg-zinc-800 hover:bg-zinc-700 active:bg-zinc-600 transition-colors flex items-center justify-center text-2xl font-medium border border-zinc-700/50"
             id="pin-btn-0"
           >
             0
@@ -149,7 +149,7 @@ export default function PINLock({ storedHash, onUnlock }: PINLockProps) {
       )}
 
       {attempts > 0 && cooldown === 0 && (
-        <p className="text-xs text-zinc-500 mt-2">
+        <p className="text-sm text-zinc-500 mt-2">
           {t("{{count}} attempts remaining before temporary lockout.", {
             count: 5 - attempts,
             defaultValue: `${5 - attempts} attempts remaining before temporary lockout.`,
@@ -157,7 +157,7 @@ export default function PINLock({ storedHash, onUnlock }: PINLockProps) {
         </p>
       )}
 
-      <div className="mt-auto text-center text-xs text-zinc-600">
+      <div className="mt-auto text-center text-sm text-zinc-600">
         {t(
           "ForgetMe 🛡️ • Privacy First Local Mode",
           "ForgetMe 🛡️ • Privacy First Local Mode",

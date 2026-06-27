@@ -19,9 +19,9 @@ import { processGardenAction } from "../utils/gardenEngine";
 export default function JournalTab() {
   const { t } = useTranslation();
   const [entries, setEntries] = useState<JournalEntry[]>([]);
-  const [emotion, setEmotion] = useState<string>("Loneliness");
+  const [emotion, setEmotion] = useState<string>("");
   const [trigger, setTrigger] = useState<string>("");
-  const [whatNeeded, setWhatNeeded] = useState<string>("Connection");
+  const [whatNeeded, setWhatNeeded] = useState<string>("");
   const [notes, setNotes] = useState<string>("");
 
   // Filtering states
@@ -30,23 +30,24 @@ export default function JournalTab() {
     useState<string>("All");
 
   const emotionsList = [
-    t("Loneliness", "Loneliness"),
-    t("Grief", "Grief"),
-    t("Anger", "Anger"),
-    t("Anxiety", "Anxiety"),
-    t("Nostalgia", "Nostalgia"),
-    t("FOMO", "FOMO"),
-    t("Hopeful", "Hopeful"),
-    t("Regret", "Regret"),
+    { id: "Loneliness", label: t("Loneliness", "Одиночество"), prompt: t("What part of your old routine do you miss most right now?", "По какой части вашей старой рутины вы сейчас скучаете больше всего?") },
+    { id: "Grief", label: t("Grief", "Горе"), prompt: t("Allow yourself to name one thing that feels like a loss today.", "Назовите одну вещь, которая сегодня ощущается как невосполнимая потеря.") },
+    { id: "Anger", label: t("Anger", "Гнев"), prompt: t("What boundary of yours was crossed? Write it without filtering.", "Какая ваша граница была нарушена? Пишите без цензуры.") },
+    { id: "Anxiety", label: t("Anxiety", "Тревога"), prompt: t("What is the 'worst case' your mind is painting? Let's look at it.", "Какой «худший сценарий» рисует ваш разум? Давайте взглянем на него.") },
+    { id: "Nostalgia", label: t("Nostalgia", "Ностальгия"), prompt: t("Is this a memory of reality, or a memory of a feeling? Describe the difference.", "Это воспоминание о реальности или воспоминание о чувстве? Опишите разницу.") },
+    { id: "FOMO", label: t("FOMO", "Страх упущенного"), prompt: t("What do you think you are missing out on? Is it real or imagined?", "Что, по-вашему, вы упускаете? Это реально или это воображение?") },
+    { id: "Hopeful", label: t("Hopeful", "Надежда"), prompt: t("What is one small thing you can do for yourself today?", "Что вы можете сделать для себя сегодня, даже самое маленькое?") },
+    { id: "Regret", label: t("Regret", "Сожаление"), prompt: t("If you could give your past self one piece of kind advice, what would it be?", "Если бы вы могли дать себе в прошлом один добрый совет, что бы это было?") },
   ];
+
   const needsList = [
-    t("Connection / Contact", "Connection / Contact"),
-    t("Closure & Answers", "Closure & Answers"),
-    t("Validation / Comfort", "Validation / Comfort"),
-    t("Self-Compassion / Peace", "Self-Compassion / Peace"),
-    t("Distraction", "Distraction"),
-    t("Independence / Grounding", "Independence / Grounding"),
-    t("Safety & Boundaring", "Safety & Boundaring"),
+    t("Connection / Contact", "Связь / Контакт"),
+    t("Closure & Answers", "Завершение и ответы"),
+    t("Validation / Comfort", "Признание и утешение"),
+    t("Self-Compassion / Peace", "Самосострадание и покой"),
+    t("Distraction", "Отвлечение"),
+    t("Independence / Grounding", "Независимость и заземление"),
+    t("Safety & Boundaring", "Безопасность и границы"),
   ];
 
   useEffect(() => {
@@ -61,9 +62,9 @@ export default function JournalTab() {
     if (!trigger || !notes) return;
 
     db.saveJournal({
-      emotion,
+      emotion: emotion || t("Unspecified", "Не указано"),
       trigger,
-      whatNeeded,
+      whatNeeded: whatNeeded || t("Unspecified", "Не указано"),
       notes,
     });
 
@@ -74,7 +75,8 @@ export default function JournalTab() {
     // Reset form
     setTrigger("");
     setNotes("");
-    setWhatNeeded("Connection");
+    setWhatNeeded(t("Connection / Contact", "Связь / Контакт"));
+    setEmotion("");
   };
 
   const handleDelete = (id: string) => {
@@ -94,6 +96,8 @@ export default function JournalTab() {
     return matchesSearch && matchesEmotion;
   });
 
+  const currentEmotion = emotionsList.find(e => e.label === emotion || e.id === emotion);
+
   return (
     <div
       className="grid grid-cols-1 lg:grid-cols-12 gap-6 max-w-6xl mx-auto"
@@ -103,48 +107,64 @@ export default function JournalTab() {
       <div className="lg:col-span-5 space-y-6">
         <div className="bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5 text-white">
           <div className="flex items-center gap-2 mb-4">
-            <BookOpen className="w-5 h-5 text-purple-400" />
-            <h2 className="text-xl font-bold tracking-tight">
+            <h2 className="text-2xl font-bold tracking-tight">
               {t("Let It Out & Let It Go", "Выговориться и отпустить")}
             </h2>
           </div>
-          <p className="text-xs text-zinc-400 mb-4">
+          <p className="text-sm text-zinc-400 mb-4">
             {t(
               "Your ex is not your counselor. Put your words, anger, and longing here where it is safe, secure, and stays on your phone.",
-              "Your ex is not your counselor. Put your words, anger, and longing here where it is safe, secure, and stays on your phone.",
+              "Ваш бывший — не ваш психолог. Оставьте свои слова, гнев и тоску здесь, где это безопасно и остается только на вашем телефоне.",
             )}
           </p>
 
           <form onSubmit={handleSave} className="space-y-4">
             {/* Emotion Selector */}
             <div>
-              <label className="block text-xs text-zinc-400 font-medium mb-1.5">
+              <label className="block text-sm text-zinc-400 font-medium mb-2.5">
                 {t(
                   "What are you feeling right now?",
-                  "What are you feeling right now?",
+                  "Что вы чувствуете прямо сейчас?",
                 )}
               </label>
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex flex-wrap gap-2">
                 {emotionsList.map((emo) => (
                   <button
-                    key={emo}
+                    key={emo.id}
                     type="button"
-                    onClick={() => setEmotion(emo)}
-                    className={`px-2.5 py-1 rounded-full text-xs border transition-colors ${
-                      emotion === emo
-                        ? "bg-purple-500/10 text-purple-300 border-purple-500/40 font-semibold"
-                        : "bg-zinc-800/50 text-zinc-400 border-zinc-800 hover:bg-zinc-800"
+                    onClick={() => setEmotion(emo.label)}
+                    className={`px-3 py-1.5 rounded-xl text-sm border transition-all duration-300 ${
+                      emotion === emo.label
+                        ? "bg-purple-500 text-white border-purple-500 shadow-[0_0_15px_rgba(168,85,247,0.4)] scale-105 font-bold"
+                        : "bg-zinc-900 border-zinc-800 text-zinc-400 hover:border-zinc-700 hover:bg-zinc-800"
                     }`}
                   >
-                    {t(emo, emo)}
+                    {emo.label}
                   </button>
                 ))}
               </div>
             </div>
 
+            {/* Reflection Prompt (Contextual) */}
+            <AnimatePresence mode="wait">
+              {currentEmotion && (
+                <motion.div
+                  key={currentEmotion.id}
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: "auto" }}
+                  exit={{ opacity: 0, height: 0 }}
+                  className="bg-purple-500/5 border-l-2 border-purple-500 p-3 rounded-r-xl overflow-hidden"
+                >
+                  <p className="text-xs text-purple-300 italic">
+                    {currentEmotion.prompt}
+                  </p>
+                </motion.div>
+              )}
+            </AnimatePresence>
+
             {/* Trigger Input */}
             <div>
-              <label className="block text-xs text-zinc-400 font-medium mb-1">
+              <label className="block text-sm text-zinc-400 font-medium mb-1">
                 {t(
                   "What just triggered this urge or emotional wave?",
                   "What just triggered this urge or emotional wave?",
@@ -159,14 +179,13 @@ export default function JournalTab() {
                   "e.g. Saw their car, Friday evening silence, saw an old souvenir",
                   "e.g. Saw their car, Friday evening silence, saw an old souvenir",
                 )}
-                className="w-full text-xs px-3 py-2 bg-[#0f0f0f] border border-zinc-800/60 rounded-2xl text-zinc-200 transition-colors focus:outline-none focus:border-purple-500"
+                className="w-full text-sm px-3 py-2 bg-[#0f0f0f] border border-zinc-800/60 rounded-2xl text-zinc-200 transition-colors focus:outline-none focus:border-purple-500"
               />
             </div>
 
             {/* What you actually needed */}
             <div>
-              <label className="block text-xs text-zinc-400 font-medium mb-1.5 flex items-center gap-1">
-                <HeartHandshake className="w-3.5 h-3.5 text-rose-400" />{" "}
+              <label className="block text-sm text-zinc-400 font-medium mb-1.5 flex items-center gap-1">
                 {t(
                   "What core need does checking them fulfill?",
                   "What core need does checking them fulfill?",
@@ -175,7 +194,7 @@ export default function JournalTab() {
               <select
                 value={whatNeeded}
                 onChange={(e) => setWhatNeeded(e.target.value)}
-                className="w-full text-xs px-3 py-2 bg-zinc-800 border border-zinc-800 rounded-xl text-white focus:outline-none focus:border-purple-500"
+                className="w-full text-sm px-3 py-2 bg-zinc-800 border border-zinc-800 rounded-xl text-white focus:outline-none focus:border-purple-500"
               >
                 {needsList.map((need) => (
                   <option key={need} value={need}>
@@ -187,7 +206,7 @@ export default function JournalTab() {
 
             {/* The Raw Journal */}
             <div>
-              <label className="block text-xs text-zinc-400 font-medium mb-1">
+              <label className="block text-sm text-zinc-400 font-medium mb-1">
                 {t(
                   "Write a letter to them (or yourself) that you will NEVER send:",
                   "Write a letter to them (or yourself) that you will NEVER send:",
@@ -201,18 +220,18 @@ export default function JournalTab() {
                   "Get all the raw, angry, heartbroken, or nostalgic thoughts out. Don't edit yourself. This stays local.",
                   "Get all the raw, angry, heartbroken, or nostalgic thoughts out. Don't edit yourself. This stays local.",
                 )}
-                className="w-full text-xs p-3 bg-[#0f0f0f] border border-zinc-800/60 rounded-2xl text-zinc-200 transition-colors focus:outline-none focus:border-purple-500"
+                className="w-full text-sm p-3 bg-[#0f0f0f] border border-zinc-800/60 rounded-2xl text-zinc-200 transition-colors focus:outline-none focus:border-purple-500"
                 rows={6}
               />
             </div>
 
             <button
               type="submit"
-              className="w-full py-2.5 bg-purple-500 hover:bg-purple-600 active:bg-purple-700 rounded-2xl text-xs font-semibold shadow-lg shadow-purple-500/10 transition-colors cursor-pointer"
+              className="w-full py-2.5 bg-purple-500 hover:bg-purple-600 active:bg-purple-700 rounded-2xl text-sm font-semibold shadow-lg shadow-purple-500/10 transition-colors cursor-pointer"
             >
               {t(
-                "Seal Entry into Local Journal 🔒",
-                "Seal Entry into Local Journal 🔒",
+                "Save Entry to Journal",
+                "Сохранить запись в дневник",
               )}
             </button>
           </form>
@@ -224,8 +243,7 @@ export default function JournalTab() {
         <div className="bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5 text-white">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
             <div className="flex items-center gap-2">
-              <Calendar className="w-5 h-5 text-purple-400" />
-              <h2 className="text-xl font-bold tracking-tight">
+              <h2 className="text-2xl font-bold tracking-tight">
                 {t("Local Archives ({{count}})", {
                   count: filteredEntries.length,
                   defaultValue: `Local Archives (${filteredEntries.length})`,
@@ -239,7 +257,7 @@ export default function JournalTab() {
               placeholder={t("Search journals...", "Search journals...")}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="text-xs px-2.5 py-1.5 bg-zinc-800 border border-zinc-700/60 rounded-xl text-white max-w-[200px]"
+              className="text-sm px-2.5 py-1.5 bg-zinc-800 border border-zinc-700/60 rounded-xl text-white max-w-[200px]"
             />
           </div>
 
@@ -248,7 +266,7 @@ export default function JournalTab() {
             <Filter className="w-3.5 h-3.5 text-zinc-500 shrink-0" />
             <button
               onClick={() => setSelectedEmotionFilter("All")}
-              className={`px-2 py-0.5 rounded text-[10px] whitespace-nowrap ${
+              className={`px-3 py-1 rounded-lg text-xs whitespace-nowrap ${
                 selectedEmotionFilter === "All"
                   ? "bg-purple-500 text-white font-semibold"
                   : "bg-zinc-800 text-zinc-400 hover:text-white"
@@ -258,15 +276,15 @@ export default function JournalTab() {
             </button>
             {emotionsList.map((emo) => (
               <button
-                key={emo}
-                onClick={() => setSelectedEmotionFilter(emo)}
-                className={`px-2 py-0.5 rounded text-[10px] whitespace-nowrap ${
-                  selectedEmotionFilter === emo
+                key={emo.id}
+                onClick={() => setSelectedEmotionFilter(emo.label)}
+                className={`px-3 py-1 rounded-lg text-xs whitespace-nowrap ${
+                  selectedEmotionFilter === emo.label
                     ? "bg-purple-500 text-white font-semibold"
                     : "bg-zinc-800 text-zinc-400 hover:text-white"
                 }`}
               >
-                {t(emo, emo)}
+                {emo.label}
               </button>
             ))}
           </div>
@@ -274,14 +292,13 @@ export default function JournalTab() {
           {/* Journal Entries List */}
           {filteredEntries.length === 0 ? (
             <div className="text-center py-16 text-zinc-500">
-              <BookOpen className="w-10 h-10 mx-auto opacity-20 mb-3" />
-              <p className="text-sm font-medium">
+              <p className="text-sm font-bold uppercase tracking-wider">
                 {t(
                   "No archived journal entries found",
                   "No archived journal entries found",
                 )}
               </p>
-              <p className="text-xs mt-1">
+              <p className="text-sm mt-1">
                 {t(
                   "Try clearing your filters or create your first entry on the left.",
                   "Try clearing your filters or create your first entry on the left.",
@@ -298,14 +315,14 @@ export default function JournalTab() {
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
-                    className="p-4 bg-zinc-800/80 border border-zinc-800/80 hover:border-zinc-800 rounded-2xl relative group transition-colors"
+                    className="p-4 bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-2xl border-none relative group transition-colors"
                   >
                     <button
                       onClick={() => handleDelete(entry.id)}
                       className="absolute top-4 right-4 p-1.5 text-zinc-500 hover:text-red-400 hover:bg-red-500/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
                       title="Delete entry"
                     >
-                      <Trash2 className="w-3.5 h-3.5" />
+                      <Trash2 strokeWidth={1.5} className="w-3.5 h-3.5" />
                     </button>
 
                     <div className="flex flex-wrap items-center gap-2 mb-2 text-[10px] text-zinc-500">
@@ -328,19 +345,19 @@ export default function JournalTab() {
                     </div>
 
                     <div className="space-y-2">
-                      <p className="text-xs text-zinc-400 font-medium">
-                        <span className="text-rose-400 font-semibold">
-                          {t("Trigger:", "Trigger:")}
+                      <p className="text-sm text-zinc-400 font-medium">
+                        <span className="text-purple-400 font-semibold">
+                          {t("Trigger:", "Триггер:")}
                         </span>{" "}
                         {t(entry.trigger, entry.trigger)}
                       </p>
-                      <p className="text-xs text-zinc-400 font-medium">
-                        <span className="text-purple-400 font-semibold">
-                          {t("Underlying Craving:", "Underlying Craving:")}
+                      <p className="text-sm text-zinc-400 font-medium">
+                        <span className="text-purple-400/70 font-semibold">
+                          {t("Hidden Need:", "Скрытая потребность:")}
                         </span>{" "}
                         {t(entry.whatNeeded, entry.whatNeeded)}
                       </p>
-                      <div className="text-xs text-zinc-200 bg-zinc-900/40 p-3 rounded-xl border border-zinc-800/60 whitespace-pre-wrap leading-relaxed mt-2.5">
+                      <div className="text-sm text-zinc-200 bg-[#0f0f0f] p-3 rounded-2xl border-none shadow-inner whitespace-pre-wrap leading-relaxed mt-2.5">
                         {entry.notes}
                       </div>
                     </div>

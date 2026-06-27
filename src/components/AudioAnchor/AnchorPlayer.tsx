@@ -27,7 +27,7 @@ const Card = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={`rounded-2xl border border-zinc-200 bg-white text-zinc-950 shadow dark:border-zinc-800 dark:bg-[#0f0f0f] dark:text-zinc-50 ${className || ""}`}
+    className={`rounded-2xl border border-zinc-200 bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-2xl border-none text-zinc-200 ${className || ""}`}
     {...props}
   />
 ));
@@ -45,7 +45,7 @@ const Button = ({ children, variant, size, className, ...props }: any) => {
       "bg-zinc-900 text-white hover:bg-zinc-900/90 dark:bg-zinc-50 dark:text-zinc-900",
   };
   const sizes: any = {
-    sm: "h-9 px-3 text-xs",
+    sm: "h-9 px-3 text-sm",
     default: "h-10 px-4 py-2",
     icon: "h-10 w-10",
   };
@@ -62,7 +62,7 @@ const Button = ({ children, variant, size, className, ...props }: any) => {
 const Badge = ({ children, variant, className, ...props }: any) => {
   return (
     <div
-      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 ${className || ""}`}
+      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-sm font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 ${className || ""}`}
       {...props}
     >
       {children}
@@ -99,10 +99,10 @@ interface AnchorPlayerProps {
 }
 
 const TYPE_ICONS: Record<string, React.ReactNode> = {
-  voice_affirmation: <Mic className="w-4 h-4" />,
+  voice_affirmation: <Mic strokeWidth={1.5} className="w-4 h-4" />,
   soundscape: <Music className="w-4 h-4" />,
   binaural_beats: <Radio className="w-4 h-4" />,
-  mixed: <Volume2 className="w-4 h-4" />,
+  mixed: <Volume2 strokeWidth={1.5} className="w-4 h-4" />,
 };
 
 const TYPE_LABELS: Record<string, string> = {
@@ -133,9 +133,7 @@ export const AnchorPlayer: React.FC<AnchorPlayerProps> = ({
   return (
     <Card
       className={`p-3 transition-all ${
-        isPlaying
-          ? "ring-2 ring-purple-400 bg-purple-50/50 dark:bg-purple-950/20"
-          : ""
+        isPlaying ? "ring-2 ring-purple-500 bg-purple-500/10" : ""
       }`}
     >
       <div className="flex items-center gap-3">
@@ -149,9 +147,9 @@ export const AnchorPlayer: React.FC<AnchorPlayerProps> = ({
           onClick={handlePlayStop}
         >
           {isPlaying ? (
-            <Square className="w-4 h-4" />
+            <Square strokeWidth={1.5} className="w-4 h-4" />
           ) : (
-            <Play className="w-4 h-4 ml-0.5" />
+            <Play strokeWidth={1.5} className="w-4 h-4 ml-0.5" />
           )}
         </Button>
 
@@ -161,9 +159,9 @@ export const AnchorPlayer: React.FC<AnchorPlayerProps> = ({
           onClick={() => setIsExpanded(!isExpanded)}
         >
           <div className="flex items-center gap-2">
-            <h4 className="font-medium text-sm truncate">{anchor.name}</h4>
+            <h4 className="font-medium text-base truncate">{anchor.name}</h4>
             {anchor.autoPlayOnUrge && (
-              <Badge className="bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 text-[10px]">
+              <Badge className="bg-purple-500/20 border-none text-purple-400 text-[10px]">
                 Авто
               </Badge>
             )}
@@ -174,8 +172,8 @@ export const AnchorPlayer: React.FC<AnchorPlayerProps> = ({
               <span className="ml-1">{TYPE_LABELS[anchor.type]}</span>
             </Badge>
             {anchor.lastUsedAt && (
-              <span className="text-[10px] text-gray-400">
-                <Clock className="w-3 h-3 inline mr-0.5" />
+              <span className="text-[10px] text-zinc-400">
+                <Clock strokeWidth={1.5} className="w-3 h-3 inline mr-0.5" />
                 {new Date(anchor.lastUsedAt).toLocaleDateString("ru-RU")}
               </span>
             )}
@@ -190,8 +188,7 @@ export const AnchorPlayer: React.FC<AnchorPlayerProps> = ({
             className="h-8 w-8 p-0"
             onClick={onFavorite}
           >
-            <Heart
-              className={`w-4 h-4 ${anchor.isFavorite ? "fill-red-500 text-red-500" : "text-gray-400"}`}
+            <Heart strokeWidth={1.5} className={`w-4 h-4 ${anchor.isFavorite ? "fill-red-500 text-red-500" : "text-zinc-400"}`}
             />
           </Button>
           <Button
@@ -201,9 +198,9 @@ export const AnchorPlayer: React.FC<AnchorPlayerProps> = ({
             onClick={() => setIsExpanded(!isExpanded)}
           >
             {isExpanded ? (
-              <ChevronUp className="w-4 h-4" />
+              <ChevronUp strokeWidth={1.5} className="w-4 h-4" />
             ) : (
-              <ChevronDown className="w-4 h-4" />
+              <ChevronDown strokeWidth={1.5} className="w-4 h-4" />
             )}
           </Button>
         </div>
@@ -214,20 +211,20 @@ export const AnchorPlayer: React.FC<AnchorPlayerProps> = ({
         <div className="mt-3 pt-3 border-t border-gray-100 dark:border-gray-700 space-y-2">
           {/* Громкость */}
           <div className="flex items-center gap-3">
-            <Volume2 className="w-4 h-4 text-gray-400" />
+            <Volume2 strokeWidth={1.5} className="w-4 h-4 text-zinc-400" />
             <Slider
               value={[anchor.volume * 100]}
               max={100}
               step={1}
               className="flex-1"
             />
-            <span className="text-xs text-gray-500 w-8 text-right">
+            <span className="text-sm text-zinc-500 w-8 text-right">
               {Math.round(anchor.volume * 100)}%
             </span>
           </div>
 
           {/* Статистика */}
-          <div className="flex gap-4 text-xs text-gray-500">
+          <div className="flex gap-4 text-sm text-zinc-500">
             <span>Использовано: {anchor.useCount} раз</span>
             <span>Задержка: {anchor.fadeInDuration / 1000}с</span>
           </div>
@@ -239,7 +236,7 @@ export const AnchorPlayer: React.FC<AnchorPlayerProps> = ({
             className="text-red-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30"
             onClick={onDelete}
           >
-            <Trash2 className="w-3 h-3 mr-1" />
+            <Trash2 strokeWidth={1.5} className="w-3 h-3 mr-1" />
             Удалить якорь
           </Button>
         </div>

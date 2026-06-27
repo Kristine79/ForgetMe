@@ -29,7 +29,7 @@ const Button = ({
       "bg-zinc-900 text-white hover:bg-zinc-900/90 dark:bg-zinc-50 dark:text-zinc-900",
   };
   const sizes: any = {
-    sm: "h-9 px-3 text-xs",
+    sm: "h-9 px-3 text-sm",
     default: "h-10 px-4 py-2",
     lg: "h-11 rounded-md px-8",
     icon: "h-10 w-10",
@@ -70,15 +70,15 @@ export const MyAnchors: React.FC<MyAnchorsProps> = ({
     return (
       <div className="text-center py-8">
         <div className="text-4xl mb-3">🎙️</div>
-        <p className="text-gray-500 dark:text-gray-400 mb-1">
+        <p className="text-zinc-500 dark:text-zinc-400 mb-1">
           У тебя пока нет своих аудио-якорей
         </p>
-        <p className="text-xs text-gray-400 mb-4">
+        <p className="text-sm text-zinc-400 mb-4">
           Создай голосовую аффирмацию или выбери звук
         </p>
         <div className="flex gap-2 justify-center">
           <Button variant="outline" size="sm" onClick={onAddVoice}>
-            <Mic className="w-4 h-4 mr-1" />
+            <Mic strokeWidth={1.5} className="w-4 h-4 mr-1" />
             Записать голос
           </Button>
           <Button variant="outline" size="sm" onClick={onAddSound}>
@@ -93,23 +93,23 @@ export const MyAnchors: React.FC<MyAnchorsProps> = ({
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <h3 className="text-sm font-medium text-gray-500 dark:text-gray-400">
+        <h3 className="text-sm font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
           Мои якоря ({anchors.length})
         </h3>
         <div className="flex gap-1">
           <Button
             variant="ghost"
             size="sm"
-            className="text-xs"
+            className="text-sm"
             onClick={onAddVoice}
           >
-            <Mic className="w-3 h-3 mr-1" />
+            <Mic strokeWidth={1.5} className="w-3 h-3 mr-1" />
             Голос
           </Button>
           <Button
             variant="ghost"
             size="sm"
-            className="text-xs"
+            className="text-sm"
             onClick={onAddSound}
           >
             <Music className="w-3 h-3 mr-1" />

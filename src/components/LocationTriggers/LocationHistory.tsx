@@ -27,7 +27,7 @@ const Button = ({ children, variant, size, className, ...props }: any) => {
       "bg-zinc-900 text-white hover:bg-zinc-900/90 dark:bg-zinc-50 dark:text-zinc-900",
   };
   const sizes: any = {
-    sm: "h-9 px-3 text-xs",
+    sm: "h-9 px-3 text-sm",
     default: "h-10 px-4 py-2",
   };
   return (
@@ -43,7 +43,7 @@ const Button = ({ children, variant, size, className, ...props }: any) => {
 const Badge = ({ children, variant, className, ...props }: any) => {
   return (
     <div
-      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 ${className || ""}`}
+      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-sm font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 ${className || ""}`}
       {...props}
     >
       {children}
@@ -57,7 +57,7 @@ const UICard = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={`rounded-2xl border border-zinc-200 bg-white text-zinc-950 shadow dark:border-zinc-800 dark:bg-[#0f0f0f] dark:text-zinc-50 ${className || ""}`}
+    className={`rounded-2xl border border-zinc-200 bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-2xl border-none text-zinc-200 ${className || ""}`}
     {...props}
   />
 ));
@@ -143,26 +143,26 @@ export const LocationHistory: React.FC<LocationHistoryProps> = ({
       {/* Статистика */}
       <div className="grid grid-cols-4 gap-2">
         <UICard className="p-2 text-center">
-          <div className="text-xl font-bold tracking-tight">{stats.total}</div>
-          <div className="text-[10px] text-gray-500">Записей</div>
+          <div className="text-2xl font-bold tracking-tight">{stats.total}</div>
+          <div className="text-[10px] text-zinc-500">Записей</div>
         </UICard>
         <UICard className="p-2 text-center">
-          <div className="text-xl font-bold tracking-tight text-red-500">
+          <div className="text-2xl font-bold tracking-tight text-red-500">
             {stats.urges}
           </div>
-          <div className="text-[10px] text-gray-500">Тяг</div>
+          <div className="text-[10px] text-zinc-500">Тяг</div>
         </UICard>
         <UICard className="p-2 text-center">
-          <div className="text-xl font-bold tracking-tight text-purple-500">
+          <div className="text-2xl font-bold tracking-tight text-purple-500">
             {stats.resisted}
           </div>
-          <div className="text-[10px] text-gray-500">Преодолено</div>
+          <div className="text-[10px] text-zinc-500">Преодолено</div>
         </UICard>
         <UICard className="p-2 text-center">
-          <div className="text-xl font-bold tracking-tight">
+          <div className="text-2xl font-bold tracking-tight">
             {stats.avgAccuracy}м
           </div>
-          <div className="text-[10px] text-gray-500">Точность</div>
+          <div className="text-[10px] text-zinc-500">Точность</div>
         </UICard>
       </div>
 
@@ -171,7 +171,7 @@ export const LocationHistory: React.FC<LocationHistoryProps> = ({
         <Button
           variant={filterUrges === "all" ? "default" : "outline"}
           size="sm"
-          className="text-xs"
+          className="text-sm"
           onClick={() => setFilterUrges("all")}
         >
           Все
@@ -179,7 +179,7 @@ export const LocationHistory: React.FC<LocationHistoryProps> = ({
         <Button
           variant={filterUrges === "urges" ? "default" : "outline"}
           size="sm"
-          className="text-xs"
+          className="text-sm"
           onClick={() => setFilterUrges("urges")}
         >
           Только тяги
@@ -187,7 +187,7 @@ export const LocationHistory: React.FC<LocationHistoryProps> = ({
         <Button
           variant={filterUrges === "safe" ? "default" : "outline"}
           size="sm"
-          className="text-xs"
+          className="text-sm"
           onClick={() => setFilterUrges("safe")}
         >
           Безопасные
@@ -197,9 +197,9 @@ export const LocationHistory: React.FC<LocationHistoryProps> = ({
       {/* Список */}
       {filteredRecords.length === 0 ? (
         <div className="text-center py-8">
-          <div className="text-3xl mb-2">🗺️</div>
-          <p className="text-gray-500 text-sm">Нет записей о локациях</p>
-          <p className="text-xs text-gray-400 mt-1">
+          <div className="text-4xl mb-2">🗺️</div>
+          <p className="text-zinc-500 text-base">Нет записей о локациях</p>
+          <p className="text-sm text-zinc-400 mt-1">
             Начни отслеживание, чтобы видеть историю
           </p>
         </div>
@@ -238,7 +238,7 @@ export const LocationHistory: React.FC<LocationHistoryProps> = ({
                       )
                     ) : (
                       <div className="w-8 h-8 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
-                        <MapPin className="w-4 h-4 text-gray-400" />
+                        <MapPin strokeWidth={1.5} className="w-4 h-4 text-zinc-400" />
                       </div>
                     )}
                   </div>
@@ -246,8 +246,8 @@ export const LocationHistory: React.FC<LocationHistoryProps> = ({
                   {/* Информация */}
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="text-xs text-gray-400">
-                        <Clock className="w-3 h-3 inline mr-0.5" />
+                      <span className="text-sm text-zinc-400">
+                        <Clock strokeWidth={1.5} className="w-3 h-3 inline mr-0.5" />
                         {getTimeAgo(record.timestamp)}
                       </span>
                       {zone && (
@@ -257,18 +257,18 @@ export const LocationHistory: React.FC<LocationHistoryProps> = ({
                       )}
                     </div>
 
-                    <div className="flex items-center gap-2 mt-1 text-xs">
-                      <span className="text-gray-500">
+                    <div className="flex items-center gap-2 mt-1 text-sm">
+                      <span className="text-zinc-500">
                         {record.coordinate.latitude.toFixed(4)},{" "}
                         {record.coordinate.longitude.toFixed(4)}
                       </span>
                       {distance > 0 && (
-                        <span className="text-gray-400">
+                        <span className="text-zinc-400">
                           <Navigation className="w-3 h-3 inline mr-0.5" />
                           {formatDistance(distance)}
                         </span>
                       )}
-                      <span className="text-gray-400">
+                      <span className="text-zinc-400">
                         ±{Math.round(record.coordinate.accuracy || 0)}м
                       </span>
                     </div>
@@ -276,11 +276,11 @@ export const LocationHistory: React.FC<LocationHistoryProps> = ({
                     {record.urgeTriggered && (
                       <div className="mt-1 flex gap-2">
                         {record.urgeSurfed ? (
-                          <span className="text-xs text-purple-600 dark:text-purple-400">
+                          <span className="text-sm text-purple-600 dark:text-purple-400">
                             ✅ Тяга преодолена
                           </span>
                         ) : (
-                          <span className="text-xs text-red-600 dark:text-red-400">
+                          <span className="text-sm text-red-600 dark:text-red-400">
                             ❌ Проверен профиль
                           </span>
                         )}
@@ -296,11 +296,11 @@ export const LocationHistory: React.FC<LocationHistoryProps> = ({
           {!showAll && records && records.length > limit && (
             <Button
               variant="ghost"
-              className="w-full text-xs"
+              className="w-full text-sm"
               onClick={() => setShowAll(true)}
             >
               Показать все ({records.length})
-              <ChevronDown className="w-3 h-3 ml-1" />
+              <ChevronDown strokeWidth={1.5} className="w-3 h-3 ml-1" />
             </Button>
           )}
         </div>

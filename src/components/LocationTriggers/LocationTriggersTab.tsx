@@ -113,10 +113,10 @@ export const LocationTriggersTab: React.FC = () => {
     <div className="space-y-4 pb-24">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-purple-800 dark:text-purple-200">
+          <h2 className="text-3xl font-bold text-zinc-200">
             📍 {t("Location Triggers", "Локации-триггеры")}
           </h2>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400">
+          <p className="text-base text-zinc-500 dark:text-zinc-400">
             {t(
               "Places associated with the urge to check their profile",
               "Места, связанные с желанием проверить профиль",
@@ -126,7 +126,7 @@ export const LocationTriggersTab: React.FC = () => {
         <div className="flex gap-2">
           <button
             onClick={handleToggleTracking}
-            className={`flex items-center px-3 py-1.5 rounded-xl text-sm font-medium transition-colors ${
+            className={`flex items-center px-3 py-1.5 rounded-xl text-sm font-bold uppercase tracking-wider transition-colors ${
               isWatching
                 ? "bg-purple-500 hover:bg-purple-600 text-white"
                 : "border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800"
@@ -144,8 +144,8 @@ export const LocationTriggersTab: React.FC = () => {
 
       {permissionState === "denied" && (
         <div className="p-3 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800 rounded-2xl flex items-center gap-2">
-          <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0" />
-          <p className="text-sm text-red-700 dark:text-red-300">
+          <AlertTriangle strokeWidth={1.5} className="w-5 h-5 text-red-500 flex-shrink-0" />
+          <p className="text-base text-red-700 dark:text-red-300">
             {t(
               "Geolocation access is disabled. Please enable it in browser settings.",
               "Доступ к геолокации отключён. Включите в настройках браузера.",
@@ -179,7 +179,7 @@ export const LocationTriggersTab: React.FC = () => {
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
-            className={`flex-1 flex items-center justify-center gap-2 py-3 text-sm font-medium border-b-2 transition-colors ${
+            className={`flex-1 flex items-center justify-center gap-2 py-3 text-sm font-bold uppercase tracking-wider border-b-2 transition-colors ${
               activeTab === tab.id
                 ? "border-purple-500 text-purple-600 dark:text-purple-400"
                 : "border-transparent text-zinc-500 hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-200"
@@ -196,9 +196,9 @@ export const LocationTriggersTab: React.FC = () => {
           <div className="space-y-3">
             <button
               onClick={() => setShowAddZone(true)}
-              className="w-full py-3 flex items-center justify-center border-dashed border-2 rounded-2xl text-zinc-600 dark:text-zinc-300 border-zinc-300 dark:border-zinc-700 hover:border-purple-400 dark:hover:border-purple-500 transition-colors"
+              className="w-full py-3 flex items-center justify-center border-dashed border-2 rounded-2xl text-zinc-600 dark:text-zinc-400 border-zinc-300 dark:border-zinc-700 hover:border-purple-400 dark:hover:border-purple-500 transition-colors"
             >
-              <Plus className="w-4 h-4 mr-2" />
+              <Plus strokeWidth={1.5} className="w-4 h-4 mr-2" />
               {t("Add Trigger Zone", "Добавить триггерную зону")}
             </button>
 
@@ -209,22 +209,22 @@ export const LocationTriggersTab: React.FC = () => {
               >
                 <div className="flex items-start justify-between">
                   <div className="flex items-start gap-3 flex-1">
-                    <div className="text-2xl mt-1">
+                    <div className="text-3xl mt-1">
                       {ZONE_TYPE_ICONS[zone.type]}
                     </div>
                     <div className="flex-1">
                       <div className="flex items-center gap-2">
-                        <h3 className="font-medium text-zinc-800 dark:text-zinc-200">
+                        <h3 className="font-semibold text-zinc-100">
                           {zone.name}
                         </h3>
-                        <span className="text-xs px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700">
+                        <span className="text-sm px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-700">
                           {t(
                             ZONE_TYPE_LABELS[zone.type],
                             ZONE_TYPE_LABELS[zone.type],
                           )}
                         </span>
                       </div>
-                      <div className="flex flex-wrap items-center gap-3 mt-1 text-xs text-zinc-500">
+                      <div className="flex flex-wrap items-center gap-3 mt-1 text-sm text-zinc-500">
                         <span>
                           {t("Radius:", "Радиус:")} {zone.radius}м
                         </span>
@@ -234,7 +234,7 @@ export const LocationTriggersTab: React.FC = () => {
                         </span>
                       </div>
                       {zone.safeAlternative && (
-                        <p className="text-xs text-purple-600 dark:text-purple-400 mt-2 bg-purple-50 dark:bg-purple-950/30 p-2 rounded-md inline-flex items-center gap-1">
+                        <p className="text-sm text-purple-600 dark:text-purple-400 mt-2 bg-purple-50 dark:bg-purple-950/30 p-2 rounded-md inline-flex items-center gap-1">
                           💡 {t("Alternative:", "Альтернатива:")}{" "}
                           {zone.safeAlternative}
                         </p>
@@ -246,7 +246,7 @@ export const LocationTriggersTab: React.FC = () => {
                           ) : (
                             <TrendingDown className="w-3 h-3 text-red-500" />
                           )}
-                          <span className="text-xs font-medium text-zinc-700 dark:text-zinc-300">
+                          <span className="text-sm font-medium text-zinc-700 dark:text-zinc-400">
                             {t("Success:", "Успех:")}{" "}
                             {Math.round(zone.urgeSuccessRate)}%
                           </span>
@@ -265,22 +265,22 @@ export const LocationTriggersTab: React.FC = () => {
                       }
                     >
                       {zone.isActive ? (
-                        <Eye className="w-4 h-4 text-purple-500" />
+                        <Eye strokeWidth={1.5} className="w-4 h-4 text-purple-500" />
                       ) : (
-                        <EyeOff className="w-4 h-4 text-zinc-400" />
+                        <EyeOff strokeWidth={1.5} className="w-4 h-4 text-zinc-400" />
                       )}
                     </button>
                     <button
                       onClick={() => setEditingZone(zone)}
                       className="p-2 rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
                     >
-                      <Settings className="w-4 h-4 text-zinc-600 dark:text-zinc-300" />
+                      <Settings strokeWidth={1.5} className="w-4 h-4 text-zinc-600 dark:text-zinc-400" />
                     </button>
                     <button
                       onClick={() => handleDeleteZone(zone.id)}
                       className="p-2 rounded-xl hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors"
                     >
-                      <Trash2 className="w-4 h-4 text-red-500" />
+                      <Trash2 strokeWidth={1.5} className="w-4 h-4 text-red-500" />
                     </button>
                   </div>
                 </div>
@@ -288,15 +288,15 @@ export const LocationTriggersTab: React.FC = () => {
             ))}
 
             {zones?.length === 0 && (
-              <div className="text-center py-10 bg-zinc-50 dark:bg-zinc-900 border border-dashed border-zinc-200 dark:border-zinc-800 rounded-2xl">
+              <div className="text-center py-10 bg-[#1a1a1a] border border-dashed border-zinc-800 shadow-inner rounded-2xl">
                 <div className="text-4xl mb-3">🗺️</div>
-                <p className="text-zinc-700 dark:text-zinc-300 font-medium">
+                <p className="text-zinc-700 dark:text-zinc-400 font-medium">
                   {t(
                     "You don't have any trigger zones yet",
                     "У тебя пока нет триггерных зон",
                   )}
                 </p>
-                <p className="text-sm text-zinc-500 mt-1">
+                <p className="text-base text-zinc-500 mt-1">
                   {t(
                     "Add places that make you want to check their profile",
                     "Добавь места, которые вызывают желание проверить профиль",
@@ -310,23 +310,23 @@ export const LocationTriggersTab: React.FC = () => {
         {activeTab === "stats" && stats && (
           <div className="space-y-4">
             <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-5 shadow-sm">
-              <h3 className="font-medium text-zinc-800 dark:text-zinc-200 mb-4">
+              <h3 className="font-semibold text-zinc-100 mb-4">
                 {t("Overall Statistics", "Общая статистика")}
               </h3>
               <div className="grid grid-cols-2 gap-4">
                 <div className="p-4 bg-purple-50 dark:bg-purple-900/20 border border-purple-100 dark:border-purple-800/50 rounded-2xl">
-                  <div className="text-3xl font-bold text-purple-600 dark:text-purple-400 mb-1">
+                  <div className="text-4xl font-bold text-purple-600 dark:text-purple-400 mb-1">
                     {stats.totalUrges}
                   </div>
-                  <div className="text-xs font-medium text-purple-800 dark:text-purple-300 uppercase tracking-wide">
+                  <div className="text-sm font-medium text-purple-800 dark:text-purple-300 uppercase tracking-wide">
                     {t("Total Urges", "Всего тяг")}
                   </div>
                 </div>
                 <div className="p-4 bg-purple-50 dark:bg-purple-900/20 border border-purple-100 dark:border-purple-800/50 rounded-2xl">
-                  <div className="text-3xl font-bold text-purple-600 dark:text-purple-400 mb-1">
+                  <div className="text-4xl font-bold text-purple-600 dark:text-purple-400 mb-1">
                     {stats.trackingDays}
                   </div>
-                  <div className="text-xs font-medium text-purple-800 dark:text-purple-300 uppercase tracking-wide">
+                  <div className="text-sm font-medium text-purple-800 dark:text-purple-300 uppercase tracking-wide">
                     {t("Days Tracked", "Дней отслеживания")}
                   </div>
                 </div>
@@ -336,13 +336,13 @@ export const LocationTriggersTab: React.FC = () => {
             {stats.mostDangerousZone && (
               <div className="p-5 bg-white dark:bg-zinc-900 border border-red-200 dark:border-red-800 rounded-2xl shadow-sm">
                 <h3 className="font-medium text-red-600 dark:text-red-400 mb-3 flex items-center gap-2">
-                  <AlertTriangle className="w-5 h-5" />
+                  <AlertTriangle strokeWidth={1.5} className="w-5 h-5" />
                   {t("Most Dangerous Zone", "Самая опасная зона")}
                 </h3>
-                <p className="font-semibold text-lg text-zinc-800 dark:text-zinc-200">
+                <p className="font-semibold text-xl text-zinc-200">
                   {stats.mostDangerousZone.name}
                 </p>
-                <p className="text-sm text-zinc-500 mt-1">
+                <p className="text-base text-zinc-500 mt-1">
                   {stats.mostDangerousZone.triggeredCount}{" "}
                   {t("triggers", "срабатываний")}
                 </p>
@@ -355,10 +355,10 @@ export const LocationTriggersTab: React.FC = () => {
                   <CheckCircle2 className="w-5 h-5" />
                   {t("Safest Zone", "Самая безопасная зона")}
                 </h3>
-                <p className="font-semibold text-lg text-zinc-800 dark:text-zinc-200">
+                <p className="font-semibold text-xl text-zinc-200">
                   {stats.safestZone.name}
                 </p>
-                <p className="text-sm text-zinc-500 mt-1">
+                <p className="text-base text-zinc-500 mt-1">
                   {Math.round(stats.safestZone.urgeSuccessRate)}%{" "}
                   {t("success rate", "успеха")}
                 </p>

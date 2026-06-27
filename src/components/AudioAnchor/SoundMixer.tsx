@@ -27,7 +27,7 @@ const Card = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={`rounded-2xl border border-zinc-200 bg-white text-zinc-950 shadow dark:border-zinc-800 dark:bg-[#0f0f0f] dark:text-zinc-50 ${className || ""}`}
+    className={`rounded-2xl border border-zinc-200 bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-2xl border-none text-zinc-200 ${className || ""}`}
     {...props}
   />
 ));
@@ -52,7 +52,7 @@ const Button = ({
       "bg-zinc-900 text-white hover:bg-zinc-900/90 dark:bg-zinc-50 dark:text-zinc-900",
   };
   const sizes: any = {
-    sm: "h-9 px-3 text-xs",
+    sm: "h-9 px-3 text-sm",
     default: "h-10 px-4 py-2",
     lg: "h-11 rounded-md px-8",
     icon: "h-10 w-10",
@@ -149,23 +149,23 @@ export const SoundMixer: React.FC<SoundMixerProps> = ({ onSave, onClose }) => {
     <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
       <Card className="w-full max-w-md max-h-[90vh] overflow-y-auto p-6">
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-xl font-bold tracking-tight flex items-center gap-2">
+          <h3 className="text-2xl font-bold tracking-tight flex items-center gap-2">
             <Layers className="w-5 h-5 text-purple-500" />
             Микшер звуков
           </h3>
           <Button variant="ghost" size="sm" onClick={onClose}>
-            <X className="w-4 h-4" />
+            <X strokeWidth={1.5} className="w-4 h-4" />
           </Button>
         </div>
 
         <div className="space-y-4">
           {/* Название */}
           <div>
-            <label className="text-xs font-medium text-gray-500 mb-1 block">
+            <label className="text-sm font-medium text-zinc-500 mb-1 block">
               Название микса
             </label>
             <input
-              className="w-full rounded-xl border p-2 text-sm"
+              className="w-full rounded-xl border p-2 text-base"
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Например: 'Дождь и костёр'"
@@ -175,17 +175,17 @@ export const SoundMixer: React.FC<SoundMixerProps> = ({ onSave, onClose }) => {
           {/* Слои */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <label className="text-xs font-medium text-gray-500">
+              <label className="text-sm font-medium text-zinc-500">
                 Слои ({layers.length}/4)
               </label>
               <Button
                 variant="ghost"
                 size="sm"
-                className="text-xs"
+                className="text-sm"
                 onClick={addLayer}
                 disabled={layers.length >= 4}
               >
-                <Plus className="w-3 h-3 mr-1" />
+                <Plus strokeWidth={1.5} className="w-3 h-3 mr-1" />
                 Добавить
               </Button>
             </div>
@@ -200,9 +200,9 @@ export const SoundMixer: React.FC<SoundMixerProps> = ({ onSave, onClose }) => {
                   <Card key={index} className="p-3">
                     <div className="flex items-center justify-between mb-2">
                       <div className="flex items-center gap-2">
-                        <span className="text-lg">{sound?.emoji || "🎵"}</span>
+                        <span className="text-xl">{sound?.emoji || "🎵"}</span>
                         <select
-                          className="text-xs rounded border p-1 bg-white dark:bg-gray-800"
+                          className="text-sm rounded border p-1 bg-white dark:bg-gray-800"
                           value={layer.soundId}
                           onChange={(e) =>
                             updateLayer(index, {
@@ -224,14 +224,14 @@ export const SoundMixer: React.FC<SoundMixerProps> = ({ onSave, onClose }) => {
                         onClick={() => removeLayer(index)}
                         disabled={layers.length <= 1}
                       >
-                        <Trash2 className="w-3 h-3" />
+                        <Trash2 strokeWidth={1.5} className="w-3 h-3" />
                       </Button>
                     </div>
 
                     <div className="space-y-2">
                       {/* Громкость */}
                       <div className="flex items-center gap-2">
-                        <Volume2 className="w-3 h-3 text-gray-400 flex-shrink-0" />
+                        <Volume2 strokeWidth={1.5} className="w-3 h-3 text-zinc-400 flex-shrink-0" />
                         <Slider
                           value={[layer.volume * 100]}
                           max={100}
@@ -241,14 +241,14 @@ export const SoundMixer: React.FC<SoundMixerProps> = ({ onSave, onClose }) => {
                           }
                           className="flex-1"
                         />
-                        <span className="text-[10px] text-gray-500 w-8 text-right">
+                        <span className="text-[10px] text-zinc-500 w-8 text-right">
                           {Math.round(layer.volume * 100)}%
                         </span>
                       </div>
 
                       {/* Панорама */}
                       <div className="flex items-center gap-2">
-                        <AlignLeft className="w-3 h-3 text-gray-400 flex-shrink-0" />
+                        <AlignLeft className="w-3 h-3 text-zinc-400 flex-shrink-0" />
                         <Slider
                           value={[layer.pan * 50 + 50]}
                           max={100}
@@ -258,7 +258,7 @@ export const SoundMixer: React.FC<SoundMixerProps> = ({ onSave, onClose }) => {
                           }
                           className="flex-1"
                         />
-                        <AlignRight className="w-3 h-3 text-gray-400 flex-shrink-0" />
+                        <AlignRight className="w-3 h-3 text-zinc-400 flex-shrink-0" />
                       </div>
                     </div>
                   </Card>
@@ -270,8 +270,10 @@ export const SoundMixer: React.FC<SoundMixerProps> = ({ onSave, onClose }) => {
           {/* Автовоспроизведение */}
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-medium">Автовоспроизведение</p>
-              <p className="text-xs text-gray-500">
+              <p className="text-sm font-bold uppercase tracking-wider">
+                Автовоспроизведение
+              </p>
+              <p className="text-sm text-zinc-500">
                 При входе в Urge Intercept
               </p>
             </div>
@@ -288,7 +290,7 @@ export const SoundMixer: React.FC<SoundMixerProps> = ({ onSave, onClose }) => {
               Отмена
             </Button>
             <Button className="flex-1" onClick={handleSave}>
-              <Save className="w-4 h-4 mr-2" />
+              <Save strokeWidth={1.5} className="w-4 h-4 mr-2" />
               Сохранить микс
             </Button>
           </div>

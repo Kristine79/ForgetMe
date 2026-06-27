@@ -32,7 +32,7 @@ const Button = ({ children, variant, size, className, ...props }: any) => {
       "bg-zinc-900 text-white hover:bg-zinc-900/90 dark:bg-zinc-50 dark:text-zinc-900",
   };
   const sizes: any = {
-    sm: "h-9 px-3 text-xs",
+    sm: "h-9 px-3 text-sm",
     default: "h-10 px-4 py-2",
   };
   return (
@@ -48,7 +48,7 @@ const Button = ({ children, variant, size, className, ...props }: any) => {
 const Badge = ({ children, variant, className, ...props }: any) => {
   return (
     <div
-      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 ${className || ""}`}
+      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-sm font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 ${className || ""}`}
       {...props}
     >
       {children}
@@ -62,7 +62,7 @@ const Card = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={`rounded-2xl border border-zinc-200 bg-white text-zinc-950 shadow dark:border-zinc-800 dark:bg-[#0f0f0f] dark:text-zinc-50 ${className || ""}`}
+    className={`rounded-2xl border border-zinc-200 bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-2xl border-none text-zinc-200 ${className || ""}`}
     {...props}
   />
 ));
@@ -115,11 +115,11 @@ export const LetterReminder: React.FC<LetterReminderProps> = ({
     <div className="space-y-2">
       {/* Заголовок напоминаний */}
       <div className="flex items-center gap-2 px-1">
-        <Bell className="w-4 h-4 text-purple-500 animate-pulse" />
-        <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300">
+        <Bell strokeWidth={1.5} className="w-4 h-4 text-purple-500 animate-pulse" />
+        <h3 className="text-sm font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-400">
           Напоминания о письмах
         </h3>
-        <Badge className="bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 text-xs">
+        <Badge className="bg-purple-100 dark:bg-purple-900/50 text-purple-400 dark:text-purple-300 text-sm">
           {activeReminders.length}
         </Badge>
       </div>
@@ -153,23 +153,23 @@ export const LetterReminder: React.FC<LetterReminderProps> = ({
                   }`}
                 >
                   {isUrgent ? (
-                    <Sparkles className="w-5 h-5 text-red-500 animate-pulse" />
+                    <Sparkles strokeWidth={1.5} className="w-5 h-5 text-red-500 animate-pulse" />
                   ) : isSoon ? (
-                    <Clock className="w-5 h-5 text-purple-500" />
+                    <Clock strokeWidth={1.5} className="w-5 h-5 text-purple-500" />
                   ) : (
-                    <Mail className="w-5 h-5 text-purple-500" />
+                    <Mail strokeWidth={1.5} className="w-5 h-5 text-purple-500" />
                   )}
                 </div>
 
                 {/* Информация */}
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
-                    <h4 className="font-medium text-sm text-gray-800 dark:text-gray-200 truncate">
+                    <h4 className="font-medium text-base text-zinc-800 dark:text-zinc-200 truncate">
                       {reminder.title}
                     </h4>
                   </div>
 
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+                  <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-0.5">
                     {isUrgent ? (
                       <span className="text-red-500 dark:text-red-400 font-medium">
                         🔔 Доставка сегодня!
@@ -181,7 +181,7 @@ export const LetterReminder: React.FC<LetterReminderProps> = ({
                       </span>
                     ) : (
                       <span>
-                        <Calendar className="w-3 h-3 inline mr-1" />
+                        <Calendar strokeWidth={1.5} className="w-3 h-3 inline mr-1" />
                         {new Date(reminder.deliveryDate).toLocaleDateString(
                           "ru-RU",
                           {
@@ -220,7 +220,7 @@ export const LetterReminder: React.FC<LetterReminderProps> = ({
                     onClick={() => onView?.(reminder.letterId)}
                     title="Посмотреть письмо"
                   >
-                    <ChevronRight className="w-4 h-4" />
+                    <ChevronRight strokeWidth={1.5} className="w-4 h-4" />
                   </Button>
                   <Button
                     variant="ghost"
@@ -229,7 +229,7 @@ export const LetterReminder: React.FC<LetterReminderProps> = ({
                     onClick={() => handleSnooze(reminder.letterId)}
                     title="Напомнить позже"
                   >
-                    <BellOff className="w-4 h-4 text-gray-400" />
+                    <BellOff className="w-4 h-4 text-zinc-400" />
                   </Button>
                   <Button
                     variant="ghost"
@@ -238,7 +238,7 @@ export const LetterReminder: React.FC<LetterReminderProps> = ({
                     onClick={() => handleDismiss(reminder.letterId)}
                     title="Закрыть"
                   >
-                    <X className="w-4 h-4 text-gray-400" />
+                    <X strokeWidth={1.5} className="w-4 h-4 text-zinc-400" />
                   </Button>
                 </div>
               </div>
@@ -252,7 +252,7 @@ export const LetterReminder: React.FC<LetterReminderProps> = ({
         <Button
           variant="ghost"
           size="sm"
-          className="w-full text-xs text-purple-500"
+          className="w-full text-sm text-purple-500"
         >
           Показать все напоминания ({activeReminders.length})
         </Button>

@@ -55,10 +55,10 @@ export const FutureLetterTab: React.FC<FutureLetterTabProps> = ({
     <div className="space-y-6 pb-24">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-purple-800 dark:text-purple-200">
+          <h2 className="text-3xl font-bold text-zinc-200">
             ✉️ {t("Letters to the Future", "Письма в будущее")}
           </h2>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400">
+          <p className="text-base text-zinc-500 dark:text-zinc-400">
             {t(
               "Messages to yourself through time",
               "Послания себе сквозь время",
@@ -67,17 +67,17 @@ export const FutureLetterTab: React.FC<FutureLetterTabProps> = ({
         </div>
         <button
           onClick={onWriteNew}
-          className="flex items-center px-4 py-2 bg-purple-500/10   hover: hover: text-white rounded-xl font-medium text-sm transition-colors"
+          className="flex items-center px-4 py-2 bg-purple-500/10   hover: hover: text-white rounded-xl font-medium text-base transition-colors"
         >
-          <Plus className="w-4 h-4 mr-1" />
+          <Plus strokeWidth={1.5} className="w-4 h-4 mr-1" />
           {t("Write", "Написать")}
         </button>
       </div>
 
       {upcomingReminders && upcomingReminders.length > 0 && (
         <div>
-          <h3 className="text-sm font-medium text-zinc-500 dark:text-zinc-400 mb-2 flex items-center gap-2">
-            <Clock className="w-4 h-4" />
+          <h3 className="text-sm font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2 flex items-center gap-2">
+            <Clock strokeWidth={1.5} className="w-4 h-4" />
             {t("To be delivered soon", "Скоро будет доставлено")}
           </h3>
           <div className="space-y-2">
@@ -87,17 +87,17 @@ export const FutureLetterTab: React.FC<FutureLetterTabProps> = ({
                 className="p-3 bg-purple-50/50 dark:bg-purple-950/30 border border-purple-200 dark:border-purple-800 rounded-2xl flex items-center justify-between"
               >
                 <div className="flex items-center gap-3">
-                  <div className="text-2xl">💌</div>
+                  <div className="text-3xl">💌</div>
                   <div>
-                    <p className="font-medium text-zinc-800 dark:text-zinc-200">
+                    <p className="font-semibold text-zinc-100">
                       {reminder.title}
                     </p>
-                    <p className="text-xs text-purple-500 dark:text-purple-300">
+                    <p className="text-sm text-purple-500 dark:text-purple-300">
                       {t("In", "Через")} {reminder.daysLeft} {t("days", "дней")}
                     </p>
                   </div>
                 </div>
-                <div className="px-2 py-1 text-xs border border-purple-200 dark:border-purple-700 rounded-md text-purple-600 dark:text-purple-300">
+                <div className="px-2 py-1 text-sm border border-purple-200 dark:border-purple-700 rounded-md text-purple-600 dark:text-purple-300">
                   {new Date(reminder.deliveryDate).toLocaleDateString()}
                 </div>
               </div>
@@ -108,8 +108,8 @@ export const FutureLetterTab: React.FC<FutureLetterTabProps> = ({
 
       {waitingLetters.length > 0 && (
         <div>
-          <h3 className="text-sm font-medium text-zinc-500 dark:text-zinc-400 mb-2 flex items-center gap-2">
-            <Mail className="w-4 h-4" />
+          <h3 className="text-sm font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2 flex items-center gap-2">
+            <Mail strokeWidth={1.5} className="w-4 h-4" />
             {t("On the way", "В пути")} ({waitingLetters.length})
           </h3>
           <div className="space-y-2">
@@ -118,12 +118,10 @@ export const FutureLetterTab: React.FC<FutureLetterTabProps> = ({
                 key={letter.id}
                 className="p-3 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl opacity-70 hover:opacity-100 transition-opacity flex items-center gap-3"
               >
-                <div className="text-2xl">✉️</div>
+                <div className="text-3xl">✉️</div>
                 <div className="flex-1">
-                  <p className="font-medium text-zinc-800 dark:text-zinc-200">
-                    {letter.title}
-                  </p>
-                  <p className="text-xs text-zinc-500">
+                  <p className="font-semibold text-zinc-100">{letter.title}</p>
+                  <p className="text-sm text-zinc-500">
                     {t("Delivery:", "Доставка:")}{" "}
                     {new Date(letter.deliveryDate).toLocaleDateString()}
                   </p>
@@ -136,7 +134,7 @@ export const FutureLetterTab: React.FC<FutureLetterTabProps> = ({
 
       {deliveredLetters.length > 0 && (
         <div>
-          <h3 className="text-sm font-medium text-zinc-500 dark:text-zinc-400 mb-2 flex items-center gap-2">
+          <h3 className="text-sm font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2 flex items-center gap-2">
             <MailOpen className="w-4 h-4" />
             {t("Read", "Прочитано")} ({deliveredLetters.length})
           </h3>
@@ -148,12 +146,12 @@ export const FutureLetterTab: React.FC<FutureLetterTabProps> = ({
                 onClick={() => setReadingLetter(letter)}
               >
                 <div className="flex items-center gap-3">
-                  <div className="text-2xl">{letter.reaction || "💌"}</div>
+                  <div className="text-3xl">{letter.reaction || "💌"}</div>
                   <div className="flex-1">
-                    <p className="font-medium text-zinc-800 dark:text-zinc-200">
+                    <p className="font-semibold text-zinc-100">
                       {letter.title}
                     </p>
-                    <p className="text-xs text-zinc-500">
+                    <p className="text-sm text-zinc-500">
                       {t("Read on", "Прочитано")}{" "}
                       {new Date(letter.readAt!).toLocaleDateString()}
                     </p>
@@ -161,7 +159,7 @@ export const FutureLetterTab: React.FC<FutureLetterTabProps> = ({
                   <CheckCircle2 className="w-4 h-4 text-purple-500" />
                 </div>
                 {letter.reflection && (
-                  <p className="text-xs text-zinc-500 mt-2 italic line-clamp-2">
+                  <p className="text-sm text-zinc-500 mt-2 italic line-clamp-2">
                     "{letter.reflection}"
                   </p>
                 )}
@@ -174,10 +172,10 @@ export const FutureLetterTab: React.FC<FutureLetterTabProps> = ({
       {allLetters && allLetters.length === 0 && (
         <div className="text-center py-12">
           <div className="text-6xl mb-4">💌</div>
-          <h3 className="text-lg font-medium text-zinc-600 dark:text-zinc-300 mb-2">
+          <h3 className="text-xl font-medium text-zinc-600 dark:text-zinc-400 mb-2">
             {t("You don't have any letters yet", "У тебя пока нет писем")}
           </h3>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400 mb-4 max-w-sm mx-auto">
+          <p className="text-base text-zinc-500 dark:text-zinc-400 mb-4 max-w-sm mx-auto">
             {t(
               "Write your first letter to the future — it's like a time capsule for your feelings",
               "Напиши первое письмо себе в будущее — это как капсула времени для твоих чувств",
@@ -185,9 +183,9 @@ export const FutureLetterTab: React.FC<FutureLetterTabProps> = ({
           </p>
           <button
             onClick={onWriteNew}
-            className="inline-flex items-center px-4 py-2 bg-purple-500/10   hover: hover: text-white rounded-xl font-medium text-sm transition-colors"
+            className="inline-flex items-center px-4 py-2 bg-purple-500/10   hover: hover: text-white rounded-xl font-medium text-base transition-colors"
           >
-            <PenLine className="w-4 h-4 mr-2" />
+            <PenLine strokeWidth={1.5} className="w-4 h-4 mr-2" />
             {t("Write first letter", "Написать первое письмо")}
           </button>
         </div>

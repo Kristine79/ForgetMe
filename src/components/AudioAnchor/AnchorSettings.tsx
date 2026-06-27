@@ -14,7 +14,7 @@ const Card = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={`rounded-2xl border border-zinc-200 bg-white text-zinc-950 shadow dark:border-zinc-800 dark:bg-[#0f0f0f] dark:text-zinc-50 ${className || ""}`}
+    className={`rounded-2xl border border-zinc-200 bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-2xl border-none text-zinc-200 ${className || ""}`}
     {...props}
   />
 ));
@@ -39,7 +39,7 @@ const Button = ({
       "bg-zinc-900 text-white hover:bg-zinc-900/90 dark:bg-zinc-50 dark:text-zinc-900",
   };
   const sizes: any = {
-    sm: "h-9 px-3 text-xs",
+    sm: "h-9 px-3 text-sm",
     default: "h-10 px-4 py-2",
     lg: "h-11 rounded-md px-8",
     icon: "h-10 w-10",
@@ -126,11 +126,11 @@ export const AnchorSettings: React.FC<AnchorSettingsProps> = ({
     <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
       <Card className="w-full max-w-md p-6">
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-xl font-bold tracking-tight">
+          <h3 className="text-2xl font-bold tracking-tight">
             Настройки аудио-якоря
           </h3>
           <Button variant="ghost" size="sm" onClick={onClose}>
-            <X className="w-4 h-4" />
+            <X strokeWidth={1.5} className="w-4 h-4" />
           </Button>
         </div>
 
@@ -138,8 +138,8 @@ export const AnchorSettings: React.FC<AnchorSettingsProps> = ({
           {/* Автовоспроизведение */}
           <div className="flex items-center justify-between">
             <div>
-              <p className="font-medium text-sm">Автовоспроизведение</p>
-              <p className="text-xs text-gray-500">
+              <p className="font-medium text-base">Автовоспроизведение</p>
+              <p className="text-sm text-zinc-500">
                 Запускать якорь при входе в Urge Intercept
               </p>
             </div>
@@ -153,8 +153,8 @@ export const AnchorSettings: React.FC<AnchorSettingsProps> = ({
 
           {/* Громкость по умолчанию */}
           <div>
-            <label className="text-xs font-medium text-gray-500 mb-2 flex items-center gap-2">
-              <Volume2 className="w-4 h-4" />
+            <label className="text-sm font-medium text-zinc-500 mb-2 flex items-center gap-2">
+              <Volume2 strokeWidth={1.5} className="w-4 h-4" />
               Громкость по умолчанию: {Math.round(settings.defaultVolume * 100)}
               %
             </label>
@@ -170,8 +170,8 @@ export const AnchorSettings: React.FC<AnchorSettingsProps> = ({
 
           {/* Длительность затухания */}
           <div>
-            <label className="text-xs font-medium text-gray-500 mb-2 flex items-center gap-2">
-              <Clock className="w-4 h-4" />
+            <label className="text-sm font-medium text-zinc-500 mb-2 flex items-center gap-2">
+              <Clock strokeWidth={1.5} className="w-4 h-4" />
               Плавное появление: {settings.fadeInDuration / 1000} сек
             </label>
             <Slider
@@ -183,7 +183,7 @@ export const AnchorSettings: React.FC<AnchorSettingsProps> = ({
                 setSettings({ ...settings, fadeInDuration: v * 1000 })
               }
             />
-            <div className="flex justify-between text-[10px] text-gray-400 mt-1">
+            <div className="flex justify-between text-[10px] text-zinc-400 mt-1">
               <span>Мгновенно</span>
               <span>10 сек</span>
             </div>
@@ -191,7 +191,7 @@ export const AnchorSettings: React.FC<AnchorSettingsProps> = ({
 
           {/* Предпочитаемый тип */}
           <div>
-            <label className="text-xs font-medium text-gray-500 mb-2 block">
+            <label className="text-sm font-medium text-zinc-500 mb-2 block">
               Предпочитаемый тип якоря
             </label>
             <div className="grid grid-cols-2 gap-2">
@@ -199,12 +199,12 @@ export const AnchorSettings: React.FC<AnchorSettingsProps> = ({
                 {
                   value: "voice_affirmation" as const,
                   label: "Голос",
-                  icon: <Mic className="w-4 h-4" />,
+                  icon: <Mic strokeWidth={1.5} className="w-4 h-4" />,
                 },
                 {
                   value: "soundscape" as const,
                   label: "Звуки",
-                  icon: <Volume2 className="w-4 h-4" />,
+                  icon: <Volume2 strokeWidth={1.5} className="w-4 h-4" />,
                 },
                 {
                   value: "binaural_beats" as const,
@@ -214,7 +214,7 @@ export const AnchorSettings: React.FC<AnchorSettingsProps> = ({
                 {
                   value: "mixed" as const,
                   label: "Миксы",
-                  icon: <Volume2 className="w-4 h-4" />,
+                  icon: <Volume2 strokeWidth={1.5} className="w-4 h-4" />,
                 },
               ].map((opt) => (
                 <Button
@@ -223,7 +223,7 @@ export const AnchorSettings: React.FC<AnchorSettingsProps> = ({
                     settings.preferredType === opt.value ? "default" : "outline"
                   }
                   size="sm"
-                  className="text-xs"
+                  className="text-sm"
                   onClick={() =>
                     setSettings({ ...settings, preferredType: opt.value })
                   }
@@ -241,7 +241,7 @@ export const AnchorSettings: React.FC<AnchorSettingsProps> = ({
               Отмена
             </Button>
             <Button className="flex-1" onClick={handleSave}>
-              <Save className="w-4 h-4 mr-2" />
+              <Save strokeWidth={1.5} className="w-4 h-4 mr-2" />
               Сохранить
             </Button>
           </div>

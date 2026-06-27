@@ -31,7 +31,7 @@ const PlantSVG: React.FC<{ plant: GardenPlant }> = ({ plant }) => {
 
       {/* Название и стадия */}
       <div className="text-center mt-1">
-        <span className="text-xs bg-white/80 dark:bg-zinc-800/80 rounded-full px-2 py-0.5 backdrop-blur-sm whitespace-nowrap shadow-sm">
+        <span className="text-sm bg-white/80 dark:bg-zinc-800/80 rounded-full px-2 py-0.5 backdrop-blur-sm whitespace-nowrap shadow-sm">
           {t(speciesInfo.nameRu, speciesInfo.nameRu)}
         </span>
       </div>
@@ -39,14 +39,14 @@ const PlantSVG: React.FC<{ plant: GardenPlant }> = ({ plant }) => {
       {/* Эффект увядания */}
       {plant.stage === "wilted" && (
         <div className="absolute inset-0 flex items-center justify-center">
-          <div className="text-2xl animate-pulse">💧</div>
+          <div className="text-3xl animate-pulse">💧</div>
         </div>
       )}
 
       {/* Эффект свежего роста */}
       {plant.daysWithoutRelapse === 1 && plant.stage !== "wilted" && (
         <div className="absolute -top-2 -right-2">
-          <span className="text-lg animate-bounce">✨</span>
+          <span className="text-xl animate-bounce">✨</span>
         </div>
       )}
     </div>
@@ -110,7 +110,7 @@ export const GardenScene: React.FC<GardenSceneProps> = ({
         {Array.from({ length: 20 }).map((_, i) => (
           <div
             key={i}
-            className="text-purple-600 dark:text-purple-400 text-lg"
+            className="text-purple-600 dark:text-purple-400 text-xl"
             style={{
               transform: `rotate(${-10 + Math.random() * 20}deg)`,
               opacity: 0.6 + Math.random() * 0.4,
@@ -127,10 +127,10 @@ export const GardenScene: React.FC<GardenSceneProps> = ({
       ))}
 
       {/* Небо с облаками */}
-      <div className="absolute top-4 left-8 text-2xl opacity-40 animate-float text-white">
+      <div className="absolute top-4 left-8 text-3xl opacity-40 animate-float text-white">
         ☁️
       </div>
-      <div className="absolute top-12 right-12 text-3xl opacity-30 animate-float-delayed text-white">
+      <div className="absolute top-12 right-12 text-4xl opacity-30 animate-float-delayed text-white">
         ☁️
       </div>
 
@@ -142,10 +142,10 @@ export const GardenScene: React.FC<GardenSceneProps> = ({
       {/* Сообщение о milestone */}
       {showMilestone && milestone && (
         <div className="absolute top-4 left-1/2 -tranzinc-x-1/2 bg-white/90 dark:bg-zinc-800/90 backdrop-blur rounded-2xl px-4 py-2 shadow-lg text-center animate-scale-in z-20 border border-purple-500/30">
-          <div className="text-lg font-semibold text-purple-600 dark:text-purple-400">
+          <div className="text-xl font-semibold text-purple-600 dark:text-purple-400">
             {t(milestone.title, milestone.title)}
           </div>
-          <div className="text-sm text-gray-600 dark:text-gray-300">
+          <div className="text-base text-zinc-600 dark:text-zinc-400">
             {t(milestone.message, milestone.message)}
           </div>
         </div>
@@ -155,10 +155,10 @@ export const GardenScene: React.FC<GardenSceneProps> = ({
       {plants.length === 0 && (
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-6 z-10">
           <div className="text-6xl mb-3">🌱</div>
-          <h3 className="text-lg font-medium text-gray-600 dark:text-gray-300">
+          <h3 className="text-xl font-medium text-zinc-600 dark:text-zinc-400">
             {t("Your garden is currently empty", "Твой сад пока пуст")}
           </h3>
-          <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
+          <p className="text-base text-zinc-500 dark:text-zinc-400 mt-1">
             {t(
               "Overcome your first urge or write a journal entry to plant your first seed.",
               "Преодолей первую тягу или напиши запись в дневнике, чтобы посадить первое семя.",

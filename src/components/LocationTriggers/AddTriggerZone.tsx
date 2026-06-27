@@ -45,16 +45,16 @@ export const AddTriggerZone: React.FC<AddTriggerZoneProps> = ({
           onClick={onClose}
           className="absolute top-4 right-4 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200"
         >
-          <X className="w-5 h-5" />
+          <X strokeWidth={1.5} className="w-5 h-5" />
         </button>
 
-        <h3 className="text-xl font-bold mb-4 text-zinc-800 dark:text-zinc-200">
+        <h3 className="text-2xl font-bold mb-4 text-zinc-200">
           {t("Add Trigger Zone", "Добавить триггерную зону")}
         </h3>
 
         <div className="space-y-4">
           <div>
-            <label className="text-xs font-medium text-zinc-500 block mb-1">
+            <label className="text-sm font-medium text-zinc-500 block mb-1">
               {t("Name", "Название")}
             </label>
             <input
@@ -66,7 +66,7 @@ export const AddTriggerZone: React.FC<AddTriggerZoneProps> = ({
           </div>
 
           <div>
-            <label className="text-xs font-medium text-zinc-500 block mb-2">
+            <label className="text-sm font-medium text-zinc-500 block mb-2">
               {t("Zone Type", "Тип зоны")}
             </label>
             <div className="grid grid-cols-2 gap-2">
@@ -76,7 +76,7 @@ export const AddTriggerZone: React.FC<AddTriggerZoneProps> = ({
                 <button
                   key={key}
                   onClick={() => setType(key)}
-                  className={`p-2 text-sm rounded-xl border transition-colors flex items-center justify-center gap-2 ${
+                  className={`p-2 text-base rounded-xl border transition-colors flex items-center justify-center gap-2 ${
                     type === key
                       ? "border-purple-500 bg-purple-50 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300"
                       : "border-zinc-200 dark:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-800"
@@ -90,7 +90,7 @@ export const AddTriggerZone: React.FC<AddTriggerZoneProps> = ({
           </div>
 
           <div>
-            <label className="text-xs font-medium text-zinc-500 block mb-1">
+            <label className="text-sm font-medium text-zinc-500 block mb-1">
               {t("Radius (meters)", "Радиус (в метрах)")}: {radius}
             </label>
             <input
@@ -105,7 +105,7 @@ export const AddTriggerZone: React.FC<AddTriggerZoneProps> = ({
           </div>
 
           <div>
-            <label className="text-xs font-medium text-zinc-500 block mb-1">
+            <label className="text-sm font-medium text-zinc-500 block mb-1">
               {t(
                 "Safe Alternative Action",
                 "Альтернативное действие (безопасное)",
@@ -123,8 +123,8 @@ export const AddTriggerZone: React.FC<AddTriggerZoneProps> = ({
           </div>
 
           <div className="bg-purple-50 dark:bg-purple-900/20 p-3 rounded-xl flex items-start gap-2 border border-purple-100 dark:border-purple-800/50 mt-2">
-            <MapPin className="w-4 h-4 text-purple-600 dark:text-purple-400 mt-0.5 flex-shrink-0" />
-            <p className="text-xs text-purple-700 dark:text-purple-300">
+            <MapPin strokeWidth={1.5} className="w-4 h-4 text-purple-400 dark:text-purple-400 mt-0.5 flex-shrink-0" />
+            <p className="text-sm text-purple-700 dark:text-purple-300">
               {t(
                 "Zone will be created at your current location.",
                 "Зона будет создана в вашем текущем местоположении.",

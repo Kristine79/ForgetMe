@@ -17,7 +17,7 @@ const Button = ({ children, variant, size, className, ...props }: any) => {
       "bg-zinc-900 text-white hover:bg-zinc-900/90 dark:bg-zinc-50 dark:text-zinc-900",
   };
   const sizes: any = {
-    sm: "h-9 px-3 text-xs",
+    sm: "h-9 px-3 text-sm",
     default: "h-10 px-4 py-2",
   };
   return (
@@ -33,7 +33,7 @@ const Button = ({ children, variant, size, className, ...props }: any) => {
 const Badge = ({ children, variant, className, ...props }: any) => {
   return (
     <div
-      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 ${className || ""}`}
+      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-sm font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 ${className || ""}`}
       {...props}
     >
       {children}
@@ -157,9 +157,9 @@ export const CardCarousel: React.FC<CardCarouselProps> = ({
     return (
       <div className="text-center py-12">
         <div className="text-4xl mb-3">🃏</div>
-        <p className="text-gray-500 dark:text-gray-400">Нет доступных карт</p>
+        <p className="text-zinc-500 dark:text-zinc-400">Нет доступных карт</p>
         {category && (
-          <p className="text-xs text-gray-400 mt-1">
+          <p className="text-sm text-zinc-400 mt-1">
             Попробуй другую категорию
           </p>
         )}
@@ -171,7 +171,7 @@ export const CardCarousel: React.FC<CardCarouselProps> = ({
     <div className="space-y-3">
       {/* Прогресс-бар */}
       <div className="flex items-center justify-between px-2">
-        <Badge variant="outline" className="text-xs">
+        <Badge variant="outline" className="text-sm">
           {currentIndex + 1} / {cards.length}
         </Badge>
 
@@ -180,7 +180,7 @@ export const CardCarousel: React.FC<CardCarouselProps> = ({
             variant="ghost"
             size="sm"
             onClick={handleShuffle}
-            className="text-xs"
+            className="text-sm"
           >
             <Shuffle className="w-3 h-3 mr-1" />
             Случайная
@@ -215,7 +215,7 @@ export const CardCarousel: React.FC<CardCarouselProps> = ({
           />
         ))}
         {cards.length > 10 && (
-          <span className="text-xs text-gray-400 ml-1">
+          <span className="text-sm text-zinc-400 ml-1">
             +{cards.length - 10}
           </span>
         )}

@@ -106,16 +106,16 @@ export const WriteLetter: React.FC<WriteLetterProps> = ({
       <div className="p-4 space-y-6 max-w-lg mx-auto pb-24">
         <button
           onClick={onCancel}
-          className="flex items-center text-sm text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200 mt-4"
+          className="flex items-center text-base text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200 mt-4"
         >
-          <ArrowLeft className="w-4 h-4 mr-1" />
+          <ArrowLeft strokeWidth={1.5} className="w-4 h-4 mr-1" />
           {t("Back to letters", "Назад к письмам")}
         </button>
         <div className="text-center mt-4">
-          <h2 className="text-2xl font-bold text-purple-800 dark:text-purple-200">
+          <h2 className="text-3xl font-bold text-zinc-200">
             ✉️ {t("Letter to the Future", "Письмо в будущее")}
           </h2>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">
+          <p className="text-base text-zinc-500 dark:text-zinc-400 mt-1">
             {t(
               "Write a letter to yourself that will arrive later",
               "Напиши себе письмо, которое придёт через время",
@@ -125,14 +125,14 @@ export const WriteLetter: React.FC<WriteLetterProps> = ({
 
         <button
           onClick={handleStartBlank}
-          className="w-full py-6 flex items-center justify-center border-dashed border-2 rounded-2xl text-zinc-600 dark:text-zinc-300 border-zinc-300 dark:border-zinc-700 hover:border-purple-400 dark:hover:border-purple-500 transition-colors"
+          className="w-full py-6 flex items-center justify-center border-dashed border-2 rounded-2xl text-zinc-600 dark:text-zinc-400 border-zinc-300 dark:border-zinc-700 hover:border-purple-400 dark:hover:border-purple-500 transition-colors"
         >
-          <PenLine className="w-5 h-5 mr-2" />
+          <PenLine strokeWidth={1.5} className="w-5 h-5 mr-2" />
           {t("Start with a blank slate", "Начать с чистого листа")}
         </button>
 
         <div>
-          <h3 className="text-sm font-medium text-zinc-500 dark:text-zinc-400 mb-3">
+          <h3 className="text-sm font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-3">
             {t("Or choose a template:", "Или выбери шаблон:")}
           </h3>
           <div className="space-y-3">
@@ -143,12 +143,12 @@ export const WriteLetter: React.FC<WriteLetterProps> = ({
                 onClick={() => handleChooseTemplate(template)}
               >
                 <div className="flex items-start gap-3">
-                  <div className="text-2xl">{template.icon}</div>
+                  <div className="text-3xl">{template.icon}</div>
                   <div className="flex-1">
-                    <h4 className="font-medium text-zinc-800 dark:text-zinc-200">
+                    <h4 className="font-semibold text-zinc-100">
                       {t(template.title, template.title)}
                     </h4>
-                    <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5 line-clamp-1">
+                    <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-0.5 line-clamp-1">
                       {t(template.example, template.example)}
                     </p>
                   </div>
@@ -166,14 +166,14 @@ export const WriteLetter: React.FC<WriteLetterProps> = ({
       <div className="p-4 space-y-4 max-w-lg mx-auto pb-24">
         <div className="flex items-center justify-between mt-4">
           <button
-            className="flex items-center text-sm text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200"
+            className="flex items-center text-base text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200"
             onClick={() => setStep("choose")}
           >
-            <ArrowLeft className="w-4 h-4 mr-1" />
+            <ArrowLeft strokeWidth={1.5} className="w-4 h-4 mr-1" />
             {t("Back", "Назад")}
           </button>
           <button
-            className="flex items-center text-sm text-purple-500 hover:text-purple-600"
+            className="flex items-center text-base text-purple-500 hover:text-purple-600"
             onClick={handleRandomPrompt}
           >
             <Shuffle className="w-4 h-4 mr-1" />
@@ -182,7 +182,7 @@ export const WriteLetter: React.FC<WriteLetterProps> = ({
         </div>
 
         <div>
-          <label className="text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-2 block">
+          <label className="text-sm font-medium text-zinc-500 dark:text-zinc-400 mb-2 block">
             {t("Letter mood", "Настроение письма")}
           </label>
           <div className="flex gap-2 flex-wrap">
@@ -191,7 +191,7 @@ export const WriteLetter: React.FC<WriteLetterProps> = ({
                 <button
                   key={key}
                   onClick={() => setMood(key)}
-                  className={`px-3 py-1.5 rounded-full text-sm transition-all ${
+                  className={`px-3 py-1.5 rounded-full text-base transition-all ${
                     mood === key
                       ? "bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-200 ring-2 ring-purple-400"
                       : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400"
@@ -205,7 +205,7 @@ export const WriteLetter: React.FC<WriteLetterProps> = ({
         </div>
 
         <div>
-          <label className="text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-1 block">
+          <label className="text-sm font-medium text-zinc-500 dark:text-zinc-400 mb-1 block">
             {t("Letter Title", "Заголовок письма")}
           </label>
           <input
@@ -215,23 +215,23 @@ export const WriteLetter: React.FC<WriteLetterProps> = ({
               "e.g. 'Don't give up' or 'You made it'",
               "Например: 'Не сдавайся' или 'Ты справилась'",
             )}
-            className="w-full p-3 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 text-lg font-medium"
+            className="w-full p-3 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 text-xl font-medium"
           />
         </div>
 
         <div>
-          <label className="text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-1 block">
+          <label className="text-sm font-medium text-zinc-500 dark:text-zinc-400 mb-1 block">
             {t("Letter content", "Текст письма")}
           </label>
           {selectedTemplate && (
             <div className="mb-2 p-3 bg-purple-50 dark:bg-purple-950/30 rounded-xl">
-              <p className="text-xs font-medium text-purple-600 dark:text-purple-300 mb-2">
+              <p className="text-sm font-medium text-purple-600 dark:text-purple-300 mb-2">
                 {t("Guiding questions:", "Наводящие вопросы:")}
               </p>
               {selectedTemplate.prompts.map((prompt, i) => (
                 <p
                   key={i}
-                  className="text-xs text-purple-500 dark:text-purple-400 mb-1"
+                  className="text-sm text-purple-500 dark:text-purple-400 mb-1"
                 >
                   • {t(prompt, prompt)}
                 </p>
@@ -242,15 +242,15 @@ export const WriteLetter: React.FC<WriteLetterProps> = ({
             value={content}
             onChange={(e) => setContent(e.target.value)}
             placeholder={t("Dear me...", "Дорогой/дорогая я...")}
-            className="w-full p-3 min-h-[200px] text-base leading-relaxed resize-none rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
+            className="w-full p-3 min-h-[200px] text-lg leading-relaxed resize-none rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
           />
-          <p className="text-xs text-zinc-400 mt-1 text-right">
+          <p className="text-sm text-zinc-400 mt-1 text-right">
             {content.length} {t("characters", "символов")}
           </p>
         </div>
 
         <div>
-          <label className="text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-2 block">
+          <label className="text-sm font-medium text-zinc-500 dark:text-zinc-400 mb-2 block">
             {t("When to deliver?", "Когда доставить?")}
           </label>
           <div className="grid grid-cols-2 gap-2">
@@ -265,12 +265,12 @@ export const WriteLetter: React.FC<WriteLetterProps> = ({
                 }`}
               >
                 <div className="flex items-center gap-2">
-                  <Clock className="w-4 h-4" />
-                  <span className="font-medium text-zinc-800 dark:text-zinc-200">
+                  <Clock strokeWidth={1.5} className="w-4 h-4" />
+                  <span className="font-semibold text-zinc-100">
                     {t(option.label, option.label)}
                   </span>
                 </div>
-                <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+                <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-0.5">
                   {t(option.description, option.description)}
                 </p>
               </button>
@@ -297,18 +297,18 @@ export const WriteLetter: React.FC<WriteLetterProps> = ({
     return (
       <div className="p-4 space-y-4 max-w-lg mx-auto pb-24">
         <button
-          className="flex items-center text-sm text-zinc-500 mt-4"
+          className="flex items-center text-base text-zinc-500 mt-4"
           onClick={() => setStep("write")}
         >
-          <ArrowLeft className="w-4 h-4 mr-1" />
+          <ArrowLeft strokeWidth={1.5} className="w-4 h-4 mr-1" />
           {t("Edit", "Редактировать")}
         </button>
 
         <div className="text-center">
-          <h2 className="text-xl font-bold text-zinc-800 dark:text-zinc-200">
+          <h2 className="text-2xl font-bold text-zinc-200">
             {t("Letter Preview", "Предпросмотр письма")}
           </h2>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400">
+          <p className="text-base text-zinc-500 dark:text-zinc-400">
             {t(
               "This is how it will look when received",
               "Так оно будет выглядеть при получении",
@@ -318,20 +318,20 @@ export const WriteLetter: React.FC<WriteLetterProps> = ({
 
         <div className="relative bg-purple-500/10   dark:/50 dark:/50 rounded-2xl p-6 border border-purple-200 dark:border-purple-800 shadow-lg">
           <div className="absolute top-4 right-4 w-12 h-14 bg-white dark:bg-zinc-800 rounded-sm border border-dashed border-zinc-300 dark:border-zinc-600 flex items-center justify-center shadow-sm">
-            <span className="text-lg">{MOOD_ICONS[mood]}</span>
+            <span className="text-xl">{MOOD_ICONS[mood]}</span>
           </div>
 
           <div className="space-y-3 mt-4">
-            <div className="text-xs text-zinc-400">
+            <div className="text-sm text-zinc-400">
               {t("Letter from", "Письмо от")} {new Date().toLocaleDateString()}
             </div>
-            <h3 className="text-xl font-bold tracking-tight text-zinc-800 dark:text-zinc-200">
+            <h3 className="text-2xl font-bold tracking-tight text-zinc-200">
               {title}
             </h3>
-            <p className="text-sm text-zinc-600 dark:text-zinc-300 whitespace-pre-wrap">
+            <p className="text-base text-zinc-600 dark:text-zinc-400 whitespace-pre-wrap">
               {content}
             </p>
-            <div className="text-xs text-zinc-400 italic mt-6">
+            <div className="text-sm text-zinc-400 italic mt-6">
               {t("Will be delivered in", "Будет доставлено через")}{" "}
               {t(deliveryOption.label, deliveryOption.label).toLowerCase()} —{" "}
               {new Date(
@@ -344,19 +344,19 @@ export const WriteLetter: React.FC<WriteLetterProps> = ({
         <button
           onClick={handleSave}
           disabled={isSaving}
-          className="w-full py-4 rounded-2xl text-lg font-semibold flex items-center justify-center text-white bg-purple-500/10   hover: hover: transition-colors"
+          className="w-full py-4 rounded-2xl text-xl font-semibold flex items-center justify-center text-white bg-purple-500/10   hover: hover: transition-colors"
         >
           {isSaving ? (
             <>{t("Saving...", "Сохраняю...")}</>
           ) : (
             <>
-              <Send className="w-5 h-5 mr-2" />
+              <Send strokeWidth={1.5} className="w-5 h-5 mr-2" />
               {t("Send letter to the future", "Отправить письмо в будущее")}
             </>
           )}
         </button>
 
-        <p className="text-xs text-center text-zinc-400">
+        <p className="text-sm text-center text-zinc-400">
           {t(
             "The letter will be saved locally and shown on the specified day.",
             "Письмо будет сохранено локально и показано в указанный день",

@@ -17,6 +17,7 @@ export const CoachDialog: React.FC<CoachDialogProps> = ({ open, onClose }) => {
   const [messages, setMessages] = useState<CoachMessage[]>([]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [isCollapsed, setIsCollapsed] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -38,7 +39,7 @@ export const CoachDialog: React.FC<CoachDialogProps> = ({ open, onClose }) => {
     if (messagesEndRef.current) {
       messagesEndRef.current.scrollIntoView({ behavior: "smooth" });
     }
-  }, [messages]);
+  }, [messages, isCollapsed]);
 
   const handleSend = async (text: string = input) => {
     if (!text.trim() || isLoading) return;
@@ -95,48 +96,72 @@ export const CoachDialog: React.FC<CoachDialogProps> = ({ open, onClose }) => {
 
   if (!open) return null;
 
+  const toggleCollapse = () => setIsCollapsed(!isCollapsed);
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-      <div className="bg-zinc-50 dark:bg-zinc-900 w-full max-w-md rounded-2xl shadow-2xl flex flex-col h-[80vh] max-h-[800px] border border-zinc-200 dark:border-zinc-800 overflow-hidden">
+    <div
+      className={`fixed z-50 flex transition-all duration-500 ${
+        isCollapsed
+          ? "bottom-24 right-4 items-end justify-end pointer-events-none"
+          : "inset-0 items-center justify-center p-4 bg-black/80 backdrop-blur-md"
+      }`}
+    >
+      <div
+        className={`bg-[#1a1a1a] w-full max-w-md rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] flex flex-col border border-zinc-800 overflow-hidden transition-all duration-500 pointer-events-auto ${
+          isCollapsed ? "h-[500px] w-[350px] scale-90 opacity-0 pointer-events-none translate-x-20 translate-y-20" : "h-[85vh] max-h-[850px]"
+        }`}
+      >
         {/* Header */}
-        <div className="px-4 py-3 flex items-center justify-between bg-white dark:bg-[#0f0f0f] border-b border-zinc-200 dark:border-zinc-800">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-full bg-purple-500/10   flex items-center justify-center">
-              <span className="text-white text-xs font-bold">AI</span>
+        <div className="px-5 py-4 flex items-center justify-between bg-[#1a1a1a] border-b border-zinc-800">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-full bg-purple-500/10 flex items-center justify-center ring-1 ring-purple-500/20">
+              <span className="text-purple-400 text-sm font-black tracking-tighter">AI</span>
             </div>
             <div>
-              <h2 className="font-semibold text-zinc-800 dark:text-zinc-100 text-sm">
-                AI Recovery Coach
+              <h2 className="font-bold tracking-tight text-zinc-100 text-lg leading-none">
+                AI Friend
               </h2>
-              <p className="text-[10px] text-purple-500 font-medium">Online</p>
+              <div className="flex items-center gap-1.5 mt-1">
+                <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                <p className="text-[10px] text-emerald-500 font-bold uppercase tracking-widest leading-none">Online</p>
+              </div>
             </div>
           </div>
-          <button
-            onClick={onClose}
-            className="p-1.5 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
-          >
-            <X className="w-5 h-5" />
-          </button>
+          <div className="flex items-center gap-1">
+            <button
+              onClick={toggleCollapse}
+              title={isCollapsed ? t("Expand") : t("Collapse")}
+              className="p-2 text-zinc-500 hover:text-zinc-200 rounded-xl hover:bg-zinc-800 transition-colors"
+            >
+              <div className={`w-4 h-4 border-2 border-zinc-500 rounded-sm transition-all ${isCollapsed ? "bg-zinc-500" : "group-hover:border-zinc-200"}`} />
+            </button>
+            <button
+              onClick={onClose}
+              className="p-2 text-zinc-500 hover:text-zinc-200 rounded-xl hover:bg-zinc-800 transition-colors"
+            >
+              <X strokeWidth={1.5} className="w-5 h-5" />
+            </button>
+          </div>
         </div>
 
         {/* Chat Area */}
-        <div className="flex-1 overflow-y-auto p-4 flex flex-col">
+        <div className="flex-1 overflow-y-auto p-5 flex flex-col scrollbar-hide bg-[#121212]">
           {messages.map((msg) => (
             <CoachMessageComponent key={msg.id} message={msg} />
           ))}
           {isLoading && (
             <div className="flex justify-start mb-4">
-              <div className="bg-white dark:bg-zinc-800 px-4 py-2.5 rounded-2xl rounded-tl-sm border border-zinc-100 dark:border-zinc-700 shadow-sm flex gap-1 items-center">
+              <div className="bg-[#1a1a1a] px-4 py-3 rounded-2xl rounded-tl-sm border border-zinc-800 shadow-sm flex gap-1.5 items-center">
                 <span
-                  className="w-2 h-2 rounded-full bg-purple-400 animate-bounce"
+                  className="w-1.5 h-1.5 rounded-full bg-purple-500 animate-bounce"
                   style={{ animationDelay: "0ms" }}
                 />
                 <span
-                  className="w-2 h-2 rounded-full bg-purple-400 animate-bounce"
+                  className="w-1.5 h-1.5 rounded-full bg-purple-500 animate-bounce"
                   style={{ animationDelay: "150ms" }}
                 />
                 <span
-                  className="w-2 h-2 rounded-full bg-purple-400 animate-bounce"
+                  className="w-1.5 h-1.5 rounded-full bg-purple-500 animate-bounce"
                   style={{ animationDelay: "300ms" }}
                 />
               </div>
@@ -149,13 +174,13 @@ export const CoachDialog: React.FC<CoachDialogProps> = ({ open, onClose }) => {
         </div>
 
         {/* Input Area */}
-        <div className="p-3 bg-white dark:bg-[#0f0f0f] border-t border-zinc-200 dark:border-zinc-800">
+        <div className="p-4 bg-[#1a1a1a] border-t border-zinc-800">
           <form
             onSubmit={(e) => {
               e.preventDefault();
               handleSend();
             }}
-            className="flex gap-2"
+            className="flex gap-3"
           >
             <input
               type="text"
@@ -163,20 +188,21 @@ export const CoachDialog: React.FC<CoachDialogProps> = ({ open, onClose }) => {
               onChange={(e) => setInput(e.target.value)}
               placeholder={t("Type your message...", "Type your message...")}
               disabled={isLoading}
-              className="flex-1 bg-zinc-100 dark:bg-zinc-800 border-none rounded-full px-4 py-2.5 text-sm text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-purple-500"
+              className="flex-1 bg-zinc-900 border border-zinc-800 rounded-2xl px-5 py-3 text-base text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-purple-500 transition-all shadow-inner"
             />
             <button
               type="submit"
               disabled={!input.trim() || isLoading}
-              className="p-2.5 rounded-full bg-purple-600 text-white disabled:opacity-50 disabled:bg-zinc-400 flex items-center justify-center transition-colors"
+              className="p-3.5 rounded-2xl bg-purple-500 text-white disabled:opacity-30 disabled:grayscale flex items-center justify-center transition-all shadow-lg shadow-purple-500/20 active:scale-95"
             >
               {isLoading ? (
-                <Loader2 className="w-4 h-4 animate-spin" />
+                <Loader2 strokeWidth={1.5} className="w-5 h-5 animate-spin" />
               ) : (
-                <Send className="w-4 h-4" />
+                <Send strokeWidth={1.5} className="w-5 h-5" />
               )}
             </button>
           </form>
+          <p className="text-[10px] text-zinc-600 text-center mt-3 font-medium uppercase tracking-[0.15em]">ForgetMe AI Protocol v1.0</p>
         </div>
       </div>
     </div>

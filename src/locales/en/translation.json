@@ -268,7 +268,7 @@
   "What core need does checking them fulfill?": "What core need does checking them fulfill?",
   "Write a letter to them (or yourself) that you will NEVER send:": "Write a letter to them (or yourself) that you will NEVER send:",
   "Get all the raw, angry, heartbroken, or nostalgic thoughts out. Don't edit yourself. This stays local.": "Get all the raw, angry, heartbroken, or nostalgic thoughts out. Don't edit yourself. This stays local.",
-  "Seal Entry into Local Journal 🔒": "Seal Entry into Local Journal 🔒",
+  "Save Entry to Journal": "Save Entry to Journal",
 
   "PWAs cannot block external native apps at the OS level due to sandbox safety. To enforce real, unbreakable block barriers on your device, use your phone's built-in parental features:": "PWAs cannot block external native apps at the OS level due to sandbox safety. To enforce real, unbreakable block barriers on your device, use your phone's built-in parental features:",
   "Go to": "Go to",
@@ -305,9 +305,9 @@
   "success": "success",
   "successes": "successes",
 
-  "AI Recovery Coach": "AI Recovery Coach",
+  "AI Recovery Coach": "AI Recovery Friend",
   "Talk it out. Get personalized CBT guidance right now.": "Talk it out. Get personalized CBT guidance right now.",
-  "Talk to AI Coach": "Talk to AI Coach",
+  "Talk to AI Coach": "Talk to AI Friend",
   "Hello. I'm here to support you. It's totally normal to feel strong urges during this process. What's on your mind right now?": "Hello. I'm here to support you. It's totally normal to feel strong urges during this process. What's on your mind right now?",
   "Type your message...": "Type your message...",
 

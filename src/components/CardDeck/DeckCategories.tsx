@@ -6,7 +6,7 @@ import type { CardCategory } from "../../types/cardDeck";
 const Badge = ({ children, variant, className, ...props }: any) => {
   return (
     <div
-      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 ${className || ""}`}
+      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-sm font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 ${className || ""}`}
       {...props}
     >
       {children}
@@ -20,7 +20,7 @@ const UICard = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={`rounded-2xl border border-zinc-200 bg-white text-zinc-950 shadow dark:border-zinc-800 dark:bg-[#0f0f0f] dark:text-zinc-50 ${className || ""}`}
+    className={`rounded-2xl border border-zinc-200 bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-2xl border-none text-zinc-200 ${className || ""}`}
     {...props}
   />
 ));
@@ -37,7 +37,7 @@ export const DeckCategories: React.FC<DeckCategoriesProps> = ({
 }) => {
   return (
     <div className="space-y-3">
-      <h3 className="text-sm font-medium text-gray-500 dark:text-gray-400 flex items-center gap-2">
+      <h3 className="text-sm font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 flex items-center gap-2">
         📂 Категории карт
       </h3>
 
@@ -48,35 +48,36 @@ export const DeckCategories: React.FC<DeckCategoriesProps> = ({
           return (
             <UICard
               key={cat.id}
-              className={`p-3 cursor-pointer transition-all hover:shadow-lg ${
+              className={`p-3 cursor-pointer transition-all hover:shadow-lg relative overflow-hidden group ${
                 isSelected
-                  ? `bg-purple-500/10 ${cat.gradient} text-white ring-2 ring-white/50 scale-[1.02]`
-                  : "hover:bg-gray-50 dark:hover:bg-gray-800"
+                  ? `ring-2 ring-purple-500/50 scale-[1.02]`
+                  : ""
               }`}
               onClick={() => onSelectCategory(cat.id)}
             >
-              <div className="flex items-start gap-2">
-                <div className={`text-2xl ${isSelected ? "" : "opacity-80"}`}>
+              <div className={`absolute inset-0 bg-purple-500/10 ${isSelected ? "opacity-100" : "opacity-0 group-hover:opacity-100"} transition-opacity`} />
+              <div className="flex items-start gap-2 relative z-10">
+                <div className={`text-3xl ${isSelected ? "" : "opacity-80"}`}>
                   {cat.emoji}
                 </div>
                 <div className="flex-1 min-w-0">
                   <h4
-                    className={`font-semibold text-sm ${isSelected ? "text-white" : "text-gray-800 dark:text-gray-200"}`}
+                    className={`font-semibold text-base ${isSelected ? "text-purple-400" : "text-zinc-200"}`}
                   >
                     {cat.nameRu}
                   </h4>
                   <p
-                    className={`text-xs mt-0.5 line-clamp-2 ${
+                    className={`text-sm mt-0.5 line-clamp-2 ${
                       isSelected
-                        ? "text-white/80"
-                        : "text-gray-500 dark:text-gray-400"
+                        ? "text-purple-300/80"
+                        : "text-zinc-500"
                     }`}
                   >
                     {cat.description}
                   </p>
                 </div>
                 {isSelected && (
-                  <ArrowRight className="w-4 h-4 text-white/70 flex-shrink-0" />
+                  <ArrowRight strokeWidth={1.5} className="w-4 h-4 text-purple-400 flex-shrink-0" />
                 )}
               </div>
             </UICard>
@@ -94,10 +95,10 @@ export const DeckCategories: React.FC<DeckCategoriesProps> = ({
         onClick={() => onSelectCategory("custom")}
       >
         <div className="flex items-start gap-2">
-          <div className="text-2xl">✨</div>
+          <div className="text-3xl">✨</div>
           <div className="flex-1">
-            <h4 className="font-semibold text-sm">Мои карты</h4>
-            <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+            <h4 className="font-semibold text-base">Мои карты</h4>
+            <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-0.5">
               Карты, которые ты создал(а) сам(а)
             </p>
           </div>

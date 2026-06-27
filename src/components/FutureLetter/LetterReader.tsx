@@ -49,7 +49,7 @@ export const LetterReader: React.FC<LetterReaderProps> = ({
         {!isRevealed ? (
           <div className="text-center animate-pulse">
             <div className="text-8xl mb-4">✉️</div>
-            <p className="text-white text-lg font-medium">
+            <p className="text-white text-xl font-medium">
               {t("Opening letter...", "Открываю письмо...")}
             </p>
           </div>
@@ -60,21 +60,21 @@ export const LetterReader: React.FC<LetterReaderProps> = ({
                 onClick={onClose}
                 className="absolute top-4 right-4 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200"
               >
-                <X className="w-5 h-5" />
+                <X strokeWidth={1.5} className="w-5 h-5" />
               </button>
             )}
             <div className="text-center mb-6">
-              <div className="inline-block bg-purple-100 dark:bg-purple-900/50 rounded-full px-3 py-1 text-xs text-purple-600 dark:text-purple-300 font-medium">
+              <div className="inline-block bg-purple-100 dark:bg-purple-900/50 rounded-full px-3 py-1 text-sm text-purple-600 dark:text-purple-300 font-medium">
                 📅 {t("Written", "Написано")} {daysAgo}{" "}
                 {t("days ago", "дней назад")}
               </div>
-              <p className="text-xs text-zinc-400 mt-2">
+              <p className="text-sm text-zinc-400 mt-2">
                 {new Date(letter.writtenAt).toLocaleDateString()}
               </p>
             </div>
 
             <div className="prose dark:prose-invert max-w-none">
-              <h2 className="text-xl font-bold text-center text-purple-700 dark:text-purple-300 mb-4">
+              <h2 className="text-2xl font-bold text-center text-purple-700 dark:text-purple-300 mb-4">
                 {letter.title}
               </h2>
               <div className="text-zinc-700 dark:text-zinc-200 whitespace-pre-wrap leading-relaxed">
@@ -86,7 +86,7 @@ export const LetterReader: React.FC<LetterReaderProps> = ({
               <>
                 <div className="my-6 border-t border-dashed border-zinc-200 dark:border-zinc-700" />
                 <div className="text-center">
-                  <p className="text-sm text-zinc-500 dark:text-zinc-400 mb-4">
+                  <p className="text-base text-zinc-500 dark:text-zinc-400 mb-4">
                     {t(
                       "How do you feel after reading this letter?",
                       "Как ты себя чувствуешь, прочитав это письмо?",
@@ -104,7 +104,7 @@ export const LetterReader: React.FC<LetterReaderProps> = ({
           </div>
         ) : (
           <div className="bg-white dark:bg-zinc-900 p-6 rounded-2xl animate-scale-in border border-zinc-200 dark:border-zinc-700 shadow-xl">
-            <h3 className="text-xl font-bold tracking-tight text-center mb-4 text-zinc-800 dark:text-zinc-200">
+            <h3 className="text-2xl font-bold tracking-tight text-center mb-4 text-zinc-200">
               {t("Your reaction ✨", "Твоя реакция ✨")}
             </h3>
 
@@ -113,7 +113,7 @@ export const LetterReader: React.FC<LetterReaderProps> = ({
                 <button
                   key={emoji}
                   onClick={() => setSelectedReaction(emoji)}
-                  className={`text-3xl p-2 rounded-2xl transition-all ${
+                  className={`text-4xl p-2 rounded-2xl transition-all ${
                     selectedReaction === emoji
                       ? "bg-purple-100 dark:bg-purple-900/50 scale-125 ring-2 ring-purple-400"
                       : "hover:bg-zinc-100 dark:hover:bg-zinc-800"
@@ -125,7 +125,7 @@ export const LetterReader: React.FC<LetterReaderProps> = ({
             </div>
 
             <div className="mb-6">
-              <label className="text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-2 block">
+              <label className="text-sm font-medium text-zinc-500 dark:text-zinc-400 mb-2 block">
                 {t(
                   "What do you want to say to yourself right now?",
                   "Что ты хочешь сказать себе сейчас?",
@@ -139,7 +139,7 @@ export const LetterReader: React.FC<LetterReaderProps> = ({
                   "Например: 'Я горжусь тем, как далеко я зашла'",
                 )}
                 rows={3}
-                className="w-full p-3 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/50 text-zinc-900 dark:text-zinc-100 text-sm"
+                className="w-full p-3 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/50 text-zinc-900 dark:text-zinc-100 text-base"
               />
             </div>
 

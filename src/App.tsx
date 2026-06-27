@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Shield,
   BookOpen,
@@ -20,6 +20,8 @@ import {
   X,
   Sparkles,
   Timer,
+  HelpCircle,
+  ChevronRight,
 } from "lucide-react";
 import JournalTab from "./components/JournalTab";
 import RealityCheckTab from "./components/RealityCheckTab";
@@ -37,6 +39,7 @@ import { AudioAnchorTab } from "./components/AudioAnchor/AudioAnchorTab";
 import { CardDeckTab } from "./components/CardDeck/CardDeckTab";
 import { HomeTab } from "./components/HomeTab";
 import { RecoveryTab } from "./components/RecoveryTab";
+import { FAQTab } from "./components/FAQTab";
 import { db, subscribe } from "./utils/db";
 import { PinSettings, TriggerDomain, ProtectionModeState } from "./types";
 import { motion, AnimatePresence } from "motion/react";
@@ -58,7 +61,8 @@ type TabType =
   | "locations"
   | "audio"
   | "cards"
-  | "recovery";
+  | "recovery"
+  | "faq";
 
 export default function App() {
   const { t } = useTranslation();
@@ -72,6 +76,7 @@ export default function App() {
   const [isInitializing, setIsInitializing] = useState(true);
   const [showGlobalCoach, setShowGlobalCoach] = useState(false);
   const [showCoachTooltip, setShowCoachTooltip] = useState(false);
+  const [isCoachMinimized, setIsCoachMinimized] = useState(true);
   const [readingLetter, setReadingLetter] = useState<any>(null);
 
   // Intercept state
@@ -262,6 +267,7 @@ export default function App() {
       title: t("System", "Система"),
       items: [
         { id: "settings", icon: Settings, label: t("Settings", "Настройки") },
+        { id: "faq", icon: HelpCircle, label: t("FAQ", "FAQ") },
       ],
     },
   ];
@@ -307,21 +313,9 @@ export default function App() {
                 animate={{ x: 0 }}
                 exit={{ x: "-100%" }}
                 transition={{ type: "spring", damping: 25, stiffness: 200 }}
-                className="fixed top-0 left-0 bottom-0 w-64 max-w-[80vw] bg-zinc-900/80 backdrop-blur-2xl z-[100] border-r border-zinc-800/60 shadow-2xl flex flex-col"
+                className="fixed top-0 left-0 bottom-0 w-64 max-w-[80vw] bg-[#1a1a1a] z-[100] border-r border-zinc-800/20 shadow-2xl flex flex-col"
               >
-                <div className="p-4 flex items-center justify-between border-b border-zinc-800/80">
-                  <h2 className="text-lg font-bold text-zinc-200 tracking-tight">
-                    {t("Menu", "Ещё")}
-                  </h2>
-                  <button
-                    onClick={() => setIsMenuOpen(false)}
-                    className="p-2 rounded-2xl hover:bg-zinc-800 transition-colors"
-                  >
-                    <X className="w-5 h-5 text-zinc-400" />
-                  </button>
-                </div>
-
-                <div className="flex-1 overflow-y-auto py-4 pb-32">
+                <div className="flex-1 overflow-y-auto py-6 pb-32">
                   {MENU_GROUPS.map((group, idx) => (
                     <div key={idx} className="mb-6 px-4">
                       <h3 className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest mb-2 px-2">
@@ -338,14 +332,14 @@ export default function App() {
                                 setActiveTab(item.id as TabType);
                                 setIsMenuOpen(false);
                               }}
-                              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl transition-colors ${
+                              className={`w-full flex items-start gap-3 px-3 py-2.5 rounded-2xl transition-colors ${
                                 isActive
                                   ? "bg-purple-500/10 text-purple-400"
                                   : "text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200"
                               }`}
                             >
-                              <Icon className="w-5 h-5" />
-                              <span className="font-medium text-sm">
+                              <Icon className="w-5 h-5 mt-0.5 shrink-0" />
+                              <span className="font-medium text-base text-left">
                                 {item.label}
                               </span>
                             </button>
@@ -419,57 +413,81 @@ export default function App() {
                 {activeTab === "insights" && <InsightsTab />}
                 {activeTab === "settings" && <SettingsTab />}
                 {activeTab === "recovery" && <RecoveryTab />}
+                {activeTab === "faq" && <FAQTab />}
               </motion.div>
             )}
           </AnimatePresence>
         </main>
 
-        {/* Global AI Coach Floating Button */}
+        {/* Global AI Friend Floating Button */}
         <motion.div
           drag
           dragConstraints={{ left: -300, right: 0, top: -500, bottom: 0 }}
           dragElastic={0.1}
           dragMomentum={false}
-          className="fixed bottom-24 right-4 z-50 flex flex-col items-end"
+          className={`fixed z-50 flex flex-col items-end transition-all duration-700 ease-in-out ${
+            isCoachMinimized ? "bottom-24 -right-10 hover:-right-8" : "bottom-24 right-4"
+          }`}
         >
           <AnimatePresence>
-            {showCoachTooltip && (
+            {showCoachTooltip && !isCoachMinimized && (
               <motion.div
                 initial={{ opacity: 0, y: 10, scale: 0.9 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.9 }}
-                className="bg-zinc-800 text-zinc-200 text-sm px-4 py-3 rounded-2xl shadow-xl mb-3 flex items-center gap-3 border border-zinc-700 relative cursor-default"
+                className="bg-[#1a1a1a] text-zinc-200 text-base px-4 py-3 rounded-2xl shadow-xl mb-3 flex items-center gap-3 border border-zinc-800 relative cursor-default"
                 onPointerDown={(e) => e.stopPropagation()}
               >
                 <span>
                   {t(
-                    "Talk to Coach when you feel weak",
-                    "Поговори с коучем, когда станет тяжело",
+                    "Talk to AI Friend when you feel weak",
+                    "Поговори с AI Другом, когда станет тяжело",
                   )}
                 </span>
                 <button
                   onClick={dismissCoachTooltip}
-                  className="text-zinc-400 hover:text-white"
+                  className="text-zinc-500 hover:text-white"
                   aria-label="Dismiss"
                 >
-                  <X className="w-4 h-4" />
+                  <X strokeWidth={1.5} className="w-4 h-4" />
                 </button>
                 {/* Triangle pointer */}
-                <div className="absolute -bottom-2 right-6 w-4 h-4 bg-zinc-800 border-r border-b border-zinc-700 transform rotate-45"></div>
+                <div className="absolute -bottom-2 right-6 w-4 h-4 bg-[#1a1a1a] border-r border-b border-zinc-800 transform rotate-45"></div>
               </motion.div>
             )}
           </AnimatePresence>
 
-          <button
-            onClick={() => {
-              setShowGlobalCoach(true);
-              dismissCoachTooltip();
-            }}
-            className="p-4 bg-purple-500 rounded-full shadow-lg shadow-purple-500/20 text-white hover:scale-105 active:scale-95 transition-transform"
-            aria-label="Talk to AI Coach"
-          >
-            <Brain className="w-6 h-6" />
-          </button>
+          <div className="relative group">
+            <button
+              onClick={() => {
+                if (isCoachMinimized) {
+                  setIsCoachMinimized(false);
+                } else {
+                  setShowGlobalCoach(true);
+                  dismissCoachTooltip();
+                }
+              }}
+              className={`bg-purple-500 rounded-full shadow-lg shadow-purple-500/20 text-white transition-all duration-500 ${
+                isCoachMinimized ? "p-3 pr-12 opacity-60 hover:opacity-100 scale-90" : "p-4 hover:scale-105 active:scale-95"
+              }`}
+              aria-label="Talk to AI Friend"
+            >
+              <Brain strokeWidth={1.5} className="w-6 h-6" />
+            </button>
+
+            {!isCoachMinimized && (
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setIsCoachMinimized(true);
+                }}
+                className="absolute -top-2 -right-2 p-1.5 bg-zinc-800 rounded-full border border-zinc-700 text-zinc-400 opacity-0 group-hover:opacity-100 transition-all hover:text-white hover:bg-zinc-700"
+                title={t("Minimize", "Свернуть")}
+              >
+                <ChevronRight strokeWidth={1.5} className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
         </motion.div>
 
         {/* Global Coach Dialog Modal */}
@@ -488,13 +506,13 @@ export default function App() {
 
         {/* Bottom Navigation */}
         <nav className="fixed bottom-0 left-0 right-0 z-40 bg-[#1a1a1a] shadow-[0_-4px_20px_rgba(0,0,0,0.5)] border-none">
-          <div className="flex items-center justify-around px-2 py-2">
+          <div className="flex items-center justify-around px-1 py-1">
             {[
               { id: "home", icon: Shield, label: t("Home", "Главная") },
               { id: "journal", icon: BookOpen, label: t("Journal", "Дневник") },
               { id: "garden", icon: Leaf, label: t("Garden", "Сад") },
               { id: "cards", icon: Sparkles, label: t("Cards", "Карты") },
-              { id: "menu", icon: Menu, label: t("Menu", "Ещё") },
+              { id: "menu", icon: Menu, label: "" },
             ].map((tab) => {
               const Icon = tab.icon;
               const isActive = tab.id === activeTab;
@@ -510,10 +528,10 @@ export default function App() {
                     }
                   }}
                   aria-expanded={tab.id === "menu" ? isMenuOpen : undefined}
-                  className={`flex flex-col items-center justify-center p-2 rounded-2xl transition-colors relative ${
+                  className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-2xl transition-colors relative ${
                     isActive
                       ? "text-purple-400"
-                      : "text-zinc-500 hover:text-zinc-300"
+                      : "text-zinc-500 hover:text-zinc-400"
                   }`}
                 >
                   {isActive && (

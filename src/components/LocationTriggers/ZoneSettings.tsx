@@ -34,16 +34,16 @@ export const ZoneSettings: React.FC<ZoneSettingsProps> = ({
           onClick={onClose}
           className="absolute top-4 right-4 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200"
         >
-          <X className="w-5 h-5" />
+          <X strokeWidth={1.5} className="w-5 h-5" />
         </button>
 
-        <h3 className="text-xl font-bold mb-4 text-zinc-800 dark:text-zinc-200">
+        <h3 className="text-2xl font-bold mb-4 text-zinc-200">
           {t("Zone Settings", "Настройки зоны")}
         </h3>
 
         <div className="space-y-4">
           <div>
-            <label className="text-xs font-medium text-zinc-500 block mb-1">
+            <label className="text-sm font-medium text-zinc-500 block mb-1">
               {t("Name", "Название")}
             </label>
             <input
@@ -54,7 +54,7 @@ export const ZoneSettings: React.FC<ZoneSettingsProps> = ({
           </div>
 
           <div>
-            <label className="text-xs font-medium text-zinc-500 block mb-1">
+            <label className="text-sm font-medium text-zinc-500 block mb-1">
               {t(
                 "Safe Alternative Action",
                 "Альтернативное действие (безопасное)",

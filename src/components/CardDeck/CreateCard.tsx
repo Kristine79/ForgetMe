@@ -19,7 +19,7 @@ const Button = ({ children, variant, size, className, ...props }: any) => {
       "bg-zinc-900 text-white hover:bg-zinc-900/90 dark:bg-zinc-50 dark:text-zinc-900",
   };
   const sizes: any = {
-    sm: "h-9 px-3 text-xs",
+    sm: "h-9 px-3 text-sm",
     default: "h-10 px-4 py-2",
   };
   return (
@@ -35,7 +35,7 @@ const Button = ({ children, variant, size, className, ...props }: any) => {
 const Badge = ({ children, variant, className, ...props }: any) => {
   return (
     <div
-      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 ${className || ""}`}
+      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-sm font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 ${className || ""}`}
       {...props}
     >
       {children}
@@ -49,7 +49,7 @@ const Textarea = React.forwardRef<
 >(({ className, ...props }, ref) => {
   return (
     <textarea
-      className={`flex min-h-[80px] w-full rounded-md border border-zinc-200 bg-white px-3 py-2 text-sm placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-zinc-900 disabled:cursor-not-allowed disabled:opacity-50 dark:border-zinc-800 dark:bg-[#0f0f0f] dark:focus:ring-zinc-300 ${className || ""}`}
+      className={`flex min-h-[80px] w-full rounded-md border border-zinc-200 bg-white px-3 py-2 text-base placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-zinc-900 disabled:cursor-not-allowed disabled:opacity-50 dark:border-zinc-800 dark:bg-[#0f0f0f] dark:focus:ring-zinc-300 ${className || ""}`}
       ref={ref}
       {...props}
     />
@@ -64,7 +64,7 @@ const Input = React.forwardRef<
   return (
     <input
       type={type}
-      className={`flex h-10 w-full rounded-md border border-zinc-200 bg-white px-3 py-2 text-sm placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-zinc-900 disabled:cursor-not-allowed disabled:opacity-50 dark:border-zinc-800 dark:bg-[#0f0f0f] dark:focus:ring-zinc-300 ${className || ""}`}
+      className={`flex h-10 w-full rounded-md border border-zinc-200 bg-white px-3 py-2 text-base placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-zinc-900 disabled:cursor-not-allowed disabled:opacity-50 dark:border-zinc-800 dark:bg-[#0f0f0f] dark:focus:ring-zinc-300 ${className || ""}`}
       ref={ref}
       {...props}
     />
@@ -78,7 +78,7 @@ const UICard = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={`rounded-2xl border border-zinc-200 bg-white text-zinc-950 shadow dark:border-zinc-800 dark:bg-[#0f0f0f] dark:text-zinc-50 ${className || ""}`}
+    className={`rounded-2xl border border-zinc-200 bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-2xl border-none text-zinc-200 ${className || ""}`}
     {...props}
   />
 ));
@@ -189,14 +189,14 @@ export const CreateCard: React.FC<CreateCardProps> = ({ onSave, onClose }) => {
     <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
       <UICard className="w-full max-w-md max-h-[90vh] overflow-y-auto p-6">
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-xl font-bold tracking-tight">Создать карту</h3>
+          <h3 className="text-2xl font-bold tracking-tight">Создать карту</h3>
           <Button variant="ghost" size="sm" onClick={onClose}>
-            <X className="w-4 h-4" />
+            <X strokeWidth={1.5} className="w-4 h-4" />
           </Button>
         </div>
 
         <div className="space-y-4">
-          <p className="text-xs text-zinc-500 bg-purple-50 dark:bg-purple-950/30 p-2 rounded-xl">
+          <p className="text-sm text-zinc-500 bg-purple-50 dark:bg-purple-950/30 p-2 rounded-xl">
             💡 Карта имеет две стороны: <strong>проблема/мысль</strong> →{" "}
             <strong>решение/ответ</strong>
           </p>
@@ -204,11 +204,11 @@ export const CreateCard: React.FC<CreateCardProps> = ({ onSave, onClose }) => {
           {/* Тип и категория */}
           <div className="grid grid-cols-2 gap-2">
             <div>
-              <label className="text-xs font-medium text-zinc-500 mb-1 block">
+              <label className="text-sm font-medium text-zinc-500 mb-1 block">
                 Тип карты
               </label>
               <select
-                className="w-full text-sm rounded-xl border border-zinc-200 p-2 bg-white dark:bg-[#0f0f0f] dark:border-zinc-800"
+                className="w-full text-base rounded-xl border border-zinc-200 p-2 bg-white dark:bg-[#0f0f0f] dark:border-zinc-800"
                 value={contentType}
                 onChange={(e) =>
                   setContentType(e.target.value as CardContentType)
@@ -222,11 +222,11 @@ export const CreateCard: React.FC<CreateCardProps> = ({ onSave, onClose }) => {
               </select>
             </div>
             <div>
-              <label className="text-xs font-medium text-zinc-500 mb-1 block">
+              <label className="text-sm font-medium text-zinc-500 mb-1 block">
                 Категория
               </label>
               <select
-                className="w-full text-sm rounded-xl border border-zinc-200 p-2 bg-white dark:bg-[#0f0f0f] dark:border-zinc-800"
+                className="w-full text-base rounded-xl border border-zinc-200 p-2 bg-white dark:bg-[#0f0f0f] dark:border-zinc-800"
                 value={category}
                 onChange={(e) => setCategory(e.target.value as CardCategory)}
               >
@@ -242,20 +242,18 @@ export const CreateCard: React.FC<CreateCardProps> = ({ onSave, onClose }) => {
 
           {/* === ЛИЦЕВАЯ СТОРОНА === */}
           <div className="border-l-4 border-red-400 pl-3">
-            <h4 className="font-medium text-sm text-red-600 mb-2">
+            <h4 className="font-medium text-base text-red-600 mb-2">
               Лицевая сторона (проблема)
             </h4>
 
             <div className="mb-2">
-              <label className="text-xs text-zinc-500 mb-1 block">
-                Эмодзи
-              </label>
+              <label className="text-sm text-zinc-500 mb-1 block">Эмодзи</label>
               <div className="flex flex-wrap gap-1">
                 {EMOJI_OPTIONS.map((e) => (
                   <button
                     key={e}
                     onClick={() => setFrontEmoji(e)}
-                    className={`text-xl p-1.5 rounded-xl transition-all ${
+                    className={`text-2xl p-1.5 rounded-xl transition-all ${
                       frontEmoji === e
                         ? "bg-red-100 dark:bg-red-900/50 ring-2 ring-red-400 scale-110"
                         : "hover:bg-zinc-100 dark:hover:bg-zinc-800"
@@ -285,26 +283,24 @@ export const CreateCard: React.FC<CreateCardProps> = ({ onSave, onClose }) => {
           <div className="flex items-center gap-2">
             <div className="flex-1 border-t border-zinc-200 dark:border-zinc-800" />
             <ArrowLeftRight className="w-4 h-4 text-zinc-400" />
-            <span className="text-xs text-zinc-400">переворот</span>
+            <span className="text-sm text-zinc-400">переворот</span>
             <div className="flex-1 border-t border-zinc-200 dark:border-zinc-800" />
           </div>
 
           {/* === ОБОРОТНАЯ СТОРОНА === */}
           <div className="border-l-4 border-purple-400 pl-3">
-            <h4 className="font-medium text-sm text-purple-600 mb-2">
+            <h4 className="font-medium text-base text-purple-600 mb-2">
               Оборотная сторона (решение)
             </h4>
 
             <div className="mb-2">
-              <label className="text-xs text-zinc-500 mb-1 block">
-                Эмодзи
-              </label>
+              <label className="text-sm text-zinc-500 mb-1 block">Эмодзи</label>
               <div className="flex flex-wrap gap-1">
                 {BACK_EMOJI_OPTIONS.map((e) => (
                   <button
                     key={e}
                     onClick={() => setBackEmoji(e)}
-                    className={`text-xl p-1.5 rounded-xl transition-all ${
+                    className={`text-2xl p-1.5 rounded-xl transition-all ${
                       backEmoji === e
                         ? "bg-purple-100 dark:bg-purple-900/50 ring-2 ring-purple-400 scale-110"
                         : "hover:bg-zinc-100 dark:hover:bg-zinc-800"
@@ -337,11 +333,11 @@ export const CreateCard: React.FC<CreateCardProps> = ({ onSave, onClose }) => {
               className="flex-1"
               onClick={() => setShowPreview(!showPreview)}
             >
-              <Eye className="w-4 h-4 mr-1" />
+              <Eye strokeWidth={1.5} className="w-4 h-4 mr-1" />
               Предпросмотр
             </Button>
             <Button className="flex-1" onClick={handleSave} disabled={!isValid}>
-              <Save className="w-4 h-4 mr-1" />
+              <Save strokeWidth={1.5} className="w-4 h-4 mr-1" />
               Сохранить
             </Button>
           </div>
@@ -360,30 +356,30 @@ export const CreateCard: React.FC<CreateCardProps> = ({ onSave, onClose }) => {
               >
                 {/* Лицевая */}
                 <div className="absolute inset-0 backface-hidden rounded-2xl overflow-hidden bg-purple-500/10   p-4 text-white flex flex-col items-center justify-center">
-                  <div className="text-3xl mb-2 animate-float">
+                  <div className="text-4xl mb-2 animate-float">
                     {frontEmoji}
                   </div>
-                  <h4 className="font-bold text-center text-xl">
+                  <h4 className="font-bold text-center text-2xl">
                     {frontTitle}
                   </h4>
-                  <p className="text-base text-center opacity-90 mt-2 whitespace-pre-line">
+                  <p className="text-lg text-center opacity-90 mt-2 whitespace-pre-line">
                     {frontContent}
                   </p>
-                  <p className="text-xs opacity-60 mt-3 animate-pulse">
+                  <p className="text-sm opacity-60 mt-3 animate-pulse">
                     👆 Нажми для переворота
                   </p>
                 </div>
 
                 {/* Оборотная */}
                 <div className="absolute inset-0 backface-hidden rotate-y-180 rounded-2xl overflow-hidden bg-purple-500/10   p-4 text-white flex flex-col items-center justify-center">
-                  <div className="text-3xl mb-2">{backEmoji}</div>
-                  <h4 className="font-bold text-center text-purple-300 text-xl">
+                  <div className="text-4xl mb-2">{backEmoji}</div>
+                  <h4 className="font-bold text-center text-purple-300 text-2xl">
                     {backTitle}
                   </h4>
-                  <p className="text-base text-center opacity-90 mt-2 whitespace-pre-line">
+                  <p className="text-lg text-center opacity-90 mt-2 whitespace-pre-line">
                     {backContent}
                   </p>
-                  <p className="text-xs opacity-60 mt-3">
+                  <p className="text-sm opacity-60 mt-3">
                     👆 Нажми для возврата
                   </p>
                 </div>

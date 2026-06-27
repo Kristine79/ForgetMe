@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { Shield, BookOpen, Brain, AudioLines } from "lucide-react";
+import { Shield, BookOpen, Brain, AudioLines, Flame } from "lucide-react";
 import { CardOfTheDay } from "./CardDeck/CardOfTheDay";
 import { cardDeckService } from "../services/cardDeckService";
 import type { Card } from "../types/cardDeck";
@@ -43,12 +43,12 @@ export const HomeTab: React.FC<HomeTabProps> = ({
       <div className="max-w-xl mx-auto space-y-6 pb-20 pt-8 px-4">
         <div className="text-center mb-8">
           <div className="w-16 h-16 bg-purple-500/20 text-purple-400 rounded-full flex items-center justify-center mx-auto mb-4">
-            <Shield className="w-8 h-8" />
+            <Shield strokeWidth={1.5} className="w-8 h-8" />
           </div>
-          <h2 className="text-2xl font-bold text-white mb-2">
+          <h2 className="text-3xl font-bold text-white mb-2">
             {t("Welcome to ForgetMe", "Добро пожаловать в ForgetMe")}
           </h2>
-          <p className="text-zinc-400 text-sm">
+          <p className="text-zinc-400 text-base leading-relaxed">
             {t(
               "Let's set up your safe space.",
               "Давайте настроим ваше безопасное пространство.",
@@ -61,14 +61,14 @@ export const HomeTab: React.FC<HomeTabProps> = ({
             onClick={() => onNavigate("settings")}
             className="w-full bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-4 flex items-center gap-4 hover:border-purple-500/50 transition-colors text-left"
           >
-            <div className="w-10 h-10 rounded-full bg-zinc-800 flex items-center justify-center text-zinc-300 shrink-0">
+            <div className="w-10 h-10 rounded-full bg-zinc-800 flex items-center justify-center text-zinc-400 shrink-0">
               1
             </div>
             <div>
-              <h3 className="font-semibold text-zinc-200">
+              <h3 className="font-bold tracking-tight text-zinc-100">
                 {t("Add trigger domains", "Добавить триггерные домены")}
               </h3>
-              <p className="text-xs text-zinc-500 mt-1">
+              <p className="text-sm text-zinc-500 mt-1.5 leading-relaxed">
                 {t(
                   "List the social profiles you want to avoid checking.",
                   "Укажите соцсети, которые вы хотите перестать проверять.",
@@ -81,14 +81,14 @@ export const HomeTab: React.FC<HomeTabProps> = ({
             onClick={() => onNavigate("support")}
             className="w-full bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-4 flex items-center gap-4 hover:border-purple-500/50 transition-colors text-left"
           >
-            <div className="w-10 h-10 rounded-full bg-zinc-800 flex items-center justify-center text-zinc-300 shrink-0">
+            <div className="w-10 h-10 rounded-full bg-zinc-800 flex items-center justify-center text-zinc-400 shrink-0">
               2
             </div>
             <div>
-              <h3 className="font-semibold text-zinc-200">
+              <h3 className="font-bold tracking-tight text-zinc-100">
                 {t("Set up Support Circle", "Настроить круг поддержки")}
               </h3>
-              <p className="text-xs text-zinc-500 mt-1">
+              <p className="text-sm text-zinc-500 mt-1.5 leading-relaxed">
                 {t(
                   "Add trusted friends to contact in moments of weakness.",
                   "Добавьте близких людей для экстренной связи.",
@@ -101,14 +101,14 @@ export const HomeTab: React.FC<HomeTabProps> = ({
             onClick={() => onNavigate("insights")}
             className="w-full bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-4 flex items-center gap-4 hover:border-purple-500/50 transition-colors text-left"
           >
-            <div className="w-10 h-10 rounded-full bg-zinc-800 flex items-center justify-center text-zinc-300 shrink-0">
+            <div className="w-10 h-10 rounded-full bg-zinc-800 flex items-center justify-center text-zinc-400 shrink-0">
               3
             </div>
             <div>
-              <h3 className="font-semibold text-zinc-200">
-                {t("Meet your AI Coach", "Познакомьтесь с AI-коучем")}
+              <h3 className="font-bold tracking-tight text-zinc-100">
+                {t("Meet your AI Friend", "Познакомьтесь с AI Другом")}
               </h3>
-              <p className="text-xs text-zinc-500 mt-1">
+              <p className="text-sm text-zinc-500 mt-1.5 leading-relaxed">
                 {t(
                   "Get personalized support when you need it most.",
                   "Получите персональную поддержку в трудную минуту.",
@@ -125,13 +125,14 @@ export const HomeTab: React.FC<HomeTabProps> = ({
     <div className="max-w-xl mx-auto space-y-6 pb-20 pt-4 px-4">
       {/* 1. Greeting & Streak */}
       <div className="text-center mb-6">
-        <h2 className="text-3xl font-bold tracking-tight text-white mb-2">
+        <h2 className="text-3xl font-extrabold tracking-tight text-white mb-2">
           {t("Welcome back", "С возвращением")}
         </h2>
-        <div className="inline-flex items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] border-none text-sm font-medium">
-          <span className="text-purple-400">
-            🔥 {currentStreak} {t("days", "дней")}
-          </span>
+        <div className="inline-flex items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] border-none text-sm font-bold uppercase tracking-wider">
+          <div className="flex items-center gap-1.5 text-purple-400">
+            <Flame strokeWidth={1.5} className="w-3.5 h-3.5" />
+            <span>{currentStreak} {t("days", "дней")}</span>
+          </div>
           <span className="text-zinc-400">
             {t("without checking", "без проверок")}
           </span>
@@ -140,12 +141,12 @@ export const HomeTab: React.FC<HomeTabProps> = ({
 
       {/* 2. Protection Mode Active (if applicable) */}
       {protection.isActive && (
-        <div className="bg-rose-500/10 border border-rose-500/20 rounded-2xl p-6 text-center shadow-lg">
-          <Shield className="w-10 h-10 text-rose-400 mx-auto mb-3" />
-          <h3 className="text-rose-400 font-bold uppercase tracking-widest text-sm mb-2">
+        <div className="bg-rose-500/10 border border-rose-500/20 rounded-3xl p-6 text-center shadow-[4px_4px_10px_rgba(0,0,0,0.5)]">
+          <Shield strokeWidth={1.5} className="w-10 h-10 text-purple-400 mx-auto mb-3" />
+          <h3 className="text-rose-400 font-bold uppercase tracking-widest text-base mb-2">
             {t("Protection Mode Active")}
           </h3>
-          <p className="text-zinc-300 text-xs mb-4">
+          <p className="text-zinc-400 text-sm mb-4">
             {t(
               "All trigger links are disabled. Sit with the feeling. It will pass.",
             )}
@@ -158,7 +159,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
 
       {/* 3. Quick Actions */}
       <div>
-        <h3 className="text-sm font-semibold text-zinc-400 uppercase tracking-wider mb-3 px-1">
+        <h3 className="text-[11px] font-bold text-zinc-500 uppercase tracking-[0.1em] mb-3 px-1">
           {t("Quick Actions", "Быстрые действия")}
         </h3>
         <div className="grid grid-cols-3 gap-3">
@@ -167,9 +168,9 @@ export const HomeTab: React.FC<HomeTabProps> = ({
             className="flex flex-col items-center justify-center p-4 rounded-2xl bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] border-none hover:border-purple-500/50 hover:bg-zinc-800 transition-colors group"
           >
             <div className="w-10 h-10 rounded-full bg-purple-500/10 text-purple-400 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
-              <BookOpen className="w-5 h-5" />
+              <BookOpen strokeWidth={1.5} className="w-5 h-5" />
             </div>
-            <span className="text-xs font-medium text-zinc-300">
+            <span className="text-sm font-medium text-zinc-400">
               {t("Journal", "Дневник")}
             </span>
           </button>
@@ -181,7 +182,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
             <div className="w-10 h-10 rounded-full bg-purple-500/10 text-purple-400 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
               <AudioLines className="w-5 h-5" />
             </div>
-            <span className="text-xs font-medium text-zinc-300">
+            <span className="text-sm font-medium text-zinc-400">
               {t("Audio", "Аудио")}
             </span>
           </button>
@@ -191,10 +192,10 @@ export const HomeTab: React.FC<HomeTabProps> = ({
             className="flex flex-col items-center justify-center p-4 rounded-2xl bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] border-none hover:border-purple-500/50 hover:bg-zinc-800 transition-colors group"
           >
             <div className="w-10 h-10 rounded-full bg-purple-500/10 text-purple-400 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
-              <Brain className="w-5 h-5" />
+              <Brain strokeWidth={1.5} className="w-5 h-5" />
             </div>
-            <span className="text-xs font-medium text-zinc-300">
-              {t("Coach", "Коуч")}
+            <span className="text-sm font-medium text-zinc-400">
+              {t("Friend", "Друг")}
             </span>
           </button>
         </div>
@@ -204,12 +205,12 @@ export const HomeTab: React.FC<HomeTabProps> = ({
       {cardOfTheDay && (
         <div>
           <div className="flex items-center justify-between mb-3 px-1 mt-6">
-            <h3 className="text-sm font-semibold text-zinc-400 uppercase tracking-wider">
+            <h3 className="text-[11px] font-bold text-zinc-500 uppercase tracking-[0.1em]">
               {t("Insight of the Day", "Карта дня")}
             </h3>
             <button
               onClick={() => onNavigate("cards")}
-              className="text-xs text-purple-400 hover:text-purple-300 font-medium"
+              className="text-sm text-purple-400 hover:text-purple-300 font-medium"
             >
               {t("View all", "Смотреть все")} &rarr;
             </button>
@@ -224,7 +225,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
       {/* 5. Triggers List (Compact) */}
       <div className="mt-6">
         <div className="flex items-center justify-between mb-3 px-1">
-          <h3 className="text-sm font-semibold text-zinc-400 uppercase tracking-wider">
+          <h3 className="text-[11px] font-bold text-zinc-500 uppercase tracking-[0.1em]">
             {t("Boundary Triggers", "Триггеры-границы")}
           </h3>
         </div>
@@ -241,10 +242,10 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                 }`}
               >
                 <div>
-                  <p className="font-semibold text-zinc-200 text-sm group-hover:text-purple-300 transition-colors">
+                  <p className="font-bold tracking-tight text-zinc-100 text-base group-hover:text-purple-300 transition-colors">
                     {triggerItem.name}
                   </p>
-                  <p className="text-xs text-zinc-500 truncate max-w-[200px]">
+                  <p className="text-sm text-zinc-500 truncate max-w-[200px]">
                     {triggerItem.url}
                   </p>
                 </div>
@@ -256,7 +257,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
               </button>
             ))
           ) : (
-            <div className="p-6 text-center text-zinc-500 text-sm">
+            <div className="p-6 text-center text-zinc-500 text-base">
               {t("No triggers added yet.", "Пока нет триггеров.")}
             </div>
           )}
@@ -264,7 +265,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
         {triggers.length > 3 && (
           <button
             onClick={() => onNavigate("settings")}
-            className="w-full mt-3 text-center text-xs text-zinc-500 hover:text-zinc-400"
+            className="w-full mt-3 text-center text-sm text-zinc-500 hover:text-zinc-400"
           >
             {t(
               "Manage all triggers in Settings",

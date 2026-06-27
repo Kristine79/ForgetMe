@@ -28,7 +28,7 @@ const Card = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={`rounded-2xl border border-zinc-200 bg-white text-zinc-950 shadow dark:border-zinc-800 dark:bg-[#0f0f0f] dark:text-zinc-50 ${className || ""}`}
+    className={`rounded-2xl border border-zinc-200 bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-2xl border-none text-zinc-200 ${className || ""}`}
     {...props}
   />
 ));
@@ -53,7 +53,7 @@ const Button = ({
       "bg-zinc-900 text-white hover:bg-zinc-900/90 dark:bg-zinc-50 dark:text-zinc-900",
   };
   const sizes: any = {
-    sm: "h-9 px-3 text-xs",
+    sm: "h-9 px-3 text-sm",
     default: "h-10 px-4 py-2",
     lg: "h-11 rounded-md px-8",
     icon: "h-10 w-10",
@@ -72,7 +72,7 @@ const Button = ({
 const Badge = ({ children, variant, className, ...props }: any) => {
   return (
     <div
-      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 ${className || ""}`}
+      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-sm font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 ${className || ""}`}
       {...props}
     >
       {children}
@@ -87,7 +87,7 @@ const Input = React.forwardRef<
   return (
     <input
       type={type}
-      className={`flex h-10 w-full rounded-md border border-zinc-200 bg-white px-3 py-2 text-sm ring-offset-white file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-zinc-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:border-zinc-800 dark:bg-[#0f0f0f] dark:ring-offset-zinc-950 dark:placeholder:text-zinc-400 dark:focus-visible:ring-zinc-300 ${className || ""}`}
+      className={`flex h-10 w-full rounded-md border border-none bg-[#0f0f0f] px-4 py-3 text-base rounded-2xl shadow-inner text-zinc-200 dark:ring-offset-zinc-950 dark:placeholder:text-zinc-400 dark:focus-visible:ring-zinc-300 ${className || ""}`}
       ref={ref}
       {...props}
     />
@@ -101,7 +101,7 @@ const Textarea = React.forwardRef<
 >(({ className, ...props }, ref) => {
   return (
     <textarea
-      className={`flex min-h-[80px] w-full rounded-md border border-zinc-200 bg-white px-3 py-2 text-sm ring-offset-white placeholder:text-zinc-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:border-zinc-800 dark:bg-[#0f0f0f] dark:ring-offset-zinc-950 dark:placeholder:text-zinc-400 dark:focus-visible:ring-zinc-300 ${className || ""}`}
+      className={`flex min-h-[80px] w-full rounded-md border border-none bg-[#0f0f0f] px-4 py-3 text-base rounded-2xl shadow-inner text-zinc-200 dark:ring-offset-zinc-950 dark:placeholder:text-zinc-400 dark:focus-visible:ring-zinc-300 ${className || ""}`}
       ref={ref}
       {...props}
     />
@@ -203,11 +203,11 @@ export const AnchorRecorder: React.FC<AnchorRecorderProps> = ({
       <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
         <Card className="w-full max-w-md p-6">
           <div className="text-center">
-            <MicOff className="w-12 h-12 text-gray-400 mx-auto mb-3" />
-            <h3 className="text-xl font-bold tracking-tight mb-2">
+            <MicOff className="w-12 h-12 text-zinc-400 mx-auto mb-3" />
+            <h3 className="text-2xl font-bold tracking-tight mb-2">
               Микрофон недоступен
             </h3>
-            <p className="text-gray-500 text-sm mb-4">
+            <p className="text-zinc-500 text-base mb-4">
               Ваш браузер не поддерживает запись аудио или доступ к микрофону
               ограничен.
             </p>
@@ -224,19 +224,19 @@ export const AnchorRecorder: React.FC<AnchorRecorderProps> = ({
     <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
       <Card className="w-full max-w-md max-h-[90vh] overflow-y-auto p-6">
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-xl font-bold tracking-tight">
-            <Mic className="w-5 h-5 inline mr-2" />
+          <h3 className="text-2xl font-bold tracking-tight">
+            <Mic strokeWidth={1.5} className="w-5 h-5 inline mr-2" />
             Запись аффирмации
           </h3>
           <Button variant="ghost" size="sm" onClick={onClose}>
-            <X className="w-4 h-4" />
+            <X strokeWidth={1.5} className="w-4 h-4" />
           </Button>
         </div>
 
         <div className="space-y-4">
           {/* Статус записи */}
           {recorderError && (
-            <div className="p-3 bg-red-50 dark:bg-red-950/30 rounded-xl text-sm text-red-600 dark:text-red-400">
+            <div className="p-3 bg-red-50 dark:bg-red-950/30 rounded-xl text-base text-red-600 dark:text-red-400">
               {recorderError}
             </div>
           )}
@@ -262,9 +262,9 @@ export const AnchorRecorder: React.FC<AnchorRecorderProps> = ({
                   }
                 >
                   {isRecording ? (
-                    <Square className="w-6 h-6" />
+                    <Square strokeWidth={1.5} className="w-6 h-6" />
                   ) : (
-                    <Mic className="w-6 h-6" />
+                    <Mic strokeWidth={1.5} className="w-6 h-6" />
                   )}
                 </Button>
 
@@ -276,17 +276,17 @@ export const AnchorRecorder: React.FC<AnchorRecorderProps> = ({
                     onClick={isPaused ? resumeRecording : pauseRecording}
                   >
                     {isPaused ? (
-                      <Play className="w-4 h-4" />
+                      <Play strokeWidth={1.5} className="w-4 h-4" />
                     ) : (
-                      <Pause className="w-4 h-4" />
+                      <Pause strokeWidth={1.5} className="w-4 h-4" />
                     )}
                   </Button>
                 )}
               </>
             ) : (
               <div className="flex items-center gap-2">
-                <Badge className="text-sm">
-                  <Clock className="w-4 h-4 mr-1" />
+                <Badge className="text-base">
+                  <Clock strokeWidth={1.5} className="w-4 h-4 mr-1" />
                   {formatDuration(recording.duration)}
                 </Badge>
                 <Button
@@ -307,7 +307,7 @@ export const AnchorRecorder: React.FC<AnchorRecorderProps> = ({
           {/* Таймер */}
           {isRecording && (
             <div className="text-center">
-              <span className="text-2xl font-mono font-bold text-red-500">
+              <span className="text-3xl font-mono font-bold text-red-500">
                 {formatDuration(duration)}
               </span>
             </div>
@@ -315,7 +315,7 @@ export const AnchorRecorder: React.FC<AnchorRecorderProps> = ({
 
           {/* Название */}
           <div>
-            <label className="text-xs font-medium text-gray-500 mb-1 block">
+            <label className="text-sm font-medium text-zinc-500 mb-1 block">
               Название аффирмации
             </label>
             <Input
@@ -328,7 +328,7 @@ export const AnchorRecorder: React.FC<AnchorRecorderProps> = ({
 
           {/* Транскрипт */}
           <div>
-            <label className="text-xs font-medium text-gray-500 mb-1 block">
+            <label className="text-sm font-medium text-zinc-500 mb-1 block">
               Текст аффирмации (для отображения)
             </label>
             <Textarea
@@ -343,7 +343,7 @@ export const AnchorRecorder: React.FC<AnchorRecorderProps> = ({
           {/* Готовые аффирмации */}
           {!hasRecording && !isRecording && (
             <div>
-              <label className="text-xs font-medium text-gray-500 mb-2 block">
+              <label className="text-sm font-medium text-zinc-500 mb-2 block">
                 Или выбери готовую:
               </label>
               <div className="space-y-1">
@@ -351,7 +351,7 @@ export const AnchorRecorder: React.FC<AnchorRecorderProps> = ({
                   <button
                     key={aff.id}
                     onClick={() => handleSelectAffirmation(aff.textRu)}
-                    className={`w-full text-left p-2 rounded-xl text-sm transition-colors ${
+                    className={`w-full text-left p-2 rounded-xl text-base transition-colors ${
                       selectedAffirmation === aff.textRu
                         ? "bg-purple-100 dark:bg-purple-900/50 ring-2 ring-purple-400"
                         : "hover:bg-gray-100 dark:hover:bg-gray-800"
@@ -368,8 +368,10 @@ export const AnchorRecorder: React.FC<AnchorRecorderProps> = ({
           {/* Автовоспроизведение */}
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-medium">Автовоспроизведение</p>
-              <p className="text-xs text-gray-500">
+              <p className="text-sm font-bold uppercase tracking-wider">
+                Автовоспроизведение
+              </p>
+              <p className="text-sm text-zinc-500">
                 Включать при входе в Urge Intercept
               </p>
             </div>
@@ -394,7 +396,7 @@ export const AnchorRecorder: React.FC<AnchorRecorderProps> = ({
               {isSaving ? (
                 <RefreshCw className="w-4 h-4 mr-2 animate-spin" />
               ) : (
-                <Save className="w-4 h-4 mr-2" />
+                <Save strokeWidth={1.5} className="w-4 h-4 mr-2" />
               )}
               Сохранить
             </Button>

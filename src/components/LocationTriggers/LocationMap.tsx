@@ -6,7 +6,7 @@ import type { TriggerZone, GeoCoordinate } from "../../types/location";
 const Badge = ({ children, variant, className, ...props }: any) => {
   return (
     <div
-      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 ${className || ""}`}
+      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-sm font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 ${className || ""}`}
       {...props}
     >
       {children}
@@ -20,7 +20,7 @@ const UICard = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={`rounded-2xl border border-zinc-200 bg-white text-zinc-950 shadow dark:border-zinc-800 dark:bg-[#0f0f0f] dark:text-zinc-50 ${className || ""}`}
+    className={`rounded-2xl border border-zinc-200 bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-2xl border-none text-zinc-200 ${className || ""}`}
     {...props}
   />
 ));
@@ -263,8 +263,8 @@ export const LocationMap: React.FC<LocationMapProps> = ({
 
           {/* Подсказка */}
           {onAddZone && (
-            <div className="absolute bottom-2 left-2 bg-white/80 dark:bg-gray-800/80 backdrop-blur rounded-full px-3 py-1 text-xs flex items-center gap-1">
-              <Plus className="w-3 h-3" />
+            <div className="absolute bottom-2 left-2 bg-white/80 dark:bg-gray-800/80 backdrop-blur rounded-full px-3 py-1 text-sm flex items-center gap-1">
+              <Plus strokeWidth={1.5} className="w-3 h-3" />
               <span>Нажми на карту, чтобы добавить зону</span>
             </div>
           )}
@@ -277,14 +277,14 @@ export const LocationMap: React.FC<LocationMapProps> = ({
               .map((zone) => (
                 <Badge
                   key={zone.id}
-                  className="bg-white/80 dark:bg-gray-800/80 backdrop-blur cursor-pointer text-xs"
+                  className="bg-white/80 dark:bg-gray-800/80 backdrop-blur cursor-pointer text-sm"
                   onClick={() => onSelectZone?.(zone)}
                 >
                   {ZONE_TYPE_ICONS[zone.type]} {zone.name}
                 </Badge>
               ))}
             {currentLocation && (
-              <Badge className="bg-purple-100/80 dark:bg-purple-900/50 backdrop-blur text-xs">
+              <Badge className="bg-purple-100/80 dark:bg-purple-900/50 backdrop-blur text-sm">
                 <Navigation className="w-3 h-3 mr-1" /> Вы здесь
               </Badge>
             )}
@@ -293,7 +293,7 @@ export const LocationMap: React.FC<LocationMapProps> = ({
 
         {/* Инфо */}
         <div className="p-3 border-t">
-          <div className="flex items-center justify-between text-xs text-gray-500">
+          <div className="flex items-center justify-between text-sm text-zinc-500">
             <span>
               📍 {zones.filter((z) => z.isActive).length} активных зон
             </span>

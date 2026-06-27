@@ -21,7 +21,7 @@ export const QuickReplies: React.FC<QuickRepliesProps> = ({ onReply }) => {
         <button
           key={i}
           onClick={() => onReply(reply)}
-          className="text-xs bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300 px-3 py-1.5 rounded-full hover:bg-purple-200 dark:hover:bg-purple-800 transition-colors"
+          className="text-sm bg-[#1a1a1a] text-purple-400 px-4 py-2 rounded-full border border-purple-500/30 hover:bg-purple-500/10 hover:border-purple-500/50 transition-all shadow-sm active:scale-95"
         >
           {reply}
         </button>

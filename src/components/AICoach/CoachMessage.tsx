@@ -22,15 +22,15 @@ export const CoachMessageComponent: React.FC<CoachMessageProps> = ({
           className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center mt-1 ${isCoach ? "bg-purple-500/10  " : "bg-zinc-700"}`}
         >
           {isCoach ? (
-            <Brain className="w-4 h-4 text-white" />
+            <Brain strokeWidth={1.5} className="w-4 h-4 text-white" />
           ) : (
-            <User className="w-4 h-4 text-zinc-300" />
+            <User className="w-4 h-4 text-zinc-400" />
           )}
         </div>
         <div
-          className={`px-4 py-2.5 rounded-2xl ${isCoach ? "bg-white dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 shadow-sm border border-zinc-100 dark:border-zinc-700 rounded-tl-sm" : "bg-purple-600 text-white rounded-tr-sm"}`}
+          className={`px-4 py-3 rounded-2xl ${isCoach ? "bg-[#1a1a1a] text-zinc-300 shadow-sm border border-zinc-800 rounded-tl-sm" : "bg-purple-600 text-white rounded-tr-sm shadow-lg shadow-purple-500/10"}`}
         >
-          <p className="text-sm whitespace-pre-wrap leading-relaxed">
+          <p className="text-base whitespace-pre-wrap leading-relaxed">
             {message.text}
           </p>
           <p

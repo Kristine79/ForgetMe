@@ -33,7 +33,7 @@ const Card = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={`rounded-2xl border border-zinc-200 bg-white text-zinc-950 shadow dark:border-zinc-800 dark:bg-[#0f0f0f] dark:text-zinc-50 ${className || ""}`}
+    className={`rounded-2xl border border-zinc-200 bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-2xl border-none text-zinc-200 ${className || ""}`}
     {...props}
   />
 ));
@@ -51,7 +51,7 @@ const Button = ({ children, variant, size, className, ...props }: any) => {
       "bg-zinc-900 text-white hover:bg-zinc-900/90 dark:bg-zinc-50 dark:text-zinc-900",
   };
   const sizes: any = {
-    sm: "h-9 px-3 text-xs",
+    sm: "h-9 px-3 text-sm",
     default: "h-10 px-4 py-2",
     icon: "h-10 w-10",
   };
@@ -68,7 +68,7 @@ const Button = ({ children, variant, size, className, ...props }: any) => {
 const Badge = ({ children, variant, className, ...props }: any) => {
   return (
     <div
-      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 ${className || ""}`}
+      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-sm font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 ${className || ""}`}
       {...props}
     >
       {children}
@@ -83,7 +83,7 @@ const Input = React.forwardRef<
   return (
     <input
       type={type}
-      className={`flex h-10 w-full rounded-md border border-zinc-200 bg-white px-3 py-2 text-sm ring-offset-white file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-zinc-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:border-zinc-800 dark:bg-[#0f0f0f] dark:ring-offset-zinc-950 dark:placeholder:text-zinc-400 dark:focus-visible:ring-zinc-300 ${className || ""}`}
+      className={`flex h-10 w-full rounded-md border border-none bg-[#0f0f0f] px-4 py-3 text-base rounded-2xl shadow-inner text-zinc-200 dark:ring-offset-zinc-950 dark:placeholder:text-zinc-400 dark:focus-visible:ring-zinc-300 ${className || ""}`}
       ref={ref}
       {...props}
     />
@@ -217,44 +217,44 @@ export const LetterHistory: React.FC<LetterHistoryProps> = ({
           className="p-2 text-center cursor-pointer hover:shadow-md transition-all"
           onClick={() => setFilterStatus("all")}
         >
-          <div className="text-xl font-bold tracking-tight text-gray-600">
+          <div className="text-2xl font-bold tracking-tight text-zinc-600">
             {stats.total}
           </div>
-          <div className="text-[10px] text-gray-500">Всего</div>
+          <div className="text-[10px] text-zinc-500">Всего</div>
         </Card>
         <Card
           className="p-2 text-center cursor-pointer hover:shadow-md transition-all"
           onClick={() => setFilterStatus("waiting")}
         >
-          <div className="text-xl font-bold tracking-tight text-purple-500">
+          <div className="text-2xl font-bold tracking-tight text-purple-500">
             {stats.waiting}
           </div>
-          <div className="text-[10px] text-gray-500">В пути</div>
+          <div className="text-[10px] text-zinc-500">В пути</div>
         </Card>
         <Card
           className="p-2 text-center cursor-pointer hover:shadow-md transition-all"
           onClick={() => setFilterStatus("delivered")}
         >
-          <div className="text-xl font-bold tracking-tight text-purple-500">
+          <div className="text-2xl font-bold tracking-tight text-purple-500">
             {stats.delivered}
           </div>
-          <div className="text-[10px] text-gray-500">Доставлено</div>
+          <div className="text-[10px] text-zinc-500">Доставлено</div>
         </Card>
         <Card
           className="p-2 text-center cursor-pointer hover:shadow-md transition-all"
           onClick={() => setFilterStatus("read")}
         >
-          <div className="text-xl font-bold tracking-tight text-purple-500">
+          <div className="text-2xl font-bold tracking-tight text-purple-500">
             {stats.read}
           </div>
-          <div className="text-[10px] text-gray-500">Прочитано</div>
+          <div className="text-[10px] text-zinc-500">Прочитано</div>
         </Card>
       </div>
 
       {/* Поиск и фильтры */}
       <div className="flex gap-2">
         <div className="flex-1 relative">
-          <Search className="absolute left-3 top-1/2 -tranzinc-y-1/2 w-4 h-4 text-gray-400" />
+          <Search strokeWidth={1.5} className="absolute left-3 top-1/2 -tranzinc-y-1/2 w-4 h-4 text-zinc-400" />
           <Input
             className="pl-9"
             placeholder="Поиск писем..."
@@ -266,7 +266,7 @@ export const LetterHistory: React.FC<LetterHistoryProps> = ({
               className="absolute right-3 top-1/2 -tranzinc-y-1/2"
               onClick={() => setSearchQuery("")}
             >
-              <X className="w-4 h-4 text-gray-400" />
+              <X strokeWidth={1.5} className="w-4 h-4 text-zinc-400" />
             </button>
           )}
         </div>
@@ -294,21 +294,23 @@ export const LetterHistory: React.FC<LetterHistoryProps> = ({
       {showFilters && (
         <Card className="p-3 space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-sm font-medium">Фильтры</span>
+            <span className="text-sm font-bold uppercase tracking-wider">
+              Фильтры
+            </span>
             {hasFilters && (
               <Button
                 variant="ghost"
                 size="sm"
                 onClick={clearFilters}
-                className="text-xs"
+                className="text-sm"
               >
-                <X className="w-3 h-3 mr-1" /> Сбросить
+                <X strokeWidth={1.5} className="w-3 h-3 mr-1" /> Сбросить
               </Button>
             )}
           </div>
 
           <div>
-            <label className="text-xs text-gray-500 mb-1 block">Статус</label>
+            <label className="text-sm text-zinc-500 mb-1 block">Статус</label>
             <div className="flex flex-wrap gap-1">
               {[
                 { value: "all" as FilterStatus, label: "Все" },
@@ -319,7 +321,7 @@ export const LetterHistory: React.FC<LetterHistoryProps> = ({
                 <button
                   key={s.value}
                   onClick={() => setFilterStatus(s.value)}
-                  className={`px-2 py-1 rounded-full text-xs ${
+                  className={`px-2 py-1 rounded-full text-sm ${
                     filterStatus === s.value
                       ? "bg-purple-100 dark:bg-purple-900/50 text-purple-700"
                       : "bg-gray-100 dark:bg-gray-800"
@@ -332,13 +334,13 @@ export const LetterHistory: React.FC<LetterHistoryProps> = ({
           </div>
 
           <div>
-            <label className="text-xs text-gray-500 mb-1 block">
+            <label className="text-sm text-zinc-500 mb-1 block">
               Настроение
             </label>
             <div className="flex flex-wrap gap-1">
               <button
                 onClick={() => setFilterMood("all")}
-                className={`px-2 py-1 rounded-full text-xs ${
+                className={`px-2 py-1 rounded-full text-sm ${
                   filterMood === "all"
                     ? "bg-purple-100 dark:bg-purple-900/50 text-purple-700"
                     : "bg-gray-100 dark:bg-gray-800"
@@ -351,7 +353,7 @@ export const LetterHistory: React.FC<LetterHistoryProps> = ({
                   <button
                     key={key}
                     onClick={() => setFilterMood(key as LetterMood)}
-                    className={`px-2 py-1 rounded-full text-xs ${
+                    className={`px-2 py-1 rounded-full text-sm ${
                       filterMood === key
                         ? "bg-purple-100 dark:bg-purple-900/50 text-purple-700"
                         : "bg-gray-100 dark:bg-gray-800"
@@ -365,11 +367,11 @@ export const LetterHistory: React.FC<LetterHistoryProps> = ({
           </div>
 
           <div>
-            <label className="text-xs text-gray-500 mb-1 block">
+            <label className="text-sm text-zinc-500 mb-1 block">
               Сортировка
             </label>
             <select
-              className="w-full text-xs rounded-xl border p-1.5"
+              className="w-full text-sm rounded-xl border p-1.5"
               value={sortField}
               onChange={(e) => setSortField(e.target.value as SortField)}
             >
@@ -385,7 +387,7 @@ export const LetterHistory: React.FC<LetterHistoryProps> = ({
       {filteredLetters.length === 0 ? (
         <div className="text-center py-12">
           <div className="text-4xl mb-3">📭</div>
-          <p className="text-gray-500 dark:text-gray-400">
+          <p className="text-zinc-500 dark:text-zinc-400">
             {letters.length === 0
               ? "У тебя пока нет писем"
               : "Писем не найдено"}
@@ -403,7 +405,7 @@ export const LetterHistory: React.FC<LetterHistoryProps> = ({
         </div>
       ) : (
         <>
-          <p className="text-xs text-gray-400">
+          <p className="text-sm text-zinc-400">
             Найдено: {filteredLetters.length} писем
           </p>
           <div className="space-y-2">
@@ -427,7 +429,7 @@ export const LetterHistory: React.FC<LetterHistoryProps> = ({
                   className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity p-1 rounded-full bg-white/80 dark:bg-gray-800/80 hover:bg-red-100 dark:hover:bg-red-900/50"
                   onClick={(e) => handleDelete(e, letter.id)}
                 >
-                  <Trash2 className="w-3 h-3 text-red-500" />
+                  <Trash2 strokeWidth={1.5} className="w-3 h-3 text-red-500" />
                 </button>
 
                 {/* Расширенная информация */}
@@ -435,21 +437,21 @@ export const LetterHistory: React.FC<LetterHistoryProps> = ({
                   <Card className="p-3 -mt-1 border-t-0 rounded-t-none bg-gray-50 dark:bg-gray-800/50">
                     {letter.isRead && letter.reaction && (
                       <div className="flex items-center gap-2 mb-2">
-                        <span className="text-sm">Реакция:</span>
-                        <span className="text-lg">{letter.reaction}</span>
-                        <span className="text-xs text-gray-500">
+                        <span className="text-base">Реакция:</span>
+                        <span className="text-xl">{letter.reaction}</span>
+                        <span className="text-sm text-zinc-500">
                           {REACTION_EMOJIS[letter.reaction] || ""}
                         </span>
                       </div>
                     )}
                     {letter.isRead && letter.reflection && (
-                      <div className="text-xs text-gray-600 dark:text-gray-300 italic">
+                      <div className="text-sm text-zinc-600 dark:text-zinc-400 italic">
                         "{letter.reflection}"
                       </div>
                     )}
                     {!letter.isRead && (
-                      <div className="text-xs text-gray-500">
-                        <Clock className="w-3 h-3 inline mr-1" />
+                      <div className="text-sm text-zinc-500">
+                        <Clock strokeWidth={1.5} className="w-3 h-3 inline mr-1" />
                         Доставка:{" "}
                         {new Date(letter.deliveryDate).toLocaleDateString(
                           "ru-RU",
@@ -469,9 +471,9 @@ export const LetterHistory: React.FC<LetterHistoryProps> = ({
 
           {/* Показать больше */}
           {filteredLetters.length > 20 && (
-            <Button variant="ghost" className="w-full text-xs">
+            <Button variant="ghost" className="w-full text-sm">
               Показать больше
-              <ChevronDown className="w-3 h-3 ml-1" />
+              <ChevronDown strokeWidth={1.5} className="w-3 h-3 ml-1" />
             </Button>
           )}
         </>
