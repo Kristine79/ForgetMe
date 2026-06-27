@@ -1,10 +1,10 @@
 /**
  * @copyright Copyright (c) 2024 [Your Full Name]
- * @license No Contact Shield - Dual License (MIT Non-Commercial / Commercial)
+ * @license ForgetMe - Dual License (MIT Non-Commercial / Commercial)
  * @see https://github.com/[username]/no-contact-shield
  */
 
-import React, { useState } from 'react';
+import React, { useState } from "react";
 import {
   Mic,
   MicOff,
@@ -16,29 +16,41 @@ import {
   Clock,
   RefreshCw,
   Volume2,
-} from 'lucide-react';
-import { useVoiceRecorder } from '../../hooks/useVoiceRecorder';
-import { DEFAULT_AFFIRMATIONS } from '../../data/soundscapes';
-import type { AudioAnchor, VoiceRecording } from '../../types/audioAnchor';
+} from "lucide-react";
+import { useVoiceRecorder } from "../../hooks/useVoiceRecorder";
+import { DEFAULT_AFFIRMATIONS } from "../../data/soundscapes";
+import type { AudioAnchor, VoiceRecording } from "../../types/audioAnchor";
 
 // Inline UI components
-const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  ({ className, ...props }, ref) => (
-    <div
-      ref={ref}
-      className={`rounded-xl border border-slate-200 bg-white text-slate-950 shadow dark:border-slate-800 dark:bg-slate-950 dark:text-slate-50 ${className || ''}`}
-      {...props}
-    />
-  )
-);
+const Card = React.forwardRef<
+  HTMLDivElement,
+  React.HTMLAttributes<HTMLDivElement>
+>(({ className, ...props }, ref) => (
+  <div
+    ref={ref}
+    className={`rounded-2xl border border-zinc-200 bg-white text-zinc-950 shadow dark:border-zinc-800 dark:bg-[#0f0f0f] dark:text-zinc-50 ${className || ""}`}
+    {...props}
+  />
+));
 Card.displayName = "Card";
 
-const Button = ({ children, variant, size, className, disabled, ...props }: any) => {
-  const base = "inline-flex items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50";
+const Button = ({
+  children,
+  variant,
+  size,
+  className,
+  disabled,
+  ...props
+}: any) => {
+  const base =
+    "inline-flex items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50";
   const variants: any = {
-    ghost: "hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200",
-    outline: "border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800",
-    default: "bg-slate-900 text-white hover:bg-slate-900/90 dark:bg-slate-50 dark:text-slate-900",
+    ghost:
+      "hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200",
+    outline:
+      "border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800",
+    default:
+      "bg-zinc-900 text-white hover:bg-zinc-900/90 dark:bg-zinc-50 dark:text-zinc-900",
   };
   const sizes: any = {
     sm: "h-9 px-3 text-xs",
@@ -47,7 +59,11 @@ const Button = ({ children, variant, size, className, disabled, ...props }: any)
     icon: "h-10 w-10",
   };
   return (
-    <button disabled={disabled} className={`${base} ${variants[variant || 'default']} ${sizes[size || 'default']} ${className || ''}`} {...props}>
+    <button
+      disabled={disabled}
+      className={`${base} ${variants[variant || "default"]} ${sizes[size || "default"]} ${className || ""}`}
+      {...props}
+    >
       {children}
     </button>
   );
@@ -55,37 +71,42 @@ const Button = ({ children, variant, size, className, disabled, ...props }: any)
 
 const Badge = ({ children, variant, className, ...props }: any) => {
   return (
-    <div className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 ${className || ''}`} {...props}>
+    <div
+      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 ${className || ""}`}
+      {...props}
+    >
       {children}
     </div>
   );
 };
 
-const Input = React.forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTMLInputElement>>(
-  ({ className, type, ...props }, ref) => {
-    return (
-      <input
-        type={type}
-        className={`flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm ring-offset-white file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-800 dark:bg-slate-950 dark:ring-offset-slate-950 dark:placeholder:text-slate-400 dark:focus-visible:ring-slate-300 ${className || ''}`}
-        ref={ref}
-        {...props}
-      />
-    )
-  }
-);
+const Input = React.forwardRef<
+  HTMLInputElement,
+  React.InputHTMLAttributes<HTMLInputElement>
+>(({ className, type, ...props }, ref) => {
+  return (
+    <input
+      type={type}
+      className={`flex h-10 w-full rounded-md border border-zinc-200 bg-white px-3 py-2 text-sm ring-offset-white file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-zinc-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:border-zinc-800 dark:bg-[#0f0f0f] dark:ring-offset-zinc-950 dark:placeholder:text-zinc-400 dark:focus-visible:ring-zinc-300 ${className || ""}`}
+      ref={ref}
+      {...props}
+    />
+  );
+});
 Input.displayName = "Input";
 
-const Textarea = React.forwardRef<HTMLTextAreaElement, React.TextareaHTMLAttributes<HTMLTextAreaElement>>(
-  ({ className, ...props }, ref) => {
-    return (
-      <textarea
-        className={`flex min-h-[80px] w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm ring-offset-white placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-800 dark:bg-slate-950 dark:ring-offset-slate-950 dark:placeholder:text-slate-400 dark:focus-visible:ring-slate-300 ${className || ''}`}
-        ref={ref}
-        {...props}
-      />
-    )
-  }
-);
+const Textarea = React.forwardRef<
+  HTMLTextAreaElement,
+  React.TextareaHTMLAttributes<HTMLTextAreaElement>
+>(({ className, ...props }, ref) => {
+  return (
+    <textarea
+      className={`flex min-h-[80px] w-full rounded-md border border-zinc-200 bg-white px-3 py-2 text-sm ring-offset-white placeholder:text-zinc-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:border-zinc-800 dark:bg-[#0f0f0f] dark:ring-offset-zinc-950 dark:placeholder:text-zinc-400 dark:focus-visible:ring-zinc-300 ${className || ""}`}
+      ref={ref}
+      {...props}
+    />
+  );
+});
 Textarea.displayName = "Textarea";
 
 interface AnchorRecorderProps {
@@ -93,7 +114,10 @@ interface AnchorRecorderProps {
   onClose: () => void;
 }
 
-export const AnchorRecorder: React.FC<AnchorRecorderProps> = ({ onSave, onClose }) => {
+export const AnchorRecorder: React.FC<AnchorRecorderProps> = ({
+  onSave,
+  onClose,
+}) => {
   const {
     state: recorderState,
     isSupported,
@@ -107,9 +131,11 @@ export const AnchorRecorder: React.FC<AnchorRecorderProps> = ({ onSave, onClose 
     cancelRecording,
   } = useVoiceRecorder();
 
-  const [name, setName] = useState('');
-  const [transcript, setTranscript] = useState('');
-  const [selectedAffirmation, setSelectedAffirmation] = useState<string | null>(null);
+  const [name, setName] = useState("");
+  const [transcript, setTranscript] = useState("");
+  const [selectedAffirmation, setSelectedAffirmation] = useState<string | null>(
+    null,
+  );
   const [recording, setRecording] = useState<VoiceRecording | null>(null);
   const [isSaving, setIsSaving] = useState(false);
   const [autoPlayOnUrge, setAutoPlayOnUrge] = useState(false);
@@ -117,12 +143,12 @@ export const AnchorRecorder: React.FC<AnchorRecorderProps> = ({ onSave, onClose 
   const formatDuration = (seconds: number): string => {
     const mins = Math.floor(seconds / 60);
     const secs = Math.floor(seconds % 60);
-    return `${mins}:${secs.toString().padStart(2, '0')}`;
+    return `${mins}:${secs.toString().padStart(2, "0")}`;
   };
 
   const handleStartRecording = async () => {
-    if (recorderState === 'idle' || recorderState === 'ready') {
-      if (recorderState === 'idle') {
+    if (recorderState === "idle" || recorderState === "ready") {
+      if (recorderState === "idle") {
         const granted = await requestPermission();
         if (!granted) return;
       }
@@ -132,11 +158,11 @@ export const AnchorRecorder: React.FC<AnchorRecorderProps> = ({ onSave, onClose 
   };
 
   const handleStopRecording = async () => {
-    if (recorderState === 'recording' || recorderState === 'paused') {
+    if (recorderState === "recording" || recorderState === "paused") {
       const result = await stopRecording();
       setRecording(result);
       if (!name) {
-        setName(`Аффирмация ${new Date().toLocaleDateString('ru-RU')}`);
+        setName(`Аффирмация ${new Date().toLocaleDateString("ru-RU")}`);
       }
     }
   };
@@ -149,7 +175,7 @@ export const AnchorRecorder: React.FC<AnchorRecorderProps> = ({ onSave, onClose 
     const anchor: AudioAnchor = {
       id: `voice_${Date.now()}`,
       name: name.trim(),
-      type: 'voice_affirmation',
+      type: "voice_affirmation",
       createdAt: Date.now(),
       useCount: 0,
       isFavorite: false,
@@ -168,8 +194,8 @@ export const AnchorRecorder: React.FC<AnchorRecorderProps> = ({ onSave, onClose 
     setTranscript(text);
   };
 
-  const isRecording = recorderState === 'recording';
-  const isPaused = recorderState === 'paused';
+  const isRecording = recorderState === "recording";
+  const isPaused = recorderState === "paused";
   const hasRecording = recording !== null;
 
   if (!isSupported) {
@@ -178,9 +204,12 @@ export const AnchorRecorder: React.FC<AnchorRecorderProps> = ({ onSave, onClose 
         <Card className="w-full max-w-md p-6">
           <div className="text-center">
             <MicOff className="w-12 h-12 text-gray-400 mx-auto mb-3" />
-            <h3 className="text-lg font-bold mb-2">Микрофон недоступен</h3>
+            <h3 className="text-xl font-bold tracking-tight mb-2">
+              Микрофон недоступен
+            </h3>
             <p className="text-gray-500 text-sm mb-4">
-              Ваш браузер не поддерживает запись аудио или доступ к микрофону ограничен.
+              Ваш браузер не поддерживает запись аудио или доступ к микрофону
+              ограничен.
             </p>
             <Button variant="outline" onClick={onClose}>
               Закрыть
@@ -195,7 +224,7 @@ export const AnchorRecorder: React.FC<AnchorRecorderProps> = ({ onSave, onClose 
     <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
       <Card className="w-full max-w-md max-h-[90vh] overflow-y-auto p-6">
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-lg font-bold">
+          <h3 className="text-xl font-bold tracking-tight">
             <Mic className="w-5 h-5 inline mr-2" />
             Запись аффирмации
           </h3>
@@ -207,7 +236,7 @@ export const AnchorRecorder: React.FC<AnchorRecorderProps> = ({ onSave, onClose 
         <div className="space-y-4">
           {/* Статус записи */}
           {recorderError && (
-            <div className="p-3 bg-red-50 dark:bg-red-950/30 rounded-lg text-sm text-red-600 dark:text-red-400">
+            <div className="p-3 bg-red-50 dark:bg-red-950/30 rounded-xl text-sm text-red-600 dark:text-red-400">
               {recorderError}
             </div>
           )}
@@ -217,13 +246,20 @@ export const AnchorRecorder: React.FC<AnchorRecorderProps> = ({ onSave, onClose 
             {!hasRecording ? (
               <>
                 <Button
-                  variant={isRecording ? 'default' : 'outline'}
+                  variant={isRecording ? "default" : "outline"}
                   size="lg"
                   className={`w-16 h-16 rounded-full ${
-                    isRecording ? 'bg-red-500 hover:bg-red-600 animate-pulse' : ''
+                    isRecording
+                      ? "bg-red-500 hover:bg-red-600 animate-pulse"
+                      : ""
                   }`}
-                  onClick={isRecording ? handleStopRecording : handleStartRecording}
-                  disabled={recorderState === 'requesting' || recorderState === 'stopping'}
+                  onClick={
+                    isRecording ? handleStopRecording : handleStartRecording
+                  }
+                  disabled={
+                    recorderState === "requesting" ||
+                    recorderState === "stopping"
+                  }
                 >
                   {isRecording ? (
                     <Square className="w-6 h-6" />
@@ -239,7 +275,11 @@ export const AnchorRecorder: React.FC<AnchorRecorderProps> = ({ onSave, onClose 
                     className="w-10 h-10 rounded-full"
                     onClick={isPaused ? resumeRecording : pauseRecording}
                   >
-                    {isPaused ? <Play className="w-4 h-4" /> : <Pause className="w-4 h-4" />}
+                    {isPaused ? (
+                      <Play className="w-4 h-4" />
+                    ) : (
+                      <Pause className="w-4 h-4" />
+                    )}
                   </Button>
                 )}
               </>
@@ -311,10 +351,10 @@ export const AnchorRecorder: React.FC<AnchorRecorderProps> = ({ onSave, onClose 
                   <button
                     key={aff.id}
                     onClick={() => handleSelectAffirmation(aff.textRu)}
-                    className={`w-full text-left p-2 rounded-lg text-sm transition-colors ${
+                    className={`w-full text-left p-2 rounded-xl text-sm transition-colors ${
                       selectedAffirmation === aff.textRu
-                        ? 'bg-violet-100 dark:bg-violet-900/50 ring-2 ring-violet-400'
-                        : 'hover:bg-gray-100 dark:hover:bg-gray-800'
+                        ? "bg-purple-100 dark:bg-purple-900/50 ring-2 ring-purple-400"
+                        : "hover:bg-gray-100 dark:hover:bg-gray-800"
                     }`}
                   >
                     <span className="mr-2">{aff.emoji}</span>
@@ -337,7 +377,7 @@ export const AnchorRecorder: React.FC<AnchorRecorderProps> = ({ onSave, onClose 
               type="checkbox"
               checked={autoPlayOnUrge}
               onChange={(e) => setAutoPlayOnUrge(e.target.checked)}
-              className="w-4 h-4 text-violet-600 border-gray-300 rounded focus:ring-violet-500"
+              className="w-4 h-4 text-purple-600 border-gray-300 rounded focus:ring-purple-500"
             />
           </div>
 

@@ -1,20 +1,39 @@
 /**
  * @copyright Copyright (c) 2024 [Your Full Name]
- * @license No Contact Shield - Dual License (MIT Non-Commercial / Commercial)
+ * @license ForgetMe - Dual License (MIT Non-Commercial / Commercial)
  * @see https://github.com/[username]/no-contact-shield
  */
 
-import { useEffect, useRef, useCallback, useState } from 'react';
-import { audioEngine } from '../utils/audioEngine';
-import type { AudioEngineState } from '../types/audioAnchor';
+import { useEffect, useRef, useCallback, useState } from "react";
+import { audioEngine } from "../utils/audioEngine";
+import type { AudioEngineState } from "../types/audioAnchor";
 
 interface UseAudioEngineReturn {
   state: AudioEngineState;
   isReady: boolean;
-  playNoise: (type: 'white' | 'pink' | 'brown', id: string, volume?: number) => void;
-  playOscillator: (id: string, frequency: number, type?: OscillatorType, volume?: number, pan?: number) => void;
-  playBuffer: (id: string, buffer: AudioBuffer, volume?: number, loop?: boolean) => void;
-  startBinauralBeats: (carrierFreq: number, beatFreq: number, volume?: number) => void;
+  playNoise: (
+    type: "white" | "pink" | "brown",
+    id: string,
+    volume?: number,
+  ) => void;
+  playOscillator: (
+    id: string,
+    frequency: number,
+    type?: OscillatorType,
+    volume?: number,
+    pan?: number,
+  ) => void;
+  playBuffer: (
+    id: string,
+    buffer: AudioBuffer,
+    volume?: number,
+    loop?: boolean,
+  ) => void;
+  startBinauralBeats: (
+    carrierFreq: number,
+    beatFreq: number,
+    volume?: number,
+  ) => void;
   stopAll: () => void;
   stopNode: (id: string) => void;
   setVolume: (volume: number) => void;
@@ -35,7 +54,7 @@ export const useAudioEngine = (): UseAudioEngineReturn => {
         await audioEngine.init();
         setIsReady(true);
       } catch (error) {
-        console.error('Failed to init audio engine:', error);
+        console.error("Failed to init audio engine:", error);
       }
     };
     init();
@@ -61,25 +80,43 @@ export const useAudioEngine = (): UseAudioEngineReturn => {
     };
   }, []);
 
-  const playNoise = useCallback((type: 'white' | 'pink' | 'brown', id: string, volume?: number) => {
-    audioEngine.playNoise(type, id, volume);
-    setState(audioEngine.state);
-  }, []);
+  const playNoise = useCallback(
+    (type: "white" | "pink" | "brown", id: string, volume?: number) => {
+      audioEngine.playNoise(type, id, volume);
+      setState(audioEngine.state);
+    },
+    [],
+  );
 
-  const playOscillator = useCallback((id: string, frequency: number, type?: OscillatorType, volume?: number, pan?: number) => {
-    audioEngine.playOscillator(id, frequency, type, volume, pan);
-    setState(audioEngine.state);
-  }, []);
+  const playOscillator = useCallback(
+    (
+      id: string,
+      frequency: number,
+      type?: OscillatorType,
+      volume?: number,
+      pan?: number,
+    ) => {
+      audioEngine.playOscillator(id, frequency, type, volume, pan);
+      setState(audioEngine.state);
+    },
+    [],
+  );
 
-  const playBuffer = useCallback((id: string, buffer: AudioBuffer, volume?: number, loop?: boolean) => {
-    audioEngine.playBuffer(id, buffer, volume, loop);
-    setState(audioEngine.state);
-  }, []);
+  const playBuffer = useCallback(
+    (id: string, buffer: AudioBuffer, volume?: number, loop?: boolean) => {
+      audioEngine.playBuffer(id, buffer, volume, loop);
+      setState(audioEngine.state);
+    },
+    [],
+  );
 
-  const startBinauralBeats = useCallback((carrierFreq: number, beatFreq: number, volume?: number) => {
-    audioEngine.startBinauralBeats(carrierFreq, beatFreq, volume);
-    setState(audioEngine.state);
-  }, []);
+  const startBinauralBeats = useCallback(
+    (carrierFreq: number, beatFreq: number, volume?: number) => {
+      audioEngine.startBinauralBeats(carrierFreq, beatFreq, volume);
+      setState(audioEngine.state);
+    },
+    [],
+  );
 
   const stopAll = useCallback(() => {
     audioEngine.stopAll();

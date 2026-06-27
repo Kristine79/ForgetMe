@@ -1,10 +1,10 @@
 /**
  * @copyright Copyright (c) 2024 [Your Full Name]
- * @license No Contact Shield - Dual License (MIT Non-Commercial / Commercial)
+ * @license ForgetMe - Dual License (MIT Non-Commercial / Commercial)
  * @see https://github.com/[username]/no-contact-shield
  */
 
-import React, { useState } from 'react';
+import React, { useState } from "react";
 import {
   Play,
   Square,
@@ -18,28 +18,33 @@ import {
   Heart,
   VolumeX,
   Music,
-} from 'lucide-react';
-import { BUILT_IN_SOUNDS } from '../../data/soundscapes';
-import type { SoundType, SoundCategory } from '../../types/audioAnchor';
+} from "lucide-react";
+import { BUILT_IN_SOUNDS } from "../../data/soundscapes";
+import type { SoundType, SoundCategory } from "../../types/audioAnchor";
 
 // Inline UI components
-const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  ({ className, ...props }, ref) => (
-    <div
-      ref={ref}
-      className={`rounded-xl border border-slate-200 bg-white text-slate-950 shadow dark:border-slate-800 dark:bg-slate-950 dark:text-slate-50 ${className || ''}`}
-      {...props}
-    />
-  )
-);
+const Card = React.forwardRef<
+  HTMLDivElement,
+  React.HTMLAttributes<HTMLDivElement>
+>(({ className, ...props }, ref) => (
+  <div
+    ref={ref}
+    className={`rounded-2xl border border-zinc-200 bg-white text-zinc-950 shadow dark:border-zinc-800 dark:bg-[#0f0f0f] dark:text-zinc-50 ${className || ""}`}
+    {...props}
+  />
+));
 Card.displayName = "Card";
 
 const Button = ({ children, variant, size, className, ...props }: any) => {
-  const base = "inline-flex items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50";
+  const base =
+    "inline-flex items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50";
   const variants: any = {
-    ghost: "hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200",
-    outline: "border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800",
-    default: "bg-slate-900 text-white hover:bg-slate-900/90 dark:bg-slate-50 dark:text-slate-900",
+    ghost:
+      "hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200",
+    outline:
+      "border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800",
+    default:
+      "bg-zinc-900 text-white hover:bg-zinc-900/90 dark:bg-zinc-50 dark:text-zinc-900",
   };
   const sizes: any = {
     sm: "h-9 px-3 text-xs",
@@ -47,7 +52,10 @@ const Button = ({ children, variant, size, className, ...props }: any) => {
     icon: "h-10 w-10",
   };
   return (
-    <button className={`${base} ${variants[variant || 'default']} ${sizes[size || 'default']} ${className || ''}`} {...props}>
+    <button
+      className={`${base} ${variants[variant || "default"]} ${sizes[size || "default"]} ${className || ""}`}
+      {...props}
+    >
       {children}
     </button>
   );
@@ -55,24 +63,28 @@ const Button = ({ children, variant, size, className, ...props }: any) => {
 
 const Badge = ({ children, variant, className, ...props }: any) => {
   return (
-    <div className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 ${className || ''}`} {...props}>
+    <div
+      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 ${className || ""}`}
+      {...props}
+    >
       {children}
     </div>
   );
 };
 
-const Input = React.forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTMLInputElement>>(
-  ({ className, type, ...props }, ref) => {
-    return (
-      <input
-        type={type}
-        className={`flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm ring-offset-white file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-800 dark:bg-slate-950 dark:ring-offset-slate-950 dark:placeholder:text-slate-400 dark:focus-visible:ring-slate-300 ${className || ''}`}
-        ref={ref}
-        {...props}
-      />
-    )
-  }
-);
+const Input = React.forwardRef<
+  HTMLInputElement,
+  React.InputHTMLAttributes<HTMLInputElement>
+>(({ className, type, ...props }, ref) => {
+  return (
+    <input
+      type={type}
+      className={`flex h-10 w-full rounded-md border border-zinc-200 bg-white px-3 py-2 text-sm ring-offset-white file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-zinc-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:border-zinc-800 dark:bg-[#0f0f0f] dark:ring-offset-zinc-950 dark:placeholder:text-zinc-400 dark:focus-visible:ring-zinc-300 ${className || ""}`}
+      ref={ref}
+      {...props}
+    />
+  );
+});
 Input.displayName = "Input";
 
 interface SoundLibraryProps {
@@ -90,11 +102,11 @@ const CATEGORY_ICONS: Record<SoundCategory, React.ReactNode> = {
 };
 
 const CATEGORY_LABELS: Record<SoundCategory, string> = {
-  nature: 'Природа',
-  water: 'Вода',
-  ambient: 'Эмбиент',
-  body: 'Тело',
-  white_noise: 'Шум',
+  nature: "Природа",
+  water: "Вода",
+  ambient: "Эмбиент",
+  body: "Тело",
+  white_noise: "Шум",
 };
 
 export const SoundLibrary: React.FC<SoundLibraryProps> = ({
@@ -102,32 +114,43 @@ export const SoundLibrary: React.FC<SoundLibraryProps> = ({
   onPlay,
   onStop,
 }) => {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [activeCategory, setActiveCategory] = useState<SoundCategory | 'all'>('all');
+  const [searchQuery, setSearchQuery] = useState("");
+  const [activeCategory, setActiveCategory] = useState<SoundCategory | "all">(
+    "all",
+  );
   const [volumes, setVolumes] = useState<Record<string, number>>({});
 
-  const categories: SoundCategory[] = ['nature', 'water', 'ambient', 'body', 'white_noise'];
+  const categories: SoundCategory[] = [
+    "nature",
+    "water",
+    "ambient",
+    "body",
+    "white_noise",
+  ];
 
-  const filteredSounds = BUILT_IN_SOUNDS.filter(sound => {
-    if (activeCategory !== 'all' && sound.category !== activeCategory) return false;
+  const filteredSounds = BUILT_IN_SOUNDS.filter((sound) => {
+    if (activeCategory !== "all" && sound.category !== activeCategory)
+      return false;
     if (searchQuery) {
       const q = searchQuery.toLowerCase();
-      return sound.nameRu.toLowerCase().includes(q) || 
-             sound.name.toLowerCase().includes(q) ||
-             sound.descriptionRu.toLowerCase().includes(q);
+      return (
+        sound.nameRu.toLowerCase().includes(q) ||
+        sound.name.toLowerCase().includes(q) ||
+        sound.descriptionRu.toLowerCase().includes(q)
+      );
     }
     return true;
   });
 
   const handleVolumeChange = (soundId: string, volume: number) => {
-    setVolumes(prev => ({ ...prev, [soundId]: volume }));
+    setVolumes((prev) => ({ ...prev, [soundId]: volume }));
   };
 
   return (
     <div className="space-y-4">
       {/* Поиск */}
       <div className="relative">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+        <Search className="absolute left-3 top-1/2 -tranzinc-y-1/2 w-4 h-4 text-gray-400" />
         <Input
           className="pl-9"
           placeholder="Поиск звуков..."
@@ -139,17 +162,17 @@ export const SoundLibrary: React.FC<SoundLibraryProps> = ({
       {/* Категории */}
       <div className="flex gap-1 overflow-x-auto pb-1">
         <Button
-          variant={activeCategory === 'all' ? 'default' : 'outline'}
+          variant={activeCategory === "all" ? "default" : "outline"}
           size="sm"
           className="text-xs flex-shrink-0"
-          onClick={() => setActiveCategory('all')}
+          onClick={() => setActiveCategory("all")}
         >
           Все
         </Button>
-        {categories.map(cat => (
+        {categories.map((cat) => (
           <Button
             key={cat}
-            variant={activeCategory === cat ? 'default' : 'outline'}
+            variant={activeCategory === cat ? "default" : "outline"}
             size="sm"
             className="text-xs flex-shrink-0"
             onClick={() => setActiveCategory(cat)}
@@ -162,7 +185,7 @@ export const SoundLibrary: React.FC<SoundLibraryProps> = ({
 
       {/* Список звуков */}
       <div className="space-y-2">
-        {filteredSounds.map(sound => {
+        {filteredSounds.map((sound) => {
           const isPlaying = playingSoundId === sound.id;
           const volume = volumes[sound.id] ?? 0.5;
 
@@ -170,16 +193,18 @@ export const SoundLibrary: React.FC<SoundLibraryProps> = ({
             <Card
               key={sound.id}
               className={`p-3 transition-all hover:shadow-md ${
-                isPlaying ? 'ring-2 ring-violet-400 bg-violet-50/50 dark:bg-violet-950/20' : ''
+                isPlaying
+                  ? "ring-2 ring-purple-400 bg-purple-50/50 dark:bg-purple-950/20"
+                  : ""
               }`}
             >
               <div className="flex items-center gap-3">
                 {/* Кнопка Play/Stop */}
                 <Button
-                  variant={isPlaying ? 'default' : 'outline'}
+                  variant={isPlaying ? "default" : "outline"}
                   size="icon"
                   className={`flex-shrink-0 w-10 h-10 rounded-full ${
-                    isPlaying ? 'bg-violet-500 hover:bg-violet-600' : ''
+                    isPlaying ? "bg-purple-500 hover:bg-purple-600" : ""
                   }`}
                   onClick={() => {
                     if (isPlaying) {
@@ -209,7 +234,7 @@ export const SoundLibrary: React.FC<SoundLibraryProps> = ({
                   </p>
                   <div className="flex items-center gap-2 mt-1">
                     <Badge variant="outline" className="text-[10px]">
-                      {sound.isLoopable ? '🔁 Зациклен' : '⏱️ Одиночный'}
+                      {sound.isLoopable ? "🔁 Зациклен" : "⏱️ Одиночный"}
                     </Badge>
                   </div>
                 </div>
@@ -222,8 +247,13 @@ export const SoundLibrary: React.FC<SoundLibraryProps> = ({
                     min="0"
                     max="100"
                     value={volume * 100}
-                    onChange={(e) => handleVolumeChange(sound.id, parseInt(e.target.value) / 100)}
-                    className="w-16 h-1 accent-violet-500"
+                    onChange={(e) =>
+                      handleVolumeChange(
+                        sound.id,
+                        parseInt(e.target.value) / 100,
+                      )
+                    }
+                    className="w-16 h-1 accent-purple-500"
                     onClick={(e) => e.stopPropagation()}
                   />
                 </div>

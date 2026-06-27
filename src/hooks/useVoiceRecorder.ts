@@ -1,14 +1,15 @@
 /**
  * @copyright Copyright (c) 2024 [Your Full Name]
- * @license No Contact Shield - Dual License (MIT Non-Commercial / Commercial)
+ * @license ForgetMe - Dual License (MIT Non-Commercial / Commercial)
  * @see https://github.com/[username]/no-contact-shield
  */
 
-import { useState, useRef, useCallback } from 'react';
-import { VoiceRecorder } from '../utils/voiceRecorder';
-import type { VoiceRecording } from '../types/audioAnchor';
+import { useState, useRef, useCallback } from "react";
+import { VoiceRecorder } from "../utils/voiceRecorder";
+import type { VoiceRecording } from "../types/audioAnchor";
 
-type RecorderState = 'idle' | 'requesting' | 'ready' | 'recording' | 'paused' | 'stopping';
+type RecorderState =
+  "idle" | "requesting" | "ready" | "recording" | "paused" | "stopping";
 
 interface UseVoiceRecorderReturn {
   state: RecorderState;
@@ -24,10 +25,10 @@ interface UseVoiceRecorderReturn {
 }
 
 export const useVoiceRecorder = (): UseVoiceRecorderReturn => {
-  const [recorderState, setRecorderState] = useState<RecorderState>('idle');
+  const [recorderState, setRecorderState] = useState<RecorderState>("idle");
   const [error, setError] = useState<string | null>(null);
   const [duration, setDuration] = useState(0);
-  
+
   const recorderRef = useRef<VoiceRecorder | null>(null);
   const durationIntervalRef = useRef<number | null>(null);
   const startTimeRef = useRef<number>(0);
@@ -42,32 +43,32 @@ export const useVoiceRecorder = (): UseVoiceRecorderReturn => {
   };
 
   const requestPermission = useCallback(async (): Promise<boolean> => {
-    setRecorderState('requesting');
+    setRecorderState("requesting");
     setError(null);
 
     try {
       const recorder = new VoiceRecorder();
       const granted = await recorder.requestPermission();
-      
+
       if (granted) {
         recorderRef.current = recorder;
-        setRecorderState('ready');
+        setRecorderState("ready");
         return true;
       } else {
-        setError('Доступ к микрофону не предоставлен');
-        setRecorderState('idle');
+        setError("Доступ к микрофону не предоставлен");
+        setRecorderState("idle");
         return false;
       }
     } catch (err) {
-      setError('Ошибка при запросе доступа к микрофону');
-      setRecorderState('idle');
+      setError("Ошибка при запросе доступа к микрофону");
+      setRecorderState("idle");
       return false;
     }
   }, []);
 
   const startRecording = useCallback(() => {
     if (!recorderRef.current) {
-      setError('Рекордер не инициализирован');
+      setError("Рекордер не инициализирован");
       return;
     }
 
@@ -75,41 +76,38 @@ export const useVoiceRecorder = (): UseVoiceRecorderReturn => {
     setDuration(0);
     startTimeRef.current = Date.now();
 
-    recorderRef.current.start(
-      undefined,
-      (state) => {
-        if (state === 'recording') {
-          setRecorderState('recording');
-          // Запускаем счётчик длительности
-          durationIntervalRef.current = window.setInterval(() => {
-            setDuration((Date.now() - startTimeRef.current) / 1000);
-          }, 100);
-        } else if (state === 'paused') {
-          setRecorderState('paused');
-          clearDurationInterval();
-        } else if (state === 'idle') {
-          setRecorderState('idle');
-          clearDurationInterval();
-        }
+    recorderRef.current.start(undefined, (state) => {
+      if (state === "recording") {
+        setRecorderState("recording");
+        // Запускаем счётчик длительности
+        durationIntervalRef.current = window.setInterval(() => {
+          setDuration((Date.now() - startTimeRef.current) / 1000);
+        }, 100);
+      } else if (state === "paused") {
+        setRecorderState("paused");
+        clearDurationInterval();
+      } else if (state === "idle") {
+        setRecorderState("idle");
+        clearDurationInterval();
       }
-    );
+    });
   }, []);
 
   const stopRecording = useCallback(async (): Promise<VoiceRecording> => {
     if (!recorderRef.current) {
-      throw new Error('Рекордер не инициализирован');
+      throw new Error("Рекордер не инициализирован");
     }
 
-    setRecorderState('stopping');
+    setRecorderState("stopping");
     clearDurationInterval();
 
     try {
       const recording = await recorderRef.current.stop();
-      setRecorderState('ready');
+      setRecorderState("ready");
       return recording;
     } catch (err) {
-      setError('Ошибка при остановке записи');
-      setRecorderState('ready');
+      setError("Ошибка при остановке записи");
+      setRecorderState("ready");
       throw err;
     }
   }, []);
@@ -133,7 +131,7 @@ export const useVoiceRecorder = (): UseVoiceRecorderReturn => {
       recorderRef.current.release();
       recorderRef.current = null;
     }
-    setRecorderState('idle');
+    setRecorderState("idle");
     setDuration(0);
     setError(null);
   }, []);

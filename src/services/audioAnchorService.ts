@@ -1,6 +1,10 @@
-import { db } from '../utils/db';
-import { audioEngine } from '../utils/audioEngine';
-import type { AudioAnchor, SoundType, BinauralPreset } from '../types/audioAnchor';
+import { db } from "../utils/db";
+import { audioEngine } from "../utils/audioEngine";
+import type {
+  AudioAnchor,
+  SoundType,
+  BinauralPreset,
+} from "../types/audioAnchor";
 
 export const audioAnchorService = {
   async saveAnchor(anchor: AudioAnchor): Promise<void> {
@@ -32,7 +36,7 @@ export const audioAnchorService = {
     audioEngine.stopAll();
 
     switch (anchor.type) {
-      case 'voice_affirmation':
+      case "voice_affirmation":
         if (anchor.voiceBlob) {
           const arrayBuffer = await anchor.voiceBlob.arrayBuffer();
           const ctx = (audioEngine as any).ctx;
@@ -43,23 +47,23 @@ export const audioAnchorService = {
         }
         break;
 
-      case 'soundscape':
+      case "soundscape":
         if (anchor.soundId) {
           this.playBuiltInSound(anchor.soundId, anchor.volume);
         }
         break;
 
-      case 'binaural_beats':
+      case "binaural_beats":
         if (anchor.binauralPreset) {
           audioEngine.startBinauralBeats(
             anchor.binauralPreset.carrierFrequency,
             anchor.binauralPreset.beatFrequency,
-            anchor.volume
+            anchor.volume,
           );
         }
         break;
 
-      case 'mixed':
+      case "mixed":
         if (anchor.mixLayers) {
           for (const layer of anchor.mixLayers) {
             this.playBuiltInSound(layer.soundId, layer.volume);
@@ -79,10 +83,10 @@ export const audioAnchorService = {
   },
 
   playBuiltInSound(soundId: SoundType, volume: number = 0.5): void {
-    const noiseMap: Record<string, 'white' | 'pink' | 'brown'> = {
-      'white_noise': 'white',
-      'pink_noise': 'pink',
-      'brown_noise': 'brown',
+    const noiseMap: Record<string, "white" | "pink" | "brown"> = {
+      white_noise: "white",
+      pink_noise: "pink",
+      brown_noise: "brown",
     };
 
     if (soundId in noiseMap) {

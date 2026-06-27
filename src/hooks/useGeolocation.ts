@@ -1,5 +1,5 @@
-import { useState, useEffect, useCallback, useRef } from 'react';
-import type { GeoCoordinate } from '../types/location';
+import { useState, useEffect, useCallback, useRef } from "react";
+import type { GeoCoordinate } from "../types/location";
 
 interface UseGeolocationOptions {
   enableHighAccuracy?: boolean;
@@ -19,7 +19,9 @@ interface UseGeolocationReturn {
   requestPermission: () => Promise<boolean>;
 }
 
-export const useGeolocation = (options: UseGeolocationOptions = {}): UseGeolocationReturn => {
+export const useGeolocation = (
+  options: UseGeolocationOptions = {},
+): UseGeolocationReturn => {
   const {
     enableHighAccuracy = false,
     maximumAge = 30000,
@@ -30,16 +32,17 @@ export const useGeolocation = (options: UseGeolocationOptions = {}): UseGeolocat
   const [location, setLocation] = useState<GeoCoordinate | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isWatching, setIsWatching] = useState(false);
-  const [permissionState, setPermissionState] = useState<PermissionState | null>(null);
-  
+  const [permissionState, setPermissionState] =
+    useState<PermissionState | null>(null);
+
   const watchIdRef = useRef<number | null>(null);
   const intervalIdRef = useRef<number | null>(null);
 
   useEffect(() => {
-    if ('permissions' in navigator) {
-      navigator.permissions.query({ name: 'geolocation' }).then(result => {
+    if ("permissions" in navigator) {
+      navigator.permissions.query({ name: "geolocation" }).then((result) => {
         setPermissionState(result.state);
-        result.addEventListener('change', () => {
+        result.addEventListener("change", () => {
           setPermissionState(result.state);
         });
       });
@@ -49,24 +52,24 @@ export const useGeolocation = (options: UseGeolocationOptions = {}): UseGeolocat
   const requestPermission = useCallback(async (): Promise<boolean> => {
     return new Promise((resolve) => {
       if (!navigator.geolocation) {
-        setError('Геолокация не поддерживается');
+        setError("Геолокация не поддерживается");
         resolve(false);
         return;
       }
 
       navigator.geolocation.getCurrentPosition(
         () => {
-          setPermissionState('granted');
+          setPermissionState("granted");
           resolve(true);
         },
         (err) => {
           if (err.code === err.PERMISSION_DENIED) {
-            setPermissionState('denied');
-            setError('Доступ к геолокации отклонён');
+            setPermissionState("denied");
+            setError("Доступ к геолокации отклонён");
           }
           resolve(false);
         },
-        { timeout: 5000 }
+        { timeout: 5000 },
       );
     });
   }, []);
@@ -74,7 +77,7 @@ export const useGeolocation = (options: UseGeolocationOptions = {}): UseGeolocat
   const getCurrentPosition = useCallback(async (): Promise<GeoCoordinate> => {
     return new Promise((resolve, reject) => {
       if (!navigator.geolocation) {
-        reject(new Error('Геолокация не поддерживается'));
+        reject(new Error("Геолокация не поддерживается"));
         return;
       }
 
@@ -91,29 +94,29 @@ export const useGeolocation = (options: UseGeolocationOptions = {}): UseGeolocat
           resolve(coord);
         },
         (err) => {
-          let message = 'Ошибка геолокации';
+          let message = "Ошибка геолокации";
           switch (err.code) {
             case err.PERMISSION_DENIED:
-              message = 'Доступ к геолокации отклонён';
+              message = "Доступ к геолокации отклонён";
               break;
             case err.POSITION_UNAVAILABLE:
-              message = 'Информация о местоположении недоступна';
+              message = "Информация о местоположении недоступна";
               break;
             case err.TIMEOUT:
-              message = 'Время запроса истекло';
+              message = "Время запроса истекло";
               break;
           }
           setError(message);
           reject(new Error(message));
         },
-        { enableHighAccuracy, maximumAge, timeout }
+        { enableHighAccuracy, maximumAge, timeout },
       );
     });
   }, [enableHighAccuracy, maximumAge, timeout]);
 
   const startWatching = useCallback(() => {
     if (!navigator.geolocation) {
-      setError('Геолокация не поддерживается');
+      setError("Геолокация не поддерживается");
       return;
     }
 
@@ -133,13 +136,19 @@ export const useGeolocation = (options: UseGeolocationOptions = {}): UseGeolocat
       (err) => {
         setError(`Ошибка отслеживания: ${err.message}`);
       },
-      { enableHighAccuracy, maximumAge, timeout }
+      { enableHighAccuracy, maximumAge, timeout },
     );
 
     intervalIdRef.current = window.setInterval(() => {
       getCurrentPosition().catch(console.warn);
     }, updateInterval);
-  }, [enableHighAccuracy, maximumAge, timeout, updateInterval, getCurrentPosition]);
+  }, [
+    enableHighAccuracy,
+    maximumAge,
+    timeout,
+    updateInterval,
+    getCurrentPosition,
+  ]);
 
   const stopWatching = useCallback(() => {
     if (watchIdRef.current !== null) {

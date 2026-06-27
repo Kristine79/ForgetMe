@@ -1,5 +1,5 @@
-import type { Card, CardCategory } from '../types/cardDeck';
-import { CARDS_BY_CATEGORY, ALL_BUILT_IN_CARDS } from '../data/cardDecks';
+import type { Card, CardCategory } from "../types/cardDeck";
+import { CARDS_BY_CATEGORY, ALL_BUILT_IN_CARDS } from "../data/cardDecks";
 
 /**
  * Перемешать массив (алгоритм Фишера-Йетса)
@@ -25,13 +25,18 @@ export const getRandomCard = (category: CardCategory): Card | null => {
 /**
  * Получить карту дня (с учётом даты)
  */
-export const getCardOfTheDay = (dateStr: string, customCards: Card[] = []): Card => {
+export const getCardOfTheDay = (
+  dateStr: string,
+  customCards: Card[] = [],
+): Card => {
   // Используем дату как сид для детерминированного выбора
-  const seed = dateStr.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
-  
+  const seed = dateStr
+    .split("")
+    .reduce((acc, char) => acc + char.charCodeAt(0), 0);
+
   const allCards = [...ALL_BUILT_IN_CARDS, ...customCards];
   const index = seed % allCards.length;
-  
+
   return allCards[index];
 };
 
@@ -42,26 +47,28 @@ export const getCardOfTheDay = (dateStr: string, customCards: Card[] = []): Card
 export const getContextualCards = (
   recentlyViewed: string[],
   favoriteIds: string[],
-  count: number = 5
+  count: number = 5,
 ): Card[] => {
   const hour = new Date().getHours();
   let preferredCategory: CardCategory;
-  
+
   // Определяем категорию по времени суток
-  if (hour >= 5 && hour < 9) preferredCategory = 'morning';
-  else if (hour >= 22 || hour < 3) preferredCategory = 'insomnia';
-  else preferredCategory = 'strength';
-  
+  if (hour >= 5 && hour < 9) preferredCategory = "morning";
+  else if (hour >= 22 || hour < 3) preferredCategory = "insomnia";
+  else preferredCategory = "strength";
+
   // Получаем карты из предпочитаемой категории
   let cards = [...(CARDS_BY_CATEGORY[preferredCategory] || [])];
-  
+
   // Добавляем избранные
-  const favoriteCards = ALL_BUILT_IN_CARDS.filter(c => favoriteIds.includes(c.id));
+  const favoriteCards = ALL_BUILT_IN_CARDS.filter((c) =>
+    favoriteIds.includes(c.id),
+  );
   cards = [...favoriteCards, ...cards];
-  
+
   // Убираем недавно просмотренные
-  cards = cards.filter(c => !recentlyViewed.includes(c.id));
-  
+  cards = cards.filter((c) => !recentlyViewed.includes(c.id));
+
   // Перемешиваем и берём нужное количество
   return shuffle(cards).slice(0, count);
 };

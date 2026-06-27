@@ -1,5 +1,5 @@
-import React, { useMemo, useEffect, useState } from 'react';
-import { db, subscribe } from '../../utils/db';
+import React, { useMemo, useEffect, useState } from "react";
+import { db, subscribe } from "../../utils/db";
 import {
   MapPin,
   CheckCircle2,
@@ -10,24 +10,31 @@ import {
   Calendar,
   Filter,
   ChevronDown,
-} from 'lucide-react';
-import { locationService } from '../../services/locationService';
-import { formatDistance, calculateDistance } from '../../utils/geoFence';
-import type { LocationRecord, TriggerZone } from '../../types/location';
+} from "lucide-react";
+import { locationService } from "../../services/locationService";
+import { formatDistance, calculateDistance } from "../../utils/geoFence";
+import type { LocationRecord, TriggerZone } from "../../types/location";
 
 const Button = ({ children, variant, size, className, ...props }: any) => {
-  const base = "inline-flex items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50";
+  const base =
+    "inline-flex items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50";
   const variants: any = {
-    ghost: "hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200",
-    outline: "border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800",
-    default: "bg-slate-900 text-white hover:bg-slate-900/90 dark:bg-slate-50 dark:text-slate-900",
+    ghost:
+      "hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200",
+    outline:
+      "border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800",
+    default:
+      "bg-zinc-900 text-white hover:bg-zinc-900/90 dark:bg-zinc-50 dark:text-zinc-900",
   };
   const sizes: any = {
     sm: "h-9 px-3 text-xs",
     default: "h-10 px-4 py-2",
   };
   return (
-    <button className={`${base} ${variants[variant || 'default']} ${sizes[size || 'default']} ${className || ''}`} {...props}>
+    <button
+      className={`${base} ${variants[variant || "default"]} ${sizes[size || "default"]} ${className || ""}`}
+      {...props}
+    >
       {children}
     </button>
   );
@@ -35,30 +42,38 @@ const Button = ({ children, variant, size, className, ...props }: any) => {
 
 const Badge = ({ children, variant, className, ...props }: any) => {
   return (
-    <div className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 ${className || ''}`} {...props}>
+    <div
+      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 ${className || ""}`}
+      {...props}
+    >
       {children}
     </div>
   );
 };
 
-const UICard = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  ({ className, ...props }, ref) => (
-    <div
-      ref={ref}
-      className={`rounded-xl border border-slate-200 bg-white text-slate-950 shadow dark:border-slate-800 dark:bg-slate-950 dark:text-slate-50 ${className || ''}`}
-      {...props}
-    />
-  )
-)
-UICard.displayName = "Card"
+const UICard = React.forwardRef<
+  HTMLDivElement,
+  React.HTMLAttributes<HTMLDivElement>
+>(({ className, ...props }, ref) => (
+  <div
+    ref={ref}
+    className={`rounded-2xl border border-zinc-200 bg-white text-zinc-950 shadow dark:border-zinc-800 dark:bg-[#0f0f0f] dark:text-zinc-50 ${className || ""}`}
+    {...props}
+  />
+));
+UICard.displayName = "Card";
 
 interface LocationHistoryProps {
   limit?: number;
 }
 
-export const LocationHistory: React.FC<LocationHistoryProps> = ({ limit = 20 }) => {
+export const LocationHistory: React.FC<LocationHistoryProps> = ({
+  limit = 20,
+}) => {
   const [showAll, setShowAll] = React.useState(false);
-  const [filterUrges, setFilterUrges] = React.useState<'all' | 'urges' | 'safe'>('all');
+  const [filterUrges, setFilterUrges] = React.useState<
+    "all" | "urges" | "safe"
+  >("all");
 
   const [records, setRecords] = useState<LocationRecord[]>([]);
   const [zones, setZones] = useState<TriggerZone[]>([]);
@@ -85,28 +100,28 @@ export const LocationHistory: React.FC<LocationHistoryProps> = ({ limit = 20 }) 
   const filteredRecords = useMemo(() => {
     if (!records) return [];
     let filtered = [...records];
-    
-    if (filterUrges === 'urges') {
-      filtered = filtered.filter(r => r.urgeTriggered);
-    } else if (filterUrges === 'safe') {
-      filtered = filtered.filter(r => !r.urgeTriggered);
+
+    if (filterUrges === "urges") {
+      filtered = filtered.filter((r) => r.urgeTriggered);
+    } else if (filterUrges === "safe") {
+      filtered = filtered.filter((r) => !r.urgeTriggered);
     }
-    
+
     return showAll ? filtered : filtered.slice(0, limit);
   }, [records, filterUrges, showAll, limit]);
 
   const getZoneInfo = (record: LocationRecord) => {
     if (!record.zoneId || !zones) return null;
-    return zones.find(z => z.id === record.zoneId);
+    return zones.find((z) => z.id === record.zoneId);
   };
 
   const getTimeAgo = (timestamp: number) => {
     const seconds = Math.floor((Date.now() - timestamp) / 1000);
-    if (seconds < 60) return 'Только что';
+    if (seconds < 60) return "Только что";
     if (seconds < 3600) return `${Math.floor(seconds / 60)} мин. назад`;
     if (seconds < 86400) return `${Math.floor(seconds / 3600)} ч. назад`;
     if (seconds < 604800) return `${Math.floor(seconds / 86400)} дн. назад`;
-    return new Date(timestamp).toLocaleDateString('ru-RU');
+    return new Date(timestamp).toLocaleDateString("ru-RU");
   };
 
   // Статистика
@@ -114,10 +129,11 @@ export const LocationHistory: React.FC<LocationHistoryProps> = ({ limit = 20 }) 
     if (!records) return { total: 0, urges: 0, resisted: 0, avgAccuracy: 0 };
     return {
       total: records.length,
-      urges: records.filter(r => r.urgeTriggered).length,
-      resisted: records.filter(r => r.urgeSurfed).length,
+      urges: records.filter((r) => r.urgeTriggered).length,
+      resisted: records.filter((r) => r.urgeSurfed).length,
       avgAccuracy: Math.round(
-        records.reduce((sum, r) => sum + (r.coordinate.accuracy || 0), 0) / (records.length || 1)
+        records.reduce((sum, r) => sum + (r.coordinate.accuracy || 0), 0) /
+          (records.length || 1),
       ),
     };
   }, [records]);
@@ -127,19 +143,25 @@ export const LocationHistory: React.FC<LocationHistoryProps> = ({ limit = 20 }) 
       {/* Статистика */}
       <div className="grid grid-cols-4 gap-2">
         <UICard className="p-2 text-center">
-          <div className="text-lg font-bold">{stats.total}</div>
+          <div className="text-xl font-bold tracking-tight">{stats.total}</div>
           <div className="text-[10px] text-gray-500">Записей</div>
         </UICard>
         <UICard className="p-2 text-center">
-          <div className="text-lg font-bold text-red-500">{stats.urges}</div>
+          <div className="text-xl font-bold tracking-tight text-red-500">
+            {stats.urges}
+          </div>
           <div className="text-[10px] text-gray-500">Тяг</div>
         </UICard>
         <UICard className="p-2 text-center">
-          <div className="text-lg font-bold text-green-500">{stats.resisted}</div>
+          <div className="text-xl font-bold tracking-tight text-purple-500">
+            {stats.resisted}
+          </div>
           <div className="text-[10px] text-gray-500">Преодолено</div>
         </UICard>
         <UICard className="p-2 text-center">
-          <div className="text-lg font-bold">{stats.avgAccuracy}м</div>
+          <div className="text-xl font-bold tracking-tight">
+            {stats.avgAccuracy}м
+          </div>
           <div className="text-[10px] text-gray-500">Точность</div>
         </UICard>
       </div>
@@ -147,26 +169,26 @@ export const LocationHistory: React.FC<LocationHistoryProps> = ({ limit = 20 }) 
       {/* Фильтры */}
       <div className="flex gap-2">
         <Button
-          variant={filterUrges === 'all' ? 'default' : 'outline'}
+          variant={filterUrges === "all" ? "default" : "outline"}
           size="sm"
           className="text-xs"
-          onClick={() => setFilterUrges('all')}
+          onClick={() => setFilterUrges("all")}
         >
           Все
         </Button>
         <Button
-          variant={filterUrges === 'urges' ? 'default' : 'outline'}
+          variant={filterUrges === "urges" ? "default" : "outline"}
           size="sm"
           className="text-xs"
-          onClick={() => setFilterUrges('urges')}
+          onClick={() => setFilterUrges("urges")}
         >
           Только тяги
         </Button>
         <Button
-          variant={filterUrges === 'safe' ? 'default' : 'outline'}
+          variant={filterUrges === "safe" ? "default" : "outline"}
           size="sm"
           className="text-xs"
-          onClick={() => setFilterUrges('safe')}
+          onClick={() => setFilterUrges("safe")}
         >
           Безопасные
         </Button>
@@ -196,9 +218,9 @@ export const LocationHistory: React.FC<LocationHistoryProps> = ({ limit = 20 }) 
                 className={`p-3 transition-all ${
                   record.urgeTriggered
                     ? record.urgeSurfed
-                      ? 'border-l-4 border-l-green-400'
-                      : 'border-l-4 border-l-red-400'
-                    : ''
+                      ? "border-l-4 border-l-purple-400"
+                      : "border-l-4 border-l-red-400"
+                    : ""
                 }`}
               >
                 <div className="flex items-start gap-3">
@@ -206,8 +228,8 @@ export const LocationHistory: React.FC<LocationHistoryProps> = ({ limit = 20 }) 
                   <div className="flex-shrink-0 mt-0.5">
                     {record.urgeTriggered ? (
                       record.urgeSurfed ? (
-                        <div className="w-8 h-8 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center">
-                          <CheckCircle2 className="w-4 h-4 text-green-500" />
+                        <div className="w-8 h-8 rounded-full bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center">
+                          <CheckCircle2 className="w-4 h-4 text-purple-500" />
                         </div>
                       ) : (
                         <div className="w-8 h-8 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center">
@@ -237,7 +259,8 @@ export const LocationHistory: React.FC<LocationHistoryProps> = ({ limit = 20 }) 
 
                     <div className="flex items-center gap-2 mt-1 text-xs">
                       <span className="text-gray-500">
-                        {record.coordinate.latitude.toFixed(4)}, {record.coordinate.longitude.toFixed(4)}
+                        {record.coordinate.latitude.toFixed(4)},{" "}
+                        {record.coordinate.longitude.toFixed(4)}
                       </span>
                       {distance > 0 && (
                         <span className="text-gray-400">
@@ -253,7 +276,7 @@ export const LocationHistory: React.FC<LocationHistoryProps> = ({ limit = 20 }) 
                     {record.urgeTriggered && (
                       <div className="mt-1 flex gap-2">
                         {record.urgeSurfed ? (
-                          <span className="text-xs text-green-600 dark:text-green-400">
+                          <span className="text-xs text-purple-600 dark:text-purple-400">
                             ✅ Тяга преодолена
                           </span>
                         ) : (

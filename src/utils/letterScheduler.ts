@@ -1,11 +1,11 @@
 /**
  * @copyright Copyright (c) 2024 [Your Full Name]
- * @license No Contact Shield - Dual License (MIT Non-Commercial / Commercial)
+ * @license ForgetMe - Dual License (MIT Non-Commercial / Commercial)
  * @see https://github.com/[username]/no-contact-shield
  */
 
-import { db } from './db';
-import type { FutureLetter } from '../types/letters';
+import { db } from "./db";
+import type { FutureLetter } from "../types/letters";
 
 interface ScheduledDelivery {
   letterId: string;
@@ -33,12 +33,13 @@ export const letterScheduler = {
     db.saveLetterDelivery(scheduled);
 
     // Если есть Service Worker — регистрируем отложенное уведомление
-    if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
+    if ("serviceWorker" in navigator && navigator.serviceWorker.controller) {
       const delay = letter.deliveryDate - Date.now();
-      
-      if (delay > 0 && delay < 30 * 24 * 60 * 60 * 1000) { // Максимум 30 дней
+
+      if (delay > 0 && delay < 30 * 24 * 60 * 60 * 1000) {
+        // Максимум 30 дней
         navigator.serviceWorker.controller.postMessage({
-          type: 'SCHEDULE_LETTER_DELIVERY',
+          type: "SCHEDULE_LETTER_DELIVERY",
           payload: {
             letterId: letter.id,
             deliveryDate: letter.deliveryDate,
@@ -55,15 +56,19 @@ export const letterScheduler = {
   async checkPendingDeliveries(): Promise<FutureLetter[]> {
     const now = Date.now();
     const allDeliveries = db.getLetterDeliveries() as ScheduledDelivery[];
-    
+
     // Получаем все неотправленные доставки
-    const pendingDeliveries = allDeliveries.filter(d => !d.isDelivered && d.deliveryDate <= now);
+    const pendingDeliveries = allDeliveries.filter(
+      (d) => !d.isDelivered && d.deliveryDate <= now,
+    );
 
     if (pendingDeliveries.length === 0) return [];
 
     // Получаем сами письма
-    const letterIds = pendingDeliveries.map(d => d.letterId);
-    const letters = (db.getFutureLetters() as FutureLetter[]).filter(l => letterIds.includes(l.id) && !l.isRead);
+    const letterIds = pendingDeliveries.map((d) => d.letterId);
+    const letters = (db.getFutureLetters() as FutureLetter[]).filter(
+      (l) => letterIds.includes(l.id) && !l.isRead,
+    );
 
     return letters;
   },
@@ -73,7 +78,7 @@ export const letterScheduler = {
    */
   async markAsDelivered(letterId: string): Promise<void> {
     const all = db.getLetterDeliveries() as ScheduledDelivery[];
-    const item = all.find(d => d.letterId === letterId);
+    const item = all.find((d) => d.letterId === letterId);
     if (item) {
       item.isDelivered = true;
       db.deleteLetterDelivery(letterId);
@@ -86,7 +91,7 @@ export const letterScheduler = {
    */
   async markNotificationSent(letterId: string): Promise<void> {
     const all = db.getLetterDeliveries() as ScheduledDelivery[];
-    const item = all.find(d => d.letterId === letterId);
+    const item = all.find((d) => d.letterId === letterId);
     if (item) {
       item.notificationSent = true;
       db.deleteLetterDelivery(letterId);
@@ -113,13 +118,21 @@ export const letterScheduler = {
 
     return {
       total: allDeliveries.length,
-      pending: allDeliveries.filter(d => !d.isDelivered && d.deliveryDate > now).length,
-      delivered: allDeliveries.filter(d => d.isDelivered).length,
+      pending: allDeliveries.filter(
+        (d) => !d.isDelivered && d.deliveryDate > now,
+      ).length,
+      delivered: allDeliveries.filter((d) => d.isDelivered).length,
       upcomingToday: allDeliveries.filter(
-        d => !d.isDelivered && d.deliveryDate > now && d.deliveryDate <= endOfToday.getTime()
+        (d) =>
+          !d.isDelivered &&
+          d.deliveryDate > now &&
+          d.deliveryDate <= endOfToday.getTime(),
       ).length,
       upcomingWeek: allDeliveries.filter(
-        d => !d.isDelivered && d.deliveryDate > now && d.deliveryDate <= weekFromNow
+        (d) =>
+          !d.isDelivered &&
+          d.deliveryDate > now &&
+          d.deliveryDate <= weekFromNow,
       ).length,
     };
   },
@@ -136,7 +149,7 @@ export const letterScheduler = {
    */
   async reschedule(letterId: string, newDeliveryDate: number): Promise<void> {
     const all = db.getLetterDeliveries() as ScheduledDelivery[];
-    const item = all.find(d => d.letterId === letterId);
+    const item = all.find((d) => d.letterId === letterId);
     if (item) {
       item.deliveryDate = newDeliveryDate;
       db.deleteLetterDelivery(letterId);
@@ -150,8 +163,8 @@ export const letterScheduler = {
   async cleanOldDeliveries(): Promise<void> {
     const thirtyDaysAgo = Date.now() - 30 * 24 * 60 * 60 * 1000;
     const all = db.getLetterDeliveries() as ScheduledDelivery[];
-    const toKeep = all.filter(d => d.deliveryDate >= thirtyDaysAgo);
-    
+    const toKeep = all.filter((d) => d.deliveryDate >= thirtyDaysAgo);
+
     localStorage.setItem("ncs_letterDeliveries", JSON.stringify(toKeep));
   },
 };

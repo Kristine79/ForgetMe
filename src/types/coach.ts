@@ -1,6 +1,6 @@
 export interface CoachMessage {
   id: string;
-  sender: 'user' | 'coach';
+  sender: "user" | "coach";
   text: string;
   timestamp: number;
 }

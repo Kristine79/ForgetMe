@@ -1,0 +1,278 @@
+import React, { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
+import { Shield, BookOpen, Brain, AudioLines } from "lucide-react";
+import { CardOfTheDay } from "./CardDeck/CardOfTheDay";
+import { cardDeckService } from "../services/cardDeckService";
+import type { Card } from "../types/cardDeck";
+import type { TriggerDomain, ProtectionModeState } from "../types";
+import { db } from "../utils/db";
+
+interface HomeTabProps {
+  triggers: TriggerDomain[];
+  protection: ProtectionModeState;
+  onTriggerClick: (url: string) => void;
+  onNavigate: (tab: any) => void;
+  countdownStr: string;
+}
+
+export const HomeTab: React.FC<HomeTabProps> = ({
+  triggers,
+  protection,
+  onTriggerClick,
+  onNavigate,
+  countdownStr,
+}) => {
+  const { t } = useTranslation();
+  const gardenState = db.getGardenState();
+  const currentStreak = gardenState.currentStreak || 0;
+
+  const [cardOfTheDay, setCardOfTheDay] = useState<Card | null>(null);
+
+  useEffect(() => {
+    const fetchCard = async () => {
+      const state = await cardDeckService.getDeckState();
+      if (state?.cardOfTheDay) {
+        setCardOfTheDay(state.cardOfTheDay);
+      }
+    };
+    fetchCard();
+  }, []);
+
+  if (triggers.length === 0) {
+    return (
+      <div className="max-w-xl mx-auto space-y-6 pb-20 pt-8 px-4">
+        <div className="text-center mb-8">
+          <div className="w-16 h-16 bg-purple-500/20 text-purple-400 rounded-full flex items-center justify-center mx-auto mb-4">
+            <Shield className="w-8 h-8" />
+          </div>
+          <h2 className="text-2xl font-bold text-white mb-2">
+            {t("Welcome to ForgetMe", "Добро пожаловать в ForgetMe")}
+          </h2>
+          <p className="text-zinc-400 text-sm">
+            {t(
+              "Let's set up your safe space.",
+              "Давайте настроим ваше безопасное пространство.",
+            )}
+          </p>
+        </div>
+
+        <div className="space-y-4">
+          <button
+            onClick={() => onNavigate("settings")}
+            className="w-full bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-4 flex items-center gap-4 hover:border-purple-500/50 transition-colors text-left"
+          >
+            <div className="w-10 h-10 rounded-full bg-zinc-800 flex items-center justify-center text-zinc-300 shrink-0">
+              1
+            </div>
+            <div>
+              <h3 className="font-semibold text-zinc-200">
+                {t("Add trigger domains", "Добавить триггерные домены")}
+              </h3>
+              <p className="text-xs text-zinc-500 mt-1">
+                {t(
+                  "List the social profiles you want to avoid checking.",
+                  "Укажите соцсети, которые вы хотите перестать проверять.",
+                )}
+              </p>
+            </div>
+          </button>
+
+          <button
+            onClick={() => onNavigate("support")}
+            className="w-full bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-4 flex items-center gap-4 hover:border-purple-500/50 transition-colors text-left"
+          >
+            <div className="w-10 h-10 rounded-full bg-zinc-800 flex items-center justify-center text-zinc-300 shrink-0">
+              2
+            </div>
+            <div>
+              <h3 className="font-semibold text-zinc-200">
+                {t("Set up Support Circle", "Настроить круг поддержки")}
+              </h3>
+              <p className="text-xs text-zinc-500 mt-1">
+                {t(
+                  "Add trusted friends to contact in moments of weakness.",
+                  "Добавьте близких людей для экстренной связи.",
+                )}
+              </p>
+            </div>
+          </button>
+
+          <button
+            onClick={() => onNavigate("insights")}
+            className="w-full bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-4 flex items-center gap-4 hover:border-purple-500/50 transition-colors text-left"
+          >
+            <div className="w-10 h-10 rounded-full bg-zinc-800 flex items-center justify-center text-zinc-300 shrink-0">
+              3
+            </div>
+            <div>
+              <h3 className="font-semibold text-zinc-200">
+                {t("Meet your AI Coach", "Познакомьтесь с AI-коучем")}
+              </h3>
+              <p className="text-xs text-zinc-500 mt-1">
+                {t(
+                  "Get personalized support when you need it most.",
+                  "Получите персональную поддержку в трудную минуту.",
+                )}
+              </p>
+            </div>
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="max-w-xl mx-auto space-y-6 pb-20 pt-4 px-4">
+      {/* 1. Greeting & Streak */}
+      <div className="text-center mb-6">
+        <h2 className="text-3xl font-bold tracking-tight text-white mb-2">
+          {t("Welcome back", "С возвращением")}
+        </h2>
+        <div className="inline-flex items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] border-none text-sm font-medium">
+          <span className="text-purple-400">
+            🔥 {currentStreak} {t("days", "дней")}
+          </span>
+          <span className="text-zinc-400">
+            {t("without checking", "без проверок")}
+          </span>
+        </div>
+      </div>
+
+      {/* 2. Protection Mode Active (if applicable) */}
+      {protection.isActive && (
+        <div className="bg-rose-500/10 border border-rose-500/20 rounded-2xl p-6 text-center shadow-lg">
+          <Shield className="w-10 h-10 text-rose-400 mx-auto mb-3" />
+          <h3 className="text-rose-400 font-bold uppercase tracking-widest text-sm mb-2">
+            {t("Protection Mode Active")}
+          </h3>
+          <p className="text-zinc-300 text-xs mb-4">
+            {t(
+              "All trigger links are disabled. Sit with the feeling. It will pass.",
+            )}
+          </p>
+          <p className="text-4xl font-black font-mono text-white tracking-widest">
+            {countdownStr}
+          </p>
+        </div>
+      )}
+
+      {/* 3. Quick Actions */}
+      <div>
+        <h3 className="text-sm font-semibold text-zinc-400 uppercase tracking-wider mb-3 px-1">
+          {t("Quick Actions", "Быстрые действия")}
+        </h3>
+        <div className="grid grid-cols-3 gap-3">
+          <button
+            onClick={() => onNavigate("journal")}
+            className="flex flex-col items-center justify-center p-4 rounded-2xl bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] border-none hover:border-purple-500/50 hover:bg-zinc-800 transition-colors group"
+          >
+            <div className="w-10 h-10 rounded-full bg-purple-500/10 text-purple-400 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
+              <BookOpen className="w-5 h-5" />
+            </div>
+            <span className="text-xs font-medium text-zinc-300">
+              {t("Journal", "Дневник")}
+            </span>
+          </button>
+
+          <button
+            onClick={() => onNavigate("audio")}
+            className="flex flex-col items-center justify-center p-4 rounded-2xl bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] border-none hover:border-purple-500/50 hover:bg-zinc-800 transition-colors group"
+          >
+            <div className="w-10 h-10 rounded-full bg-purple-500/10 text-purple-400 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
+              <AudioLines className="w-5 h-5" />
+            </div>
+            <span className="text-xs font-medium text-zinc-300">
+              {t("Audio", "Аудио")}
+            </span>
+          </button>
+
+          <button
+            onClick={() => onNavigate("insights")}
+            className="flex flex-col items-center justify-center p-4 rounded-2xl bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] border-none hover:border-purple-500/50 hover:bg-zinc-800 transition-colors group"
+          >
+            <div className="w-10 h-10 rounded-full bg-purple-500/10 text-purple-400 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
+              <Brain className="w-5 h-5" />
+            </div>
+            <span className="text-xs font-medium text-zinc-300">
+              {t("Coach", "Коуч")}
+            </span>
+          </button>
+        </div>
+      </div>
+
+      {/* 4. Card of the Day Widget */}
+      {cardOfTheDay && (
+        <div>
+          <div className="flex items-center justify-between mb-3 px-1 mt-6">
+            <h3 className="text-sm font-semibold text-zinc-400 uppercase tracking-wider">
+              {t("Insight of the Day", "Карта дня")}
+            </h3>
+            <button
+              onClick={() => onNavigate("cards")}
+              className="text-xs text-purple-400 hover:text-purple-300 font-medium"
+            >
+              {t("View all", "Смотреть все")} &rarr;
+            </button>
+          </div>
+          <CardOfTheDay
+            card={cardOfTheDay}
+            onView={() => onNavigate("cards")}
+          />
+        </div>
+      )}
+
+      {/* 5. Triggers List (Compact) */}
+      <div className="mt-6">
+        <div className="flex items-center justify-between mb-3 px-1">
+          <h3 className="text-sm font-semibold text-zinc-400 uppercase tracking-wider">
+            {t("Boundary Triggers", "Триггеры-границы")}
+          </h3>
+        </div>
+        <div className="bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none overflow-hidden divide-y divide-zinc-800">
+          {triggers.length > 0 ? (
+            triggers.slice(0, 3).map((triggerItem) => (
+              <button
+                key={triggerItem.id}
+                onClick={() => onTriggerClick(triggerItem.url)}
+                className={`w-full text-left p-4 transition-all flex items-center justify-between group ${
+                  protection.isActive
+                    ? "opacity-50 cursor-not-allowed"
+                    : "hover:bg-zinc-800/80 cursor-pointer"
+                }`}
+              >
+                <div>
+                  <p className="font-semibold text-zinc-200 text-sm group-hover:text-purple-300 transition-colors">
+                    {triggerItem.name}
+                  </p>
+                  <p className="text-xs text-zinc-500 truncate max-w-[200px]">
+                    {triggerItem.url}
+                  </p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-purple-400 bg-purple-500/10 px-2 py-1 rounded">
+                    + {triggerItem.delaySeconds}s
+                  </span>
+                </div>
+              </button>
+            ))
+          ) : (
+            <div className="p-6 text-center text-zinc-500 text-sm">
+              {t("No triggers added yet.", "Пока нет триггеров.")}
+            </div>
+          )}
+        </div>
+        {triggers.length > 3 && (
+          <button
+            onClick={() => onNavigate("settings")}
+            className="w-full mt-3 text-center text-xs text-zinc-500 hover:text-zinc-400"
+          >
+            {t(
+              "Manage all triggers in Settings",
+              "Управление триггерами в Настройках",
+            )}
+          </button>
+        )}
+      </div>
+    </div>
+  );
+};

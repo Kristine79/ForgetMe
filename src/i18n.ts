@@ -1,17 +1,17 @@
-import i18n from 'i18next';
-import { initReactI18next } from 'react-i18next';
-import LanguageDetector from 'i18next-browser-languagedetector';
+import i18n from "i18next";
+import { initReactI18next } from "react-i18next";
+import LanguageDetector from "i18next-browser-languagedetector";
 
-import enTranslations from './locales/en/translation.json';
-import ruTranslations from './locales/ru/translation.json';
+import enTranslations from "./locales/en/translation.json";
+import ruTranslations from "./locales/ru/translation.json";
 
 const resources = {
   en: {
-    translation: enTranslations
+    translation: enTranslations,
   },
   ru: {
-    translation: ruTranslations
-  }
+    translation: ruTranslations,
+  },
 };
 
 i18n
@@ -19,15 +19,15 @@ i18n
   .use(initReactI18next)
   .init({
     resources,
-    fallbackLng: 'en',
+    fallbackLng: "en",
     interpolation: {
-      escapeValue: false 
+      escapeValue: false,
     },
     detection: {
-      order: ['localStorage', 'navigator'],
-      lookupLocalStorage: 'ncs_lang',
-      caches: ['localStorage']
-    }
+      order: ["localStorage", "navigator"],
+      lookupLocalStorage: "ncs_lang",
+      caches: ["localStorage"],
+    },
   });
 
 export default i18n;

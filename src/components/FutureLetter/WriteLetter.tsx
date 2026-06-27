@@ -1,31 +1,47 @@
-import React, { useState } from 'react';
-import { Clock, Sparkles, Heart, Send, ArrowLeft, PenLine, Shuffle } from 'lucide-react';
-import { LETTER_TEMPLATES } from '../../types/letters';
-import type { LetterMood, LetterDeliveryTime, LetterTemplate } from '../../types/letters';
-import { letterService } from '../../services/letterService';
-import { useTranslation } from 'react-i18next';
+import React, { useState } from "react";
+import {
+  Clock,
+  Sparkles,
+  Heart,
+  Send,
+  ArrowLeft,
+  PenLine,
+  Shuffle,
+} from "lucide-react";
+import { LETTER_TEMPLATES } from "../../types/letters";
+import type {
+  LetterMood,
+  LetterDeliveryTime,
+  LetterTemplate,
+} from "../../types/letters";
+import { letterService } from "../../services/letterService";
+import { useTranslation } from "react-i18next";
 
 const MOOD_ICONS: Record<LetterMood, string> = {
-  hopeful: '💙',
-  grateful: '🙏',
-  determined: '✨',
-  honest: '💭',
-  forgiving: '🕊️',
+  hopeful: "💙",
+  grateful: "🙏",
+  determined: "✨",
+  honest: "💭",
+  forgiving: "🕊️",
 };
 
 const MOOD_LABELS: Record<LetterMood, string> = {
-  hopeful: 'Надежда',
-  grateful: 'Благодарность',
-  determined: 'Решимость',
-  honest: 'Честность',
-  forgiving: 'Прощение',
+  hopeful: "Надежда",
+  grateful: "Благодарность",
+  determined: "Решимость",
+  honest: "Честность",
+  forgiving: "Прощение",
 };
 
-const DELIVERY_OPTIONS: { value: LetterDeliveryTime; label: string; description: string }[] = [
-  { value: 7, label: '1 неделя', description: 'Быстрый взгляд назад' },
-  { value: 30, label: '1 месяц', description: 'Заметные изменения' },
-  { value: 60, label: '2 месяца', description: 'Серьёзный прогресс' },
-  { value: 90, label: '3 месяца', description: 'Новая глава' },
+const DELIVERY_OPTIONS: {
+  value: LetterDeliveryTime;
+  label: string;
+  description: string;
+}[] = [
+  { value: 7, label: "1 неделя", description: "Быстрый взгляд назад" },
+  { value: 30, label: "1 месяц", description: "Заметные изменения" },
+  { value: 60, label: "2 месяца", description: "Серьёзный прогресс" },
+  { value: 90, label: "3 месяца", description: "Новая глава" },
 ];
 
 interface WriteLetterProps {
@@ -33,13 +49,17 @@ interface WriteLetterProps {
   onCancel: () => void;
 }
 
-export const WriteLetter: React.FC<WriteLetterProps> = ({ onComplete, onCancel }) => {
+export const WriteLetter: React.FC<WriteLetterProps> = ({
+  onComplete,
+  onCancel,
+}) => {
   const { t } = useTranslation();
-  const [step, setStep] = useState<'choose' | 'write' | 'preview'>('choose');
-  const [selectedTemplate, setSelectedTemplate] = useState<LetterTemplate | null>(null);
-  const [title, setTitle] = useState('');
-  const [content, setContent] = useState('');
-  const [mood, setMood] = useState<LetterMood>('hopeful');
+  const [step, setStep] = useState<"choose" | "write" | "preview">("choose");
+  const [selectedTemplate, setSelectedTemplate] =
+    useState<LetterTemplate | null>(null);
+  const [title, setTitle] = useState("");
+  const [content, setContent] = useState("");
+  const [mood, setMood] = useState<LetterMood>("hopeful");
   const [deliveryInDays, setDeliveryInDays] = useState<LetterDeliveryTime>(30);
   const [isSaving, setIsSaving] = useState(false);
 
@@ -47,23 +67,24 @@ export const WriteLetter: React.FC<WriteLetterProps> = ({ onComplete, onCancel }
     setSelectedTemplate(template);
     setMood(template.mood);
     setTitle(template.title);
-    setStep('write');
+    setStep("write");
   };
 
   const handleStartBlank = () => {
     setSelectedTemplate(null);
-    setStep('write');
+    setStep("write");
   };
 
   const handleRandomPrompt = () => {
-    const allPrompts = LETTER_TEMPLATES.flatMap(t => t.prompts);
-    const randomPrompt = allPrompts[Math.floor(Math.random() * allPrompts.length)];
-    setContent(prev => prev + (prev ? '\n\n' : '') + randomPrompt + '\n');
+    const allPrompts = LETTER_TEMPLATES.flatMap((t) => t.prompts);
+    const randomPrompt =
+      allPrompts[Math.floor(Math.random() * allPrompts.length)];
+    setContent((prev) => prev + (prev ? "\n\n" : "") + randomPrompt + "\n");
   };
 
   const handleSave = async () => {
     if (!title.trim() || !content.trim()) return;
-    
+
     setIsSaving(true);
     try {
       await letterService.createLetter({
@@ -74,54 +95,60 @@ export const WriteLetter: React.FC<WriteLetterProps> = ({ onComplete, onCancel }
       });
       onComplete();
     } catch (error) {
-      console.error('Failed to save letter:', error);
+      console.error("Failed to save letter:", error);
     } finally {
       setIsSaving(false);
     }
   };
 
-  if (step === 'choose') {
+  if (step === "choose") {
     return (
       <div className="p-4 space-y-6 max-w-lg mx-auto pb-24">
-        <button onClick={onCancel} className="flex items-center text-sm text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 mt-4">
+        <button
+          onClick={onCancel}
+          className="flex items-center text-sm text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200 mt-4"
+        >
           <ArrowLeft className="w-4 h-4 mr-1" />
           {t("Back to letters", "Назад к письмам")}
         </button>
         <div className="text-center mt-4">
-          <h2 className="text-2xl font-bold text-indigo-800 dark:text-indigo-200">
+          <h2 className="text-2xl font-bold text-purple-800 dark:text-purple-200">
             ✉️ {t("Letter to the Future", "Письмо в будущее")}
           </h2>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-            {t("Write a letter to yourself that will arrive later", "Напиши себе письмо, которое придёт через время")}
+          <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">
+            {t(
+              "Write a letter to yourself that will arrive later",
+              "Напиши себе письмо, которое придёт через время",
+            )}
           </p>
         </div>
 
         <button
           onClick={handleStartBlank}
-          className="w-full py-6 flex items-center justify-center border-dashed border-2 rounded-xl text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:border-indigo-400 dark:hover:border-indigo-500 transition-colors"
+          className="w-full py-6 flex items-center justify-center border-dashed border-2 rounded-2xl text-zinc-600 dark:text-zinc-300 border-zinc-300 dark:border-zinc-700 hover:border-purple-400 dark:hover:border-purple-500 transition-colors"
         >
           <PenLine className="w-5 h-5 mr-2" />
           {t("Start with a blank slate", "Начать с чистого листа")}
         </button>
 
         <div>
-          <h3 className="text-sm font-medium text-slate-500 dark:text-slate-400 mb-3">
+          <h3 className="text-sm font-medium text-zinc-500 dark:text-zinc-400 mb-3">
             {t("Or choose a template:", "Или выбери шаблон:")}
           </h3>
           <div className="space-y-3">
-            {LETTER_TEMPLATES.map(template => (
+            {LETTER_TEMPLATES.map((template) => (
               <div
                 key={template.id}
-                className="p-4 cursor-pointer hover:shadow-lg transition-all duration-200 hover:-translate-y-0.5 border-l-4 border-l-indigo-400 bg-white dark:bg-slate-800 rounded-lg shadow-sm"
+                className="p-4 cursor-pointer hover:shadow-lg transition-all duration-200 hover:-tranzinc-y-0.5 border-l-4 border-l-purple-400 bg-white dark:bg-zinc-800 rounded-xl shadow-sm"
                 onClick={() => handleChooseTemplate(template)}
               >
                 <div className="flex items-start gap-3">
                   <div className="text-2xl">{template.icon}</div>
                   <div className="flex-1">
-                    <h4 className="font-medium text-slate-800 dark:text-slate-200">
+                    <h4 className="font-medium text-zinc-800 dark:text-zinc-200">
                       {t(template.title, template.title)}
                     </h4>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-1">
+                    <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5 line-clamp-1">
                       {t(template.example, template.example)}
                     </p>
                   </div>
@@ -134,64 +161,78 @@ export const WriteLetter: React.FC<WriteLetterProps> = ({ onComplete, onCancel }
     );
   }
 
-  if (step === 'write') {
+  if (step === "write") {
     return (
       <div className="p-4 space-y-4 max-w-lg mx-auto pb-24">
         <div className="flex items-center justify-between mt-4">
-          <button className="flex items-center text-sm text-slate-500 hover:text-slate-800 dark:hover:text-slate-200" onClick={() => setStep('choose')}>
+          <button
+            className="flex items-center text-sm text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200"
+            onClick={() => setStep("choose")}
+          >
             <ArrowLeft className="w-4 h-4 mr-1" />
             {t("Back", "Назад")}
           </button>
-          <button className="flex items-center text-sm text-indigo-500 hover:text-indigo-600" onClick={handleRandomPrompt}>
+          <button
+            className="flex items-center text-sm text-purple-500 hover:text-purple-600"
+            onClick={handleRandomPrompt}
+          >
             <Shuffle className="w-4 h-4 mr-1" />
             {t("Prompt", "Подсказка")}
           </button>
         </div>
 
         <div>
-          <label className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-2 block">
+          <label className="text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-2 block">
             {t("Letter mood", "Настроение письма")}
           </label>
           <div className="flex gap-2 flex-wrap">
-            {(Object.entries(MOOD_LABELS) as [LetterMood, string][]).map(([key, label]) => (
-              <button
-                key={key}
-                onClick={() => setMood(key)}
-                className={`px-3 py-1.5 rounded-full text-sm transition-all ${
-                  mood === key
-                    ? 'bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-200 ring-2 ring-indigo-400'
-                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
-                }`}
-              >
-                {MOOD_ICONS[key]} {t(label, label)}
-              </button>
-            ))}
+            {(Object.entries(MOOD_LABELS) as [LetterMood, string][]).map(
+              ([key, label]) => (
+                <button
+                  key={key}
+                  onClick={() => setMood(key)}
+                  className={`px-3 py-1.5 rounded-full text-sm transition-all ${
+                    mood === key
+                      ? "bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-200 ring-2 ring-purple-400"
+                      : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400"
+                  }`}
+                >
+                  {MOOD_ICONS[key]} {t(label, label)}
+                </button>
+              ),
+            )}
           </div>
         </div>
 
         <div>
-          <label className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1 block">
+          <label className="text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-1 block">
             {t("Letter Title", "Заголовок письма")}
           </label>
           <input
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            placeholder={t("e.g. 'Don't give up' or 'You made it'", "Например: 'Не сдавайся' или 'Ты справилась'")}
-            className="w-full p-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-lg font-medium"
+            placeholder={t(
+              "e.g. 'Don't give up' or 'You made it'",
+              "Например: 'Не сдавайся' или 'Ты справилась'",
+            )}
+            className="w-full p-3 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 text-lg font-medium"
           />
         </div>
 
         <div>
-          <label className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1 block">
+          <label className="text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-1 block">
             {t("Letter content", "Текст письма")}
           </label>
           {selectedTemplate && (
-            <div className="mb-2 p-3 bg-indigo-50 dark:bg-indigo-950/30 rounded-lg">
-              <p className="text-xs font-medium text-indigo-600 dark:text-indigo-300 mb-2">
+            <div className="mb-2 p-3 bg-purple-50 dark:bg-purple-950/30 rounded-xl">
+              <p className="text-xs font-medium text-purple-600 dark:text-purple-300 mb-2">
                 {t("Guiding questions:", "Наводящие вопросы:")}
               </p>
               {selectedTemplate.prompts.map((prompt, i) => (
-                <p key={i} className="text-xs text-indigo-500 dark:text-indigo-400 mb-1">
+                <p
+                  key={i}
+                  className="text-xs text-purple-500 dark:text-purple-400 mb-1"
+                >
                   • {t(prompt, prompt)}
                 </p>
               ))}
@@ -201,33 +242,35 @@ export const WriteLetter: React.FC<WriteLetterProps> = ({ onComplete, onCancel }
             value={content}
             onChange={(e) => setContent(e.target.value)}
             placeholder={t("Dear me...", "Дорогой/дорогая я...")}
-            className="w-full p-3 min-h-[200px] text-base leading-relaxed resize-none rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100"
+            className="w-full p-3 min-h-[200px] text-base leading-relaxed resize-none rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
           />
-          <p className="text-xs text-slate-400 mt-1 text-right">
+          <p className="text-xs text-zinc-400 mt-1 text-right">
             {content.length} {t("characters", "символов")}
           </p>
         </div>
 
         <div>
-          <label className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-2 block">
+          <label className="text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-2 block">
             {t("When to deliver?", "Когда доставить?")}
           </label>
           <div className="grid grid-cols-2 gap-2">
-            {DELIVERY_OPTIONS.map(option => (
+            {DELIVERY_OPTIONS.map((option) => (
               <button
                 key={option.value}
                 onClick={() => setDeliveryInDays(option.value)}
-                className={`p-3 rounded-xl text-left transition-all ${
+                className={`p-3 rounded-2xl text-left transition-all ${
                   deliveryInDays === option.value
-                    ? 'bg-indigo-100 dark:bg-indigo-900/50 ring-2 ring-indigo-400'
-                    : 'bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700'
+                    ? "bg-purple-100 dark:bg-purple-900/50 ring-2 ring-purple-400"
+                    : "bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700"
                 }`}
               >
                 <div className="flex items-center gap-2">
                   <Clock className="w-4 h-4" />
-                  <span className="font-medium text-slate-800 dark:text-slate-200">{t(option.label, option.label)}</span>
+                  <span className="font-medium text-zinc-800 dark:text-zinc-200">
+                    {t(option.label, option.label)}
+                  </span>
                 </div>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
                   {t(option.description, option.description)}
                 </p>
               </button>
@@ -236,9 +279,9 @@ export const WriteLetter: React.FC<WriteLetterProps> = ({ onComplete, onCancel }
         </div>
 
         <button
-          onClick={() => setStep('preview')}
+          onClick={() => setStep("preview")}
           disabled={!title.trim() || !content.trim()}
-          className="w-full py-3 mt-4 rounded-xl font-medium flex items-center justify-center bg-indigo-500 text-white disabled:opacity-50"
+          className="w-full py-3 mt-4 rounded-2xl font-medium flex items-center justify-center bg-purple-500 text-white disabled:opacity-50"
         >
           {t("Next: Preview", "Далее: предпросмотр")}
         </button>
@@ -246,43 +289,54 @@ export const WriteLetter: React.FC<WriteLetterProps> = ({ onComplete, onCancel }
     );
   }
 
-  if (step === 'preview') {
-    const deliveryOption = DELIVERY_OPTIONS.find(o => o.value === deliveryInDays)!;
-    
+  if (step === "preview") {
+    const deliveryOption = DELIVERY_OPTIONS.find(
+      (o) => o.value === deliveryInDays,
+    )!;
+
     return (
       <div className="p-4 space-y-4 max-w-lg mx-auto pb-24">
-        <button className="flex items-center text-sm text-slate-500 mt-4" onClick={() => setStep('write')}>
+        <button
+          className="flex items-center text-sm text-zinc-500 mt-4"
+          onClick={() => setStep("write")}
+        >
           <ArrowLeft className="w-4 h-4 mr-1" />
           {t("Edit", "Редактировать")}
         </button>
 
         <div className="text-center">
-          <h2 className="text-xl font-bold text-slate-800 dark:text-slate-200">
+          <h2 className="text-xl font-bold text-zinc-800 dark:text-zinc-200">
             {t("Letter Preview", "Предпросмотр письма")}
           </h2>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            {t("This is how it will look when received", "Так оно будет выглядеть при получении")}
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">
+            {t(
+              "This is how it will look when received",
+              "Так оно будет выглядеть при получении",
+            )}
           </p>
         </div>
 
-        <div className="relative bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-indigo-950/50 dark:to-purple-950/50 rounded-2xl p-6 border border-indigo-200 dark:border-indigo-800 shadow-lg">
-          <div className="absolute top-4 right-4 w-12 h-14 bg-white dark:bg-slate-800 rounded-sm border border-dashed border-slate-300 dark:border-slate-600 flex items-center justify-center shadow-sm">
+        <div className="relative bg-purple-500/10   dark:/50 dark:/50 rounded-2xl p-6 border border-purple-200 dark:border-purple-800 shadow-lg">
+          <div className="absolute top-4 right-4 w-12 h-14 bg-white dark:bg-zinc-800 rounded-sm border border-dashed border-zinc-300 dark:border-zinc-600 flex items-center justify-center shadow-sm">
             <span className="text-lg">{MOOD_ICONS[mood]}</span>
           </div>
-          
+
           <div className="space-y-3 mt-4">
-            <div className="text-xs text-slate-400">
+            <div className="text-xs text-zinc-400">
               {t("Letter from", "Письмо от")} {new Date().toLocaleDateString()}
             </div>
-            <h3 className="text-lg font-bold text-slate-800 dark:text-slate-200">
+            <h3 className="text-xl font-bold tracking-tight text-zinc-800 dark:text-zinc-200">
               {title}
             </h3>
-            <p className="text-sm text-slate-600 dark:text-slate-300 whitespace-pre-wrap">
+            <p className="text-sm text-zinc-600 dark:text-zinc-300 whitespace-pre-wrap">
               {content}
             </p>
-            <div className="text-xs text-slate-400 italic mt-6">
-              {t("Will be delivered in", "Будет доставлено через")} {t(deliveryOption.label, deliveryOption.label).toLowerCase()} —{' '}
-              {new Date(Date.now() + deliveryInDays * 24 * 60 * 60 * 1000).toLocaleDateString()}
+            <div className="text-xs text-zinc-400 italic mt-6">
+              {t("Will be delivered in", "Будет доставлено через")}{" "}
+              {t(deliveryOption.label, deliveryOption.label).toLowerCase()} —{" "}
+              {new Date(
+                Date.now() + deliveryInDays * 24 * 60 * 60 * 1000,
+              ).toLocaleDateString()}
             </div>
           </div>
         </div>
@@ -290,7 +344,7 @@ export const WriteLetter: React.FC<WriteLetterProps> = ({ onComplete, onCancel }
         <button
           onClick={handleSave}
           disabled={isSaving}
-          className="w-full py-4 rounded-xl text-lg font-semibold flex items-center justify-center text-white bg-gradient-to-r from-indigo-500 to-purple-500 hover:from-indigo-600 hover:to-purple-600 transition-colors"
+          className="w-full py-4 rounded-2xl text-lg font-semibold flex items-center justify-center text-white bg-purple-500/10   hover: hover: transition-colors"
         >
           {isSaving ? (
             <>{t("Saving...", "Сохраняю...")}</>
@@ -302,8 +356,11 @@ export const WriteLetter: React.FC<WriteLetterProps> = ({ onComplete, onCancel }
           )}
         </button>
 
-        <p className="text-xs text-center text-slate-400">
-          {t("The letter will be saved locally and shown on the specified day.", "Письмо будет сохранено локально и показано в указанный день")}
+        <p className="text-xs text-center text-zinc-400">
+          {t(
+            "The letter will be saved locally and shown on the specified day.",
+            "Письмо будет сохранено локально и показано в указанный день",
+          )}
         </p>
       </div>
     );

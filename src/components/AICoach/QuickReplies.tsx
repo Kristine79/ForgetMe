@@ -1,5 +1,5 @@
-import React from 'react';
-import { useTranslation } from 'react-i18next';
+import React from "react";
+import { useTranslation } from "react-i18next";
 
 interface QuickRepliesProps {
   onReply: (text: string) => void;
@@ -7,12 +7,12 @@ interface QuickRepliesProps {
 
 export const QuickReplies: React.FC<QuickRepliesProps> = ({ onReply }) => {
   const { t } = useTranslation();
-  
+
   const replies = [
     t("I can't stop thinking about them."),
     t("I'm feeling really anxious right now."),
     t("I want to check their profile just one more time."),
-    t("I miss them so much.")
+    t("I miss them so much."),
   ];
 
   return (

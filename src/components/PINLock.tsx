@@ -58,20 +58,37 @@ export default function PINLock({ storedHash, onUnlock }: PINLockProps) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-slate-900 text-white p-6 select-none" id="pin-lock-screen">
+    <div
+      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-zinc-900 text-white p-6 select-none"
+      id="pin-lock-screen"
+    >
       <div className="text-center mb-8">
-        <div className="mx-auto bg-blue-500/10 text-blue-400 p-4 rounded-full w-16 h-16 flex items-center justify-center mb-4 border border-blue-500/20">
+        <div className="mx-auto bg-purple-500/10 text-purple-400 p-4 rounded-full w-16 h-16 flex items-center justify-center mb-4 border border-purple-500/20">
           <Lock className="w-8 h-8" />
         </div>
-        <h1 className="text-2xl font-semibold tracking-tight">{t("Shield Locked", "Shield Locked")}</h1>
-        <p className="text-slate-400 text-sm mt-1">{t("Enter your 4-digit privacy passcode", "Enter your 4-digit privacy passcode")}</p>
+        <h1 className="text-2xl font-semibold tracking-tight">
+          {t("Shield Locked", "Shield Locked")}
+        </h1>
+        <p className="text-zinc-400 text-sm mt-1">
+          {t(
+            "Enter your 4-digit privacy passcode",
+            "Enter your 4-digit privacy passcode",
+          )}
+        </p>
       </div>
 
       {cooldown > 0 ? (
-        <div className="text-center p-4 bg-red-500/10 border border-red-500/20 rounded-xl mb-6 max-w-xs">
+        <div className="text-center p-4 bg-red-500/10 border border-red-500/20 rounded-2xl mb-6 max-w-xs">
           <ShieldAlert className="w-8 h-8 text-red-400 mx-auto mb-2 animate-bounce" />
-          <p className="text-red-400 text-sm font-medium">{t("Passcode lockout active", "Passcode lockout active")}</p>
-          <p className="text-xs text-slate-400 mt-1">{t("Please wait {{count}}s before trying again.", { count: cooldown, defaultValue: `Please wait ${cooldown}s before trying again.` })}</p>
+          <p className="text-red-400 text-sm font-medium">
+            {t("Passcode lockout active", "Passcode lockout active")}
+          </p>
+          <p className="text-xs text-zinc-400 mt-1">
+            {t("Please wait {{count}}s before trying again.", {
+              count: cooldown,
+              defaultValue: `Please wait ${cooldown}s before trying again.`,
+            })}
+          </p>
         </div>
       ) : (
         <div className="flex justify-center space-x-5 mb-10 h-6 items-center">
@@ -86,8 +103,8 @@ export default function PINLock({ storedHash, onUnlock }: PINLockProps) {
                   error
                     ? "bg-red-500"
                     : isActive
-                    ? "bg-blue-400 shadow-[0_0_12px_rgba(96,165,250,0.6)]"
-                    : "bg-slate-700"
+                      ? "bg-purple-400 shadow-[0_0_12px_rgba(96,165,250,0.6)]"
+                      : "bg-zinc-700"
                 }`}
               />
             );
@@ -101,7 +118,7 @@ export default function PINLock({ storedHash, onUnlock }: PINLockProps) {
             <button
               key={num}
               onClick={() => handleKeyPress(num)}
-              className="w-16 h-16 mx-auto rounded-full bg-slate-800 hover:bg-slate-700 active:bg-slate-600 transition-colors flex items-center justify-center text-xl font-medium border border-slate-700/50"
+              className="w-16 h-16 mx-auto rounded-full bg-zinc-800 hover:bg-zinc-700 active:bg-zinc-600 transition-colors flex items-center justify-center text-xl font-medium border border-zinc-700/50"
               id={`pin-btn-${num}`}
             >
               {num}
@@ -109,21 +126,21 @@ export default function PINLock({ storedHash, onUnlock }: PINLockProps) {
           ))}
           <button
             onClick={() => setPin("")}
-            className="w-16 h-16 mx-auto flex items-center justify-center text-xs font-semibold text-slate-400 hover:text-white"
+            className="w-16 h-16 mx-auto flex items-center justify-center text-xs font-semibold text-zinc-400 hover:text-white"
             id="pin-btn-clear"
           >
             {t("Clear", "Clear")}
           </button>
           <button
             onClick={() => handleKeyPress("0")}
-            className="w-16 h-16 mx-auto rounded-full bg-slate-800 hover:bg-slate-700 active:bg-slate-600 transition-colors flex items-center justify-center text-xl font-medium border border-slate-700/50"
+            className="w-16 h-16 mx-auto rounded-full bg-zinc-800 hover:bg-zinc-700 active:bg-zinc-600 transition-colors flex items-center justify-center text-xl font-medium border border-zinc-700/50"
             id="pin-btn-0"
           >
             0
           </button>
           <button
             onClick={handleDelete}
-            className="w-16 h-16 mx-auto flex items-center justify-center text-slate-400 hover:text-white"
+            className="w-16 h-16 mx-auto flex items-center justify-center text-zinc-400 hover:text-white"
             id="pin-btn-del"
           >
             <Delete className="w-5 h-5" />
@@ -132,13 +149,19 @@ export default function PINLock({ storedHash, onUnlock }: PINLockProps) {
       )}
 
       {attempts > 0 && cooldown === 0 && (
-        <p className="text-xs text-slate-500 mt-2">
-          {t("{{count}} attempts remaining before temporary lockout.", { count: 5 - attempts, defaultValue: `${5 - attempts} attempts remaining before temporary lockout.` })}
+        <p className="text-xs text-zinc-500 mt-2">
+          {t("{{count}} attempts remaining before temporary lockout.", {
+            count: 5 - attempts,
+            defaultValue: `${5 - attempts} attempts remaining before temporary lockout.`,
+          })}
         </p>
       )}
 
-      <div className="mt-auto text-center text-xs text-slate-600">
-        {t("No Contact Shield 🛡️ • Privacy First Local Mode", "No Contact Shield 🛡️ • Privacy First Local Mode")}
+      <div className="mt-auto text-center text-xs text-zinc-600">
+        {t(
+          "ForgetMe 🛡️ • Privacy First Local Mode",
+          "ForgetMe 🛡️ • Privacy First Local Mode",
+        )}
       </div>
     </div>
   );

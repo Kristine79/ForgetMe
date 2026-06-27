@@ -1,11 +1,11 @@
 /**
  * @copyright Copyright (c) 2024 [Your Full Name]
- * @license No Contact Shield - Dual License (MIT Non-Commercial / Commercial)
+ * @license ForgetMe - Dual License (MIT Non-Commercial / Commercial)
  * @see https://github.com/[username]/no-contact-shield
  */
 
-import { BINAURAL_PRESETS } from '../data/soundscapes';
-import type { BinauralPreset, BrainwaveState } from '../types/audioAnchor';
+import { BINAURAL_PRESETS } from "../data/soundscapes";
+import type { BinauralPreset, BrainwaveState } from "../types/audioAnchor";
 
 interface BinauralOptions {
   carrierFrequency?: number;
@@ -43,7 +43,7 @@ export class BinauralGenerator {
     isPlaying: false,
     carrierFrequency: 200,
     beatFrequency: 10,
-    brainwaveState: 'alpha',
+    brainwaveState: "alpha",
     volume: 0.3,
   };
 
@@ -51,17 +51,17 @@ export class BinauralGenerator {
    * Определить состояние мозга по частоте биений
    */
   static getBrainwaveState(beatFrequency: number): BrainwaveState {
-    if (beatFrequency <= 4) return 'delta';
-    if (beatFrequency <= 8) return 'theta';
-    if (beatFrequency <= 14) return 'alpha';
-    return 'beta';
+    if (beatFrequency <= 4) return "delta";
+    if (beatFrequency <= 8) return "theta";
+    if (beatFrequency <= 14) return "alpha";
+    return "beta";
   }
 
   /**
    * Получить информацию о пресете
    */
   static getPreset(presetId: string): BinauralPreset | undefined {
-    return BINAURAL_PRESETS.find(p => p.id === presetId);
+    return BINAURAL_PRESETS.find((p) => p.id === presetId);
   }
 
   /**
@@ -75,7 +75,7 @@ export class BinauralGenerator {
    * Получить пресеты по состоянию мозга
    */
   static getPresetsByState(state: BrainwaveState): BinauralPreset[] {
-    return BINAURAL_PRESETS.filter(p => p.brainwaveState === state);
+    return BINAURAL_PRESETS.filter((p) => p.brainwaveState === state);
   }
 
   get state(): BinauralState {
@@ -87,9 +87,11 @@ export class BinauralGenerator {
    */
   private async initContext(): Promise<AudioContext> {
     if (!this.audioContext) {
-      this.audioContext = new (window.AudioContext || (window as any).webkitAudioContext)();
+      this.audioContext = new (
+        window.AudioContext || (window as any).webkitAudioContext
+      )();
     }
-    if (this.audioContext.state === 'suspended') {
+    if (this.audioContext.state === "suspended") {
       await this.audioContext.resume();
     }
     return this.audioContext;
@@ -113,7 +115,8 @@ export class BinauralGenerator {
 
     this._state.carrierFrequency = carrierFrequency;
     this._state.beatFrequency = beatFrequency;
-    this._state.brainwaveState = BinauralGenerator.getBrainwaveState(beatFrequency);
+    this._state.brainwaveState =
+      BinauralGenerator.getBrainwaveState(beatFrequency);
     this._state.volume = volume;
 
     // Создаём мастер-гейн
@@ -123,7 +126,7 @@ export class BinauralGenerator {
 
     // Левый канал: несущая частота
     this.leftOscillator = ctx.createOscillator();
-    this.leftOscillator.type = 'sine';
+    this.leftOscillator.type = "sine";
     this.leftOscillator.frequency.value = carrierFrequency;
 
     this.leftGain = ctx.createGain();
@@ -139,7 +142,7 @@ export class BinauralGenerator {
 
     // Правый канал: несущая частота + частота биений
     this.rightOscillator = ctx.createOscillator();
-    this.rightOscillator.type = 'sine';
+    this.rightOscillator.type = "sine";
     this.rightOscillator.frequency.value = carrierFrequency + beatFrequency;
 
     this.rightGain = ctx.createGain();
@@ -157,7 +160,7 @@ export class BinauralGenerator {
     this.masterGain.gain.setValueAtTime(0, ctx.currentTime);
     this.masterGain.gain.linearRampToValueAtTime(
       volume,
-      ctx.currentTime + fadeInDuration / 1000
+      ctx.currentTime + fadeInDuration / 1000,
     );
 
     this._state.isPlaying = true;
@@ -179,7 +182,7 @@ export class BinauralGenerator {
 
       this.masterGain.gain.linearRampToValueAtTime(
         0,
-        ctx.currentTime + fadeOutDuration / 1000
+        ctx.currentTime + fadeOutDuration / 1000,
       );
 
       setTimeout(() => {
@@ -195,7 +198,7 @@ export class BinauralGenerator {
   setVolume(volume: number): void {
     const clampedVolume = Math.max(0, Math.min(1, volume));
     this._state.volume = clampedVolume;
-    
+
     if (this.leftGain) {
       this.leftGain.gain.value = clampedVolume;
     }
@@ -207,7 +210,10 @@ export class BinauralGenerator {
   /**
    * Изменить частоту биений (плавно)
    */
-  async changeBeatFrequency(newBeatFrequency: number, rampTime: number = 1): Promise<void> {
+  async changeBeatFrequency(
+    newBeatFrequency: number,
+    rampTime: number = 1,
+  ): Promise<void> {
     if (!this.rightOscillator || !this.audioContext) return;
 
     const ctx = this.audioContext;
@@ -215,11 +221,12 @@ export class BinauralGenerator {
 
     this.rightOscillator.frequency.linearRampToValueAtTime(
       newFreq,
-      ctx.currentTime + rampTime
+      ctx.currentTime + rampTime,
     );
 
     this._state.beatFrequency = newBeatFrequency;
-    this._state.brainwaveState = BinauralGenerator.getBrainwaveState(newBeatFrequency);
+    this._state.brainwaveState =
+      BinauralGenerator.getBrainwaveState(newBeatFrequency);
   }
 
   /**

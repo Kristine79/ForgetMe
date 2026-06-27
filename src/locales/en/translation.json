@@ -1,5 +1,19 @@
 {
-  "No Contact Shield": "No Contact Shield",
+  "ForgetMe": "ForgetMe",
+  "Protection": "Protection",
+  "Triggers": "Triggers",
+  "Progress": "Progress",
+  "Recovery": "Recovery",
+  "Tools": "Tools",
+  "Cards": "Cards",
+  "Reality Check": "Reality Check",
+  "Audio": "Audio",
+  "Healing": "Healing",
+  "Letters": "Letters",
+  "Awareness": "Awareness",
+  "Location Triggers": "Location Triggers",
+  "System": "System",
+  "Menu": "Menu",
   "Local Mode": "Local Mode",
   "Pause Before You Check.": "Pause Before You Check.",
   "Select a trigger domain to test your boundaries.": "Select a trigger domain to test your boundaries.",
@@ -87,7 +101,7 @@
 
   "Reality Check Mirrors": "Reality Check Mirrors",
   "Your brain is lying to you through 'euphoric recall'. Tap a card to flip the perspective.": "Your brain is lying to you through 'euphoric recall'. Tap a card to flip the perspective.",
-  
+
   "I'll never find someone like them again.": "I'll never find someone like them again.",
   "Good. You need someone who actually chooses you and respects your boundaries.": "Good. You need someone who actually chooses you and respects your boundaries.",
   "Maybe if I reached out and explained...": "Maybe if I reached out and explained...",
@@ -96,7 +110,7 @@
   "Social media is a highlight reel. You're comparing their stage to your behind-the-scenes.": "Social media is a highlight reel. You're comparing their stage to your behind-the-scenes.",
   "It was perfect in the beginning.": "It was perfect in the beginning.",
   "The beginning was an audition. How it ended is the reality of who they are.": "The beginning was an audition. How it ended is the reality of who they are.",
-  
+
   "Write your own reality check": "Write your own reality check",
   "What is the lie your brain is telling you?": "What is the lie your brain is telling you?",
   "What is the cold, hard truth?": "What is the cold, hard truth?",
@@ -136,7 +150,7 @@
   "No trigger distribution data yet.": "No trigger distribution data yet.",
   "What Broke Your Spirals Best?": "What Broke Your Spirals Best?",
   "No healing action records yet.": "No healing action records yet.",
-  
+
   "Breakup Reality Mirror 🪞": "Breakup Reality Mirror 🪞",
   "Grief edits your memories. It magnifies the good, ignores the friction, and tricks your brain into lies to seek contact. Use these cards to check your thinking.": "Grief edits your memories. It magnifies the good, ignores the friction, and tricks your brain into lies to seek contact. Use these cards to check your thinking.",
   "💡 Click any card below to flip it and expose the objective reality.": "💡 Click any card below to flip it and expose the objective reality.",
@@ -156,7 +170,7 @@
   "🛡️ Grounded Reality": "🛡️ Grounded Reality",
   "Keep holding your boundary.": "Keep holding your boundary.",
   "Tap to view distortion 🔄": "Tap to view distortion 🔄",
-  
+
   "They are happier, completely over it, and thriving without me right now.": "They are happier, completely over it, and thriving without me right now.",
   "Social media is a curated highlight reel designed to project happiness. Everyone experiences grief, loneliness, and confusion after a breakup, regardless of what they post.": "Social media is a curated highlight reel designed to project happiness. Everyone experiences grief, loneliness, and confusion after a breakup, regardless of what they post.",
   "If I just check their profile one last time, I will finally get the closure I need to move on.": "If I just check their profile one last time, I will finally get the closure I need to move on.",
@@ -246,7 +260,7 @@
   "Underlying Craving:": "Underlying Craving:",
 
   "Are you sure you want to delete this journal entry? This action is stored purely locally and cannot be undone.": "Are you sure you want to delete this journal entry? This action is stored purely locally and cannot be undone.",
-  "Pour Into Your Shield": "Pour Into Your Shield",
+  "Let It Out & Let It Go": "Let It Out & Let It Go",
   "Your ex is not your counselor. Put your words, anger, and longing here where it is safe, secure, and stays on your phone.": "Your ex is not your counselor. Put your words, anger, and longing here where it is safe, secure, and stays on your phone.",
   "What are you feeling right now?": "What are you feeling right now?",
   "What just triggered this urge or emotional wave?": "What just triggered this urge or emotional wave?",
@@ -255,7 +269,7 @@
   "Write a letter to them (or yourself) that you will NEVER send:": "Write a letter to them (or yourself) that you will NEVER send:",
   "Get all the raw, angry, heartbroken, or nostalgic thoughts out. Don't edit yourself. This stays local.": "Get all the raw, angry, heartbroken, or nostalgic thoughts out. Don't edit yourself. This stays local.",
   "Seal Entry into Local Journal 🔒": "Seal Entry into Local Journal 🔒",
-  
+
   "PWAs cannot block external native apps at the OS level due to sandbox safety. To enforce real, unbreakable block barriers on your device, use your phone's built-in parental features:": "PWAs cannot block external native apps at the OS level due to sandbox safety. To enforce real, unbreakable block barriers on your device, use your phone's built-in parental features:",
   "Go to": "Go to",
   "Settings → Screen Time": "Settings → Screen Time",
@@ -296,7 +310,7 @@
   "Talk to AI Coach": "Talk to AI Coach",
   "Hello. I'm here to support you. It's totally normal to feel strong urges during this process. What's on your mind right now?": "Hello. I'm here to support you. It's totally normal to feel strong urges during this process. What's on your mind right now?",
   "Type your message...": "Type your message...",
-  
+
   "I can't stop thinking about them.": "I can't stop thinking about them.",
   "I'm feeling really anxious right now.": "I'm feeling really anxious right now.",
   "I want to check their profile just one more time.": "I want to check their profile just one more time.",
@@ -366,7 +380,7 @@
   "Please wait {{count}}s before trying again.": "Please wait {{count}}s before trying again.",
   "Clear": "Clear",
   "{{count}} attempts remaining before temporary lockout.": "{{count}} attempts remaining before temporary lockout.",
-  "No Contact Shield 🛡️ • Privacy First Local Mode": "No Contact Shield 🛡️ • Privacy First Local Mode",
+  "ForgetMe 🛡️ • Privacy First Local Mode": "ForgetMe 🛡️ • Privacy First Local Mode",
   "Your plant collection": "Your plant collection",
   "Unlocks later:": "Unlocks later:",
   "days": "days",

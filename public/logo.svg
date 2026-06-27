@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 200" fill="none">
+  <defs>
+    <!-- Градиент для линии стирания -->
+    <linearGradient id="eraseGradient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0" />
+      <stop offset="40%" stop-color="#818cf8" stop-opacity="0.3" />
+      <stop offset="70%" stop-color="#a5b4fc" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#c7d2fe" stop-opacity="0.9" />
+    </linearGradient>
+
+    <!-- Градиент для текста -->
+    <linearGradient id="textGradient" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#94a3b8" />
+    </linearGradient>
+
+    <!-- Градиент для волны стирания -->
+    <linearGradient id="waveGradient" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6366f1" />
+      <stop offset="50%" stop-color="#818cf8" />
+      <stop offset="100%" stop-color="#c7d2fe" stop-opacity="0.3" />
+    </linearGradient>
+
+    <!-- Тень для текста -->
+    <filter id="textShadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="0" stdDeviation="3" flood-color="#6366f1" flood-opacity="0.2" />
+    </filter>
+
+    <!-- Размытие для "стираемой" части -->
+    <filter id="blurErase">
+      <feGaussianBlur stdDeviation="1.5" />
+    </filter>
+  </defs>
+
+  <!-- Фон (опционально, для предпросмотра) -->
+
+  <!-- Линия "стирания" — волна, идущая снизу -->
+  <!-- Нижняя часть текста "смыта" этой волной -->
+  <path 
+    d="M0 160 Q100 140 200 155 Q300 170 400 150 Q500 130 600 155 Q700 170 800 150 L800 200 L0 200 Z" 
+    fill="url(#eraseGradient)" 
+    opacity="0.7"
+  />
+
+  <!-- Волнистая линия стирания -->
+  <path 
+    d="M0 150 Q50 130 100 145 Q150 160 200 140 Q250 120 300 142 Q350 160 400 138 Q450 118 500 142 Q550 162 600 140 Q650 122 700 145 Q750 162 800 142" 
+    stroke="url(#waveGradient)" 
+    stroke-width="2" 
+    fill="none" 
+    opacity="0.8"
+  />
+
+  <!-- Текст "ForgetMe" -->
+  <text 
+    x="400" 
+    y="115" 
+    text-anchor="middle" 
+    font-family="'Inter', 'Segoe UI', system-ui, sans-serif" 
+    font-size="72" 
+    font-weight="700" 
+    letter-spacing="-1.5"
+    fill="url(#textGradient)"
+    filter="url(#textShadow)"
+  >
+    ForgetMe
+  </text>
+
+  <!-- "Стёртая" версия текста (нижняя половина) -->
+  <text 
+    x="400" 
+    y="115" 
+    text-anchor="middle" 
+    font-family="'Inter', 'Segoe UI', system-ui, sans-serif" 
+    font-size="72" 
+    font-weight="700" 
+    letter-spacing="-1.5"
+    fill="#94a3b8"
+    opacity="0.3"
+    filter="url(#blurErase)"
+    clip-path="url(#eraseClip)"
+  >
+    ForgetMe
+  </text>
+
+  <!-- Клип-путь для стираемой области -->
+  <clipPath id="eraseClip">
+    <path d="M0 130 Q100 140 200 128 Q300 118 400 132 Q500 146 600 128 Q700 114 800 130 L800 200 L0 200 Z" />
+  </clipPath>
+
+  <!-- Точка после названия -->
+  <circle cx="620" cy="125" r="6" fill="#818cf8" opacity="0.8" />
+</svg>

@@ -5,12 +5,8 @@ export interface GeoCoordinate {
   timestamp: number;
 }
 
-export type TriggerZoneType = 
-  | 'their_place'
-  | 'our_place'
-  | 'dating_spot'
-  | 'commute'
-  | 'custom';
+export type TriggerZoneType =
+  "their_place" | "our_place" | "dating_spot" | "commute" | "custom";
 
 export interface TriggerZone {
   id: string;
@@ -36,7 +32,7 @@ export interface LocationRecord {
   timestamp: number;
 }
 
-export type AlertDistance = 'close' | 'nearby' | 'approaching';
+export type AlertDistance = "close" | "nearby" | "approaching";
 
 export interface LocationAlert {
   id: string;
@@ -58,25 +54,25 @@ export interface LocationStats {
 }
 
 export const ZONE_TYPE_ICONS: Record<TriggerZoneType, string> = {
-  their_place: '🏠',
-  our_place: '💔',
-  dating_spot: '🍷',
-  commute: '🚗',
-  custom: '📍',
+  their_place: "🏠",
+  our_place: "💔",
+  dating_spot: "🍷",
+  commute: "🚗",
+  custom: "📍",
 };
 
 export const ZONE_TYPE_LABELS: Record<TriggerZoneType, string> = {
-  their_place: 'Место бывшего',
-  our_place: 'Наше место',
-  dating_spot: 'Место свиданий',
-  commute: 'Маршрут',
-  custom: 'Другое',
+  their_place: "Место бывшего",
+  our_place: "Наше место",
+  dating_spot: "Место свиданий",
+  commute: "Маршрут",
+  custom: "Другое",
 };
 
 export const ALERT_COLORS: Record<AlertDistance, string> = {
-  close: '#ef4444',
-  nearby: '#f59e0b',
-  approaching: '#3b82f6',
+  close: "#ef4444",
+  nearby: "#f59e0b",
+  approaching: "#3b82f6",
 };
 
 export const ALERT_RADIUS: Record<AlertDistance, number> = {

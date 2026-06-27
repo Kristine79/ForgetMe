@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
 import {
   Volume2,
   Mic,
@@ -8,20 +8,20 @@ import {
   Square,
   Heart,
   Sparkles,
-} from 'lucide-react';
-import { audioAnchorService } from '../../services/audioAnchorService';
-import { SoundLibrary } from './SoundLibrary';
-import { AnchorRecorder } from './AnchorRecorder';
-import { BinauralBeats } from './BinauralBeats';
-import { AnchorPlayer } from './AnchorPlayer';
-import { MyAnchors } from './MyAnchors';
-import type { AudioAnchor } from '../../types/audioAnchor';
-import { subscribe } from '../../utils/db';
-import { useTranslation } from 'react-i18next';
+} from "lucide-react";
+import { audioAnchorService } from "../../services/audioAnchorService";
+import { SoundLibrary } from "./SoundLibrary";
+import { AnchorRecorder } from "./AnchorRecorder";
+import { BinauralBeats } from "./BinauralBeats";
+import { AnchorPlayer } from "./AnchorPlayer";
+import { MyAnchors } from "./MyAnchors";
+import type { AudioAnchor } from "../../types/audioAnchor";
+import { subscribe } from "../../utils/db";
+import { useTranslation } from "react-i18next";
 
 export const AudioAnchorTab: React.FC = () => {
   const { t } = useTranslation();
-  const [activeTab, setActiveTab] = useState('library');
+  const [activeTab, setActiveTab] = useState("library");
   const [playingAnchor, setPlayingAnchor] = useState<AudioAnchor | null>(null);
   const [showRecorder, setShowRecorder] = useState(false);
   const [showBinaural, setShowBinaural] = useState(false);
@@ -76,24 +76,27 @@ export const AudioAnchorTab: React.FC = () => {
     <div className="space-y-4 pb-24">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-violet-800 dark:text-violet-200">
+          <h2 className="text-2xl font-bold text-purple-800 dark:text-purple-200">
             🎧 {t("Audio Anchor", "Аудио-якорь")}
           </h2>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            {t("Sounds and affirmations for quick calming", "Звуки и аффирмации для быстрого успокоения")}
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">
+            {t(
+              "Sounds and affirmations for quick calming",
+              "Звуки и аффирмации для быстрого успокоения",
+            )}
           </p>
         </div>
         <div className="flex gap-2">
           <button
             onClick={() => setShowRecorder(true)}
-            className="flex items-center px-3 py-1.5 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-lg text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+            className="flex items-center px-3 py-1.5 border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 rounded-xl text-sm font-medium hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors"
           >
             <Mic className="w-4 h-4 mr-1" />
             {t("Record", "Записать")}
           </button>
           <button
             onClick={() => setShowBinaural(true)}
-            className="flex items-center px-3 py-1.5 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-lg text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+            className="flex items-center px-3 py-1.5 border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 rounded-xl text-sm font-medium hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors"
           >
             <Radio className="w-4 h-4 mr-1" />
             {t("Beats", "Ритмы")}
@@ -102,40 +105,48 @@ export const AudioAnchorTab: React.FC = () => {
       </div>
 
       {playingAnchor && (
-        <div className="p-4 bg-gradient-to-r from-violet-50 to-purple-50 dark:from-violet-950/30 dark:to-purple-950/30 border border-violet-200 dark:border-violet-800 rounded-xl shadow-sm">
+        <div className="p-4 bg-purple-500/10   dark:/30 dark:/30 border border-purple-200 dark:border-purple-800 rounded-2xl shadow-sm">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-violet-100 dark:bg-violet-900 flex items-center justify-center animate-pulse">
-                <Volume2 className="w-5 h-5 text-violet-500" />
+              <div className="w-10 h-10 rounded-full bg-purple-100 dark:bg-purple-900 flex items-center justify-center animate-pulse">
+                <Volume2 className="w-5 h-5 text-purple-500" />
               </div>
               <div>
-                <p className="font-medium text-sm text-slate-800 dark:text-slate-200">{playingAnchor.name}</p>
-                <p className="text-xs text-violet-600 dark:text-violet-400 font-medium">{t("Playing now", "Сейчас играет")}</p>
+                <p className="font-medium text-sm text-zinc-800 dark:text-zinc-200">
+                  {playingAnchor.name}
+                </p>
+                <p className="text-xs text-purple-600 dark:text-purple-400 font-medium">
+                  {t("Playing now", "Сейчас играет")}
+                </p>
               </div>
             </div>
-            <button 
+            <button
               onClick={handleStop}
-              className="p-2 bg-white dark:bg-slate-800 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors border border-slate-200 dark:border-slate-700"
+              className="p-2 bg-white dark:bg-zinc-800 rounded-xl hover:bg-zinc-50 dark:hover:bg-zinc-700 transition-colors border border-zinc-200 dark:border-zinc-700"
             >
-              <Square className="w-4 h-4 text-slate-700 dark:text-slate-300" />
+              <Square className="w-4 h-4 text-zinc-700 dark:text-zinc-300" />
             </button>
           </div>
         </div>
       )}
 
-      <div className="flex border-b border-slate-200 dark:border-slate-800 mt-6">
+      <div className="flex border-b border-zinc-200 dark:border-zinc-800 mt-6">
         {[
-          { id: 'library', icon: Library, label: t('Library', 'Библиотека') },
-          { id: 'my_anchors', icon: Sparkles, label: t('My Anchors', 'Мои якоря') },
-          { id: 'favorites', icon: Heart, label: t('Favorites', 'Избранное') }
-        ].map(tab => (
+          { id: "library", icon: Library, label: t("Library", "Библиотека") },
+          {
+            id: "my_anchors",
+            icon: Sparkles,
+            label: t("My Anchors", "Мои якоря"),
+          },
+          { id: "favorites", icon: Heart, label: t("Favorites", "Избранное") },
+        ].map((tab) => (
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
             className={`flex-1 flex items-center justify-center gap-2 py-3 text-sm font-medium border-b-2 transition-colors ${
               activeTab === tab.id
-                ? 'border-violet-500 text-violet-600 dark:text-violet-400'
-                : 'border-transparent text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200'
+                ? "border-purple-500 text-purple-600 dark:text-purple-400"
+                : "border-transparent text-zinc-500 hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-200"
             }`}
           >
             <tab.icon className="w-4 h-4" />
@@ -145,14 +156,14 @@ export const AudioAnchorTab: React.FC = () => {
       </div>
 
       <div className="mt-4">
-        {activeTab === 'library' && (
+        {activeTab === "library" && (
           <SoundLibrary
             playingSoundId={playingAnchor?.soundId || null}
             onPlay={(soundId, volume) => {
               const anchor: AudioAnchor = {
                 id: `builtin_${soundId}`,
                 name: soundId,
-                type: 'soundscape',
+                type: "soundscape",
                 createdAt: Date.now(),
                 useCount: 0,
                 isFavorite: false,
@@ -167,7 +178,7 @@ export const AudioAnchorTab: React.FC = () => {
           />
         )}
 
-        {activeTab === 'my_anchors' && (
+        {activeTab === "my_anchors" && (
           <MyAnchors
             anchors={anchors}
             playingAnchorId={playingAnchor?.id || null}
@@ -179,19 +190,24 @@ export const AudioAnchorTab: React.FC = () => {
           />
         )}
 
-        {activeTab === 'favorites' && (
+        {activeTab === "favorites" && (
           <div className="space-y-3">
             {favorites?.length === 0 ? (
-              <div className="text-center py-10 bg-slate-50 dark:bg-slate-900 border border-dashed border-slate-200 dark:border-slate-800 rounded-2xl">
+              <div className="text-center py-10 bg-zinc-50 dark:bg-zinc-900 border border-dashed border-zinc-200 dark:border-zinc-800 rounded-2xl">
                 <div className="text-4xl mb-3">💜</div>
-                <p className="text-slate-700 dark:text-slate-300 font-medium">{t("No favorite anchors", "Нет избранных якорей")}</p>
-                <p className="text-xs text-slate-500 mt-1">
-                  {t("Tap the heart icon to add favorites", "Нажми на сердечко, чтобы добавить в избранное")}
+                <p className="text-zinc-700 dark:text-zinc-300 font-medium">
+                  {t("No favorite anchors", "Нет избранных якорей")}
+                </p>
+                <p className="text-xs text-zinc-500 mt-1">
+                  {t(
+                    "Tap the heart icon to add favorites",
+                    "Нажми на сердечко, чтобы добавить в избранное",
+                  )}
                 </p>
               </div>
             ) : (
               <div className="space-y-3">
-                {favorites?.map(anchor => (
+                {favorites?.map((anchor) => (
                   <AnchorPlayer
                     key={anchor.id}
                     anchor={anchor}
@@ -222,7 +238,7 @@ export const AudioAnchorTab: React.FC = () => {
             const anchor: AudioAnchor = {
               id: `binaural_${preset.id}`,
               name: preset.nameRu,
-              type: 'binaural_beats',
+              type: "binaural_beats",
               createdAt: Date.now(),
               useCount: 0,
               isFavorite: false,

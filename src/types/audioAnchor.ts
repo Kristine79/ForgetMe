@@ -1,29 +1,22 @@
 export type AnchorType =
-  | 'voice_affirmation'
-  | 'soundscape'
-  | 'binaural_beats'
-  | 'mixed';
+  "voice_affirmation" | "soundscape" | "binaural_beats" | "mixed";
 
 export type SoundCategory =
-  | 'nature'
-  | 'water'
-  | 'ambient'
-  | 'body'
-  | 'white_noise';
+  "nature" | "water" | "ambient" | "body" | "white_noise";
 
 export type SoundType =
-  | 'rain_light'
-  | 'rain_heavy'
-  | 'ocean_waves'
-  | 'forest'
-  | 'campfire'
-  | 'wind_chimes'
-  | 'tibetan_bowl'
-  | 'heartbeat'
-  | 'deep_breathing'
-  | 'white_noise'
-  | 'pink_noise'
-  | 'brown_noise';
+  | "rain_light"
+  | "rain_heavy"
+  | "ocean_waves"
+  | "forest"
+  | "campfire"
+  | "wind_chimes"
+  | "tibetan_bowl"
+  | "heartbeat"
+  | "deep_breathing"
+  | "white_noise"
+  | "pink_noise"
+  | "brown_noise";
 
 export interface BuiltInSound {
   id: SoundType;
@@ -47,16 +40,16 @@ export interface AudioAnchor {
   lastUsedAt?: number;
   useCount: number;
   isFavorite: boolean;
-  
+
   voiceBlob?: Blob;
   voiceTranscript?: string;
-  
+
   soundId?: SoundType;
-  
+
   binauralPreset?: BinauralPreset;
-  
+
   mixLayers?: MixLayer[];
-  
+
   volume: number;
   fadeInDuration: number;
   autoPlayOnUrge: boolean;
@@ -73,11 +66,7 @@ export interface BinauralPreset {
   color: string;
 }
 
-export type BrainwaveState =
-  | 'delta'
-  | 'theta'
-  | 'alpha'
-  | 'beta';
+export type BrainwaveState = "delta" | "theta" | "alpha" | "beta";
 
 export interface MixLayer {
   soundId: SoundType;

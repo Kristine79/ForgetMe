@@ -1,17 +1,17 @@
 // Категории карт
 export type CardCategory =
-  | 'acute_urge'
-  | 'morning'
-  | 'insomnia'
-  | 'anger'
-  | 'sadness'
-  | 'loneliness'
-  | 'self_worth'
-  | 'future_fear'
-  | 'nostalgia'
-  | 'gratitude'
-  | 'strength'
-  | 'custom';
+  | "acute_urge"
+  | "morning"
+  | "insomnia"
+  | "anger"
+  | "sadness"
+  | "loneliness"
+  | "self_worth"
+  | "future_fear"
+  | "nostalgia"
+  | "gratitude"
+  | "strength"
+  | "custom";
 
 // Информация о категории
 export interface CategoryInfo {
@@ -19,17 +19,17 @@ export interface CategoryInfo {
   nameRu: string;
   emoji: string;
   description: string;
-  gradient: string;        // градиент для фона карты
-  icon: string;            // lucide-иконка
+  gradient: string; // градиент для фона карты
+  icon: string; // lucide-иконка
 }
 
 // Тип контента карты
 export type CardContentType =
-  | 'reframe'       // Мысль → Переосмысление
-  | 'exercise'      // Ситуация → Инструкция
-  | 'question'      // Вопрос → Мой ответ
-  | 'mantra'        // Мантра → Повторение
-  | 'quote';        // Цитата → Как это про меня
+  | "reframe" // Мысль → Переосмысление
+  | "exercise" // Ситуация → Инструкция
+  | "question" // Вопрос → Мой ответ
+  | "mantra" // Мантра → Повторение
+  | "quote"; // Цитата → Как это про меня
 
 // Две стороны карты
 export interface CardFace {
@@ -45,11 +45,11 @@ export interface BuiltInCard {
   contentType: CardContentType;
   difficulty: 1 | 2 | 3;
   tags: string[];
-  
+
   // Две стороны
-  front: CardFace;      // Проблема / Мысль / Вопрос
-  back: CardFace;       // Решение / Ответ / Действие
-  
+  front: CardFace; // Проблема / Мысль / Вопрос
+  back: CardFace; // Решение / Ответ / Действие
+
   author?: string;
 }
 
@@ -63,11 +63,11 @@ export interface CustomCard {
   reviewCount: number;
   isFavorite: boolean;
   effectiveness: number;
-  
+
   // Две стороны
   front: CardFace;
   back: CardFace;
-  
+
   notes?: string;
 }
 
@@ -80,8 +80,8 @@ export interface DeckState {
   cardOfTheDayId?: string;
   cards?: Card[];
   cardOfTheDay?: Card | null;
-  cardOfTheDayDate: string;  // YYYY-MM-DD
-  recentlyViewed: string[];  // ID карт
+  cardOfTheDayDate: string; // YYYY-MM-DD
+  recentlyViewed: string[]; // ID карт
   favoriteIds: string[];
   customCards?: CustomCard[];
   stats: DeckStats;
@@ -92,7 +92,7 @@ export interface DeckStats {
   totalCardsViewed: number;
   totalCardsCreated: number;
   mostViewedCategory: CardCategory | null;
-  streak: number;            // Дней подряд просмотра карты дня
+  streak: number; // Дней подряд просмотра карты дня
   lastViewDate: string;
 }
 

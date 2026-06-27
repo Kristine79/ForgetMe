@@ -1,10 +1,10 @@
 /**
  * @copyright Copyright (c) 2024 [Your Full Name]
- * @license No Contact Shield - Dual License (MIT Non-Commercial / Commercial)
+ * @license ForgetMe - Dual License (MIT Non-Commercial / Commercial)
  * @see https://github.com/[username]/no-contact-shield
  */
 
-import React, { useState } from 'react';
+import React, { useState } from "react";
 import {
   Play,
   Square,
@@ -17,27 +17,32 @@ import {
   Clock,
   ChevronDown,
   ChevronUp,
-} from 'lucide-react';
-import type { AudioAnchor } from '../../types/audioAnchor';
+} from "lucide-react";
+import type { AudioAnchor } from "../../types/audioAnchor";
 
 // Inline UI components
-const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  ({ className, ...props }, ref) => (
-    <div
-      ref={ref}
-      className={`rounded-xl border border-slate-200 bg-white text-slate-950 shadow dark:border-slate-800 dark:bg-slate-950 dark:text-slate-50 ${className || ''}`}
-      {...props}
-    />
-  )
-);
+const Card = React.forwardRef<
+  HTMLDivElement,
+  React.HTMLAttributes<HTMLDivElement>
+>(({ className, ...props }, ref) => (
+  <div
+    ref={ref}
+    className={`rounded-2xl border border-zinc-200 bg-white text-zinc-950 shadow dark:border-zinc-800 dark:bg-[#0f0f0f] dark:text-zinc-50 ${className || ""}`}
+    {...props}
+  />
+));
 Card.displayName = "Card";
 
 const Button = ({ children, variant, size, className, ...props }: any) => {
-  const base = "inline-flex items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50";
+  const base =
+    "inline-flex items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50";
   const variants: any = {
-    ghost: "hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200",
-    outline: "border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800",
-    default: "bg-slate-900 text-white hover:bg-slate-900/90 dark:bg-slate-50 dark:text-slate-900",
+    ghost:
+      "hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200",
+    outline:
+      "border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800",
+    default:
+      "bg-zinc-900 text-white hover:bg-zinc-900/90 dark:bg-zinc-50 dark:text-zinc-900",
   };
   const sizes: any = {
     sm: "h-9 px-3 text-xs",
@@ -45,7 +50,10 @@ const Button = ({ children, variant, size, className, ...props }: any) => {
     icon: "h-10 w-10",
   };
   return (
-    <button className={`${base} ${variants[variant || 'default']} ${sizes[size || 'default']} ${className || ''}`} {...props}>
+    <button
+      className={`${base} ${variants[variant || "default"]} ${sizes[size || "default"]} ${className || ""}`}
+      {...props}
+    >
       {children}
     </button>
   );
@@ -53,7 +61,10 @@ const Button = ({ children, variant, size, className, ...props }: any) => {
 
 const Badge = ({ children, variant, className, ...props }: any) => {
   return (
-    <div className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 ${className || ''}`} {...props}>
+    <div
+      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 ${className || ""}`}
+      {...props}
+    >
       {children}
     </div>
   );
@@ -70,11 +81,11 @@ const Slider = React.forwardRef<HTMLInputElement, any>(
         step={step}
         value={value?.[0] || 0}
         onChange={(e) => onValueChange?.([Number(e.target.value)])}
-        className={`w-full accent-violet-500 ${className || ''}`}
+        className={`w-full accent-purple-500 ${className || ""}`}
         {...props}
       />
     );
-  }
+  },
 );
 Slider.displayName = "Slider";
 
@@ -95,10 +106,10 @@ const TYPE_ICONS: Record<string, React.ReactNode> = {
 };
 
 const TYPE_LABELS: Record<string, string> = {
-  voice_affirmation: 'Голос',
-  soundscape: 'Звук',
-  binaural_beats: 'Ритмы',
-  mixed: 'Микс',
+  voice_affirmation: "Голос",
+  soundscape: "Звук",
+  binaural_beats: "Ритмы",
+  mixed: "Микс",
 };
 
 export const AnchorPlayer: React.FC<AnchorPlayerProps> = ({
@@ -120,28 +131,39 @@ export const AnchorPlayer: React.FC<AnchorPlayerProps> = ({
   };
 
   return (
-    <Card className={`p-3 transition-all ${
-      isPlaying ? 'ring-2 ring-violet-400 bg-violet-50/50 dark:bg-violet-950/20' : ''
-    }`}>
+    <Card
+      className={`p-3 transition-all ${
+        isPlaying
+          ? "ring-2 ring-purple-400 bg-purple-50/50 dark:bg-purple-950/20"
+          : ""
+      }`}
+    >
       <div className="flex items-center gap-3">
         {/* Кнопка Play */}
         <Button
-          variant={isPlaying ? 'default' : 'outline'}
+          variant={isPlaying ? "default" : "outline"}
           size="icon"
           className={`flex-shrink-0 w-10 h-10 rounded-full ${
-            isPlaying ? 'bg-violet-500 hover:bg-violet-600 animate-pulse' : ''
+            isPlaying ? "bg-purple-500 hover:bg-purple-600 animate-pulse" : ""
           }`}
           onClick={handlePlayStop}
         >
-          {isPlaying ? <Square className="w-4 h-4" /> : <Play className="w-4 h-4 ml-0.5" />}
+          {isPlaying ? (
+            <Square className="w-4 h-4" />
+          ) : (
+            <Play className="w-4 h-4 ml-0.5" />
+          )}
         </Button>
 
         {/* Информация */}
-        <div className="flex-1 min-w-0" onClick={() => setIsExpanded(!isExpanded)}>
+        <div
+          className="flex-1 min-w-0"
+          onClick={() => setIsExpanded(!isExpanded)}
+        >
           <div className="flex items-center gap-2">
             <h4 className="font-medium text-sm truncate">{anchor.name}</h4>
             {anchor.autoPlayOnUrge && (
-              <Badge className="bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300 text-[10px]">
+              <Badge className="bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 text-[10px]">
                 Авто
               </Badge>
             )}
@@ -154,7 +176,7 @@ export const AnchorPlayer: React.FC<AnchorPlayerProps> = ({
             {anchor.lastUsedAt && (
               <span className="text-[10px] text-gray-400">
                 <Clock className="w-3 h-3 inline mr-0.5" />
-                {new Date(anchor.lastUsedAt).toLocaleDateString('ru-RU')}
+                {new Date(anchor.lastUsedAt).toLocaleDateString("ru-RU")}
               </span>
             )}
           </div>
@@ -168,7 +190,9 @@ export const AnchorPlayer: React.FC<AnchorPlayerProps> = ({
             className="h-8 w-8 p-0"
             onClick={onFavorite}
           >
-            <Heart className={`w-4 h-4 ${anchor.isFavorite ? 'fill-red-500 text-red-500' : 'text-gray-400'}`} />
+            <Heart
+              className={`w-4 h-4 ${anchor.isFavorite ? "fill-red-500 text-red-500" : "text-gray-400"}`}
+            />
           </Button>
           <Button
             variant="ghost"
@@ -176,7 +200,11 @@ export const AnchorPlayer: React.FC<AnchorPlayerProps> = ({
             className="h-8 w-8 p-0"
             onClick={() => setIsExpanded(!isExpanded)}
           >
-            {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+            {isExpanded ? (
+              <ChevronUp className="w-4 h-4" />
+            ) : (
+              <ChevronDown className="w-4 h-4" />
+            )}
           </Button>
         </div>
       </div>

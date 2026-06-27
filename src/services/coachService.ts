@@ -1,7 +1,7 @@
-import { getCoachPrompt, buildCoachContext } from '../prompts/coachPrompts';
-import type { CoachMessage, CoachContext } from '../types/coach';
+import { getCoachPrompt, buildCoachContext } from "../prompts/coachPrompts";
+import type { CoachMessage, CoachContext } from "../types/coach";
 
-const COACH_API_ENDPOINT = '/api/coach';
+const COACH_API_ENDPOINT = "/api/coach";
 
 const OFFLINE_RESPONSES_RU = [
   "Похоже, я сейчас без связи. Но знаешь, это хороший момент — давай просто подышим вместе. Квадратное дыхание: вдох 4 секунды, задержка 4, выдох 4, задержка 4. Попробуешь?",
@@ -19,36 +19,48 @@ export const sendCoachMessage = async (
   userMessage: string,
   conversationHistory: CoachMessage[],
   userContext: CoachContext,
-  locale: string = 'ru'
+  locale: string = "ru",
 ): Promise<string> => {
   try {
-    const systemPrompt = getCoachPrompt(locale) + '\n' + buildCoachContext(userContext);
-    
+    const systemPrompt =
+      getCoachPrompt(locale) + "\n" + buildCoachContext(userContext);
+
     // Формируем историю для Gemini
     const messages = [
-      { role: 'user', parts: [{ text: systemPrompt }] },
-      { role: 'model', parts: [{ text: locale === 'ru' ? 'Поняла. Я готов помогать.' : 'Understood. I am ready to help.' }] },
-      ...conversationHistory.map(msg => ({
-        role: msg.sender === 'user' ? 'user' : 'model',
+      { role: "user", parts: [{ text: systemPrompt }] },
+      {
+        role: "model",
+        parts: [
+          {
+            text:
+              locale === "ru"
+                ? "Поняла. Я готов помогать."
+                : "Understood. I am ready to help.",
+          },
+        ],
+      },
+      ...conversationHistory.map((msg) => ({
+        role: msg.sender === "user" ? "user" : "model",
         parts: [{ text: msg.text }],
       })),
-      { role: 'user', parts: [{ text: userMessage }] },
+      { role: "user", parts: [{ text: userMessage }] },
     ];
 
     const response = await fetch(COACH_API_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ messages, locale }),
     });
 
-    if (!response.ok) throw new Error('API error');
-    
+    if (!response.ok) throw new Error("API error");
+
     const data = await response.json();
     return data.reply;
   } catch (error) {
-    console.error('Coach API error:', error);
+    console.error("Coach API error:", error);
     // Fallback к оффлайн-ответам
-    const responses = locale === 'ru' ? OFFLINE_RESPONSES_RU : OFFLINE_RESPONSES_EN;
+    const responses =
+      locale === "ru" ? OFFLINE_RESPONSES_RU : OFFLINE_RESPONSES_EN;
     return responses[Math.floor(Math.random() * responses.length)];
   }
 };

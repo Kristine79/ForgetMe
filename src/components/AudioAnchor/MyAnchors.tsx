@@ -1,21 +1,32 @@
 /**
  * @copyright Copyright (c) 2024 [Your Full Name]
- * @license No Contact Shield - Dual License (MIT Non-Commercial / Commercial)
+ * @license ForgetMe - Dual License (MIT Non-Commercial / Commercial)
  * @see https://github.com/[username]/no-contact-shield
  */
 
-import React from 'react';
-import { Plus, Mic, Music } from 'lucide-react';
-import { AnchorPlayer } from './AnchorPlayer';
-import type { AudioAnchor } from '../../types/audioAnchor';
+import React from "react";
+import { Plus, Mic, Music } from "lucide-react";
+import { AnchorPlayer } from "./AnchorPlayer";
+import type { AudioAnchor } from "../../types/audioAnchor";
 
 // Inline UI components
-const Button = ({ children, variant, size, className, disabled, ...props }: any) => {
-  const base = "inline-flex items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50";
+const Button = ({
+  children,
+  variant,
+  size,
+  className,
+  disabled,
+  ...props
+}: any) => {
+  const base =
+    "inline-flex items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50";
   const variants: any = {
-    ghost: "hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200",
-    outline: "border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800",
-    default: "bg-slate-900 text-white hover:bg-slate-900/90 dark:bg-slate-50 dark:text-slate-900",
+    ghost:
+      "hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200",
+    outline:
+      "border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800",
+    default:
+      "bg-zinc-900 text-white hover:bg-zinc-900/90 dark:bg-zinc-50 dark:text-zinc-900",
   };
   const sizes: any = {
     sm: "h-9 px-3 text-xs",
@@ -24,7 +35,11 @@ const Button = ({ children, variant, size, className, disabled, ...props }: any)
     icon: "h-10 w-10",
   };
   return (
-    <button disabled={disabled} className={`${base} ${variants[variant || 'default']} ${sizes[size || 'default']} ${className || ''}`} {...props}>
+    <button
+      disabled={disabled}
+      className={`${base} ${variants[variant || "default"]} ${sizes[size || "default"]} ${className || ""}`}
+      {...props}
+    >
       {children}
     </button>
   );
@@ -82,18 +97,28 @@ export const MyAnchors: React.FC<MyAnchorsProps> = ({
           Мои якоря ({anchors.length})
         </h3>
         <div className="flex gap-1">
-          <Button variant="ghost" size="sm" className="text-xs" onClick={onAddVoice}>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="text-xs"
+            onClick={onAddVoice}
+          >
             <Mic className="w-3 h-3 mr-1" />
             Голос
           </Button>
-          <Button variant="ghost" size="sm" className="text-xs" onClick={onAddSound}>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="text-xs"
+            onClick={onAddSound}
+          >
             <Music className="w-3 h-3 mr-1" />
             Звук
           </Button>
         </div>
       </div>
 
-      {anchors.map(anchor => (
+      {anchors.map((anchor) => (
         <AnchorPlayer
           key={anchor.id}
           anchor={anchor}

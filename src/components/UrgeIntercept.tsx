@@ -1,5 +1,17 @@
 import { useState, useEffect, useRef } from "react";
-import { Wind, Phone, FileText, Heart, Compass, CheckCircle2, RefreshCw, Volume2, VolumeX, ArrowLeft, Brain } from "lucide-react";
+import {
+  Wind,
+  Phone,
+  FileText,
+  Heart,
+  Compass,
+  CheckCircle2,
+  RefreshCw,
+  Volume2,
+  VolumeX,
+  ArrowLeft,
+  Brain,
+} from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { useTranslation } from "react-i18next";
 import { db } from "../utils/db";
@@ -24,14 +36,17 @@ export default function UrgeIntercept({ onBack }: UrgeInterceptProps) {
 
   // Breathing variables
   const [timeLeft, setTimeLeft] = useState<number>(90); // 90 seconds
-  const [breathPhase, setBreathPhase] = useState<"Inhale" | "Hold (Full)" | "Exhale" | "Hold (Empty)">("Inhale");
+  const [breathPhase, setBreathPhase] = useState<
+    "Inhale" | "Hold (Full)" | "Exhale" | "Hold (Empty)"
+  >("Inhale");
   const [breathCounter, setBreathCounter] = useState<number>(4);
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
   const audioContextRef = useRef<AudioContext | null>(null);
 
   // Completed log
   const [postIntensity, setPostIntensity] = useState<number>(3);
-  const [selectedAlternative, setSelectedAlternative] = useState<string>("Guided Breathing");
+  const [selectedAlternative, setSelectedAlternative] =
+    useState<string>("Guided Breathing");
   const [notes, setNotes] = useState<string>("");
   const [showCoach, setShowCoach] = useState<boolean>(false);
 
@@ -123,7 +138,9 @@ export default function UrgeIntercept({ onBack }: UrgeInterceptProps) {
   const playGentleTone = () => {
     try {
       if (!audioContextRef.current) {
-        audioContextRef.current = new (window.AudioContext || (window as any).webkitAudioContext)();
+        audioContextRef.current = new (
+          window.AudioContext || (window as any).webkitAudioContext
+        )();
       }
       const ctx = audioContextRef.current;
       if (ctx.state === "suspended") {
@@ -131,17 +148,17 @@ export default function UrgeIntercept({ onBack }: UrgeInterceptProps) {
       }
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
-      
+
       osc.connect(gain);
       gain.connect(ctx.destination);
 
       osc.type = "triangle";
       // Gentle soft frequency (Solfeggio 528Hz - Transformation & Peace)
       osc.frequency.setValueAtTime(528, ctx.currentTime);
-      
+
       gain.gain.setValueAtTime(0.08, ctx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.2);
-      
+
       osc.start();
       osc.stop(ctx.currentTime + 1.3);
     } catch (e) {
@@ -165,12 +182,21 @@ export default function UrgeIntercept({ onBack }: UrgeInterceptProps) {
       trigger: trigger === "other" ? customTrigger : trigger,
       emotion,
       whatHelped: selectedAlternative,
-      notes: notes || t("Sat through urge. Intensity went from {{intensity}}/10 to {{postIntensity}}/10.", { intensity, postIntensity, defaultValue: `Sat through urge. Intensity went from ${intensity}/10 to ${postIntensity}/10.` }),
+      notes:
+        notes ||
+        t(
+          "Sat through urge. Intensity went from {{intensity}}/10 to {{postIntensity}}/10.",
+          {
+            intensity,
+            postIntensity,
+            defaultValue: `Sat through urge. Intensity went from ${intensity}/10 to ${postIntensity}/10.`,
+          },
+        ),
     });
-    
+
     // Trigger Garden progress
     const gardenState = db.getGardenState();
-    const result = processGardenAction('urge_surfed', gardenState);
+    const result = processGardenAction("urge_surfed", gardenState);
     db.updateGardenState(result);
 
     onBack();
@@ -193,45 +219,80 @@ export default function UrgeIntercept({ onBack }: UrgeInterceptProps) {
   const getPhaseDescription = () => {
     switch (breathPhase) {
       case "Inhale":
-        return t("Breathe in slowly through your nose...", "Breathe in slowly through your nose...");
+        return t(
+          "Breathe in slowly through your nose...",
+          "Breathe in slowly through your nose...",
+        );
       case "Hold (Full)":
-        return t("Hold your lungs full and feel calm...", "Hold your lungs full and feel calm...");
+        return t(
+          "Hold your lungs full and feel calm...",
+          "Hold your lungs full and feel calm...",
+        );
       case "Exhale":
-        return t("Let the breath go through your mouth...", "Let the breath go through your mouth...");
+        return t(
+          "Let the breath go through your mouth...",
+          "Let the breath go through your mouth...",
+        );
       case "Hold (Empty)":
-        return t("Rest in the empty quiet space...", "Rest in the empty quiet space...");
+        return t(
+          "Rest in the empty quiet space...",
+          "Rest in the empty quiet space...",
+        );
     }
   };
 
   return (
-    <div className="max-w-xl mx-auto bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl p-6 text-white overflow-hidden relative" id="urge-intercept-container">
+    <div
+      className="max-w-xl mx-auto bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none shadow-2xl p-6 text-white overflow-hidden relative"
+      id="urge-intercept-container"
+    >
       {/* Absolute top decoration */}
-      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 via-sky-400 to-indigo-500" />
+      <div className="absolute top-0 left-0 right-0 h-1 bg-purple-500/10   " />
 
       {/* STEP 1: INTRO TRIGGER CAPTURE */}
       {step === "intro" && (
-        <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3 }}
+        >
           <div className="flex items-center justify-between mb-6">
-            <button onClick={onBack} className="text-slate-400 hover:text-white flex items-center text-sm gap-1 cursor-pointer">
+            <button
+              onClick={onBack}
+              className="text-zinc-400 hover:text-white flex items-center text-sm gap-1 cursor-pointer"
+            >
               <ArrowLeft className="w-4 h-4" /> {t("Cancel", "Cancel")}
             </button>
-            <span className="bg-blue-500/10 text-blue-400 border border-blue-500/20 px-3 py-1 rounded-full text-xs font-semibold flex items-center gap-1">
-              <Compass className="w-3.5 h-3.5 animate-spin-slow" /> {t("Boundary Intercept", "Boundary Intercept")}
+            <span className="bg-purple-500/10 text-purple-400 border border-purple-500/20 px-3 py-1 rounded-full text-xs font-semibold flex items-center gap-1">
+              <Compass className="w-3.5 h-3.5 animate-spin-slow" />{" "}
+              {t("Boundary Intercept", "Boundary Intercept")}
             </span>
           </div>
 
           <div className="text-center mb-6">
-            <h1 className="text-2xl font-bold tracking-tight">{t("Pause, take a breath.", "Pause, take a breath.")}</h1>
-            <p className="text-slate-400 text-sm mt-1">
-              {t("Your brain wants a quick hit of checking their profile. Let's add 90 seconds of awareness first.", "Your brain wants a quick hit of checking their profile. Let's add 90 seconds of awareness first.")}
+            <h1 className="text-2xl font-bold tracking-tight">
+              {t("Pause, take a breath.", "Pause, take a breath.")}
+            </h1>
+            <p className="text-zinc-400 text-sm mt-1">
+              {t(
+                "Your brain wants a quick hit of checking their profile. Let's add 90 seconds of awareness first.",
+                "Your brain wants a quick hit of checking their profile. Let's add 90 seconds of awareness first.",
+              )}
             </p>
           </div>
 
           {/* Intensity Slider */}
-          <div className="bg-slate-800/50 rounded-xl p-4 border border-slate-700/30 mb-5">
-            <label className="text-sm font-medium text-slate-300 flex justify-between">
-              <span>{t("How strong is the urge right now?", "How strong is the urge right now?")}</span>
-              <span className="text-blue-400 font-bold text-lg">{intensity}/10</span>
+          <div className="bg-zinc-800/50 rounded-2xl p-4 border border-zinc-700/30 mb-5">
+            <label className="text-sm font-medium text-zinc-300 flex justify-between">
+              <span>
+                {t(
+                  "How strong is the urge right now?",
+                  "How strong is the urge right now?",
+                )}
+              </span>
+              <span className="text-purple-400 font-bold text-lg">
+                {intensity}/10
+              </span>
             </label>
             <input
               type="range"
@@ -239,9 +300,9 @@ export default function UrgeIntercept({ onBack }: UrgeInterceptProps) {
               max="10"
               value={intensity}
               onChange={(e) => setIntensity(Number(e.target.value))}
-              className="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer mt-3 accent-blue-400"
+              className="w-full h-2 bg-zinc-700 rounded-xl appearance-none cursor-pointer mt-3 accent-purple-400"
             />
-            <div className="flex justify-between text-xs text-slate-500 mt-1">
+            <div className="flex justify-between text-xs text-zinc-500 mt-1">
               <span>{t("Slight pinch", "Slight pinch")}</span>
               <span>{t("Intense pain", "Intense pain")}</span>
             </div>
@@ -249,7 +310,9 @@ export default function UrgeIntercept({ onBack }: UrgeInterceptProps) {
 
           {/* Trigger Question */}
           <div className="mb-4">
-            <label className="block text-sm font-medium text-slate-300 mb-2">{t("What triggered this urge?", "What triggered this urge?")}</label>
+            <label className="block text-sm font-medium text-zinc-300 mb-2">
+              {t("What triggered this urge?", "What triggered this urge?")}
+            </label>
             <div className="grid grid-cols-2 gap-2 mb-2">
               {commonTriggers.map((tItem) => (
                 <button
@@ -259,10 +322,10 @@ export default function UrgeIntercept({ onBack }: UrgeInterceptProps) {
                     setTrigger(tItem);
                     setCustomTrigger("");
                   }}
-                  className={`text-left text-xs p-2.5 rounded-lg border transition-all ${
+                  className={`text-left text-xs p-2.5 rounded-xl border transition-all ${
                     trigger === tItem
-                      ? "border-blue-500 bg-blue-500/10 text-white font-medium"
-                      : "border-slate-800 bg-slate-800/40 text-slate-300 hover:bg-slate-800"
+                      ? "border-purple-500 bg-purple-500/10 text-white font-medium"
+                      : "border-zinc-800 bg-zinc-800/40 text-zinc-300 hover:bg-zinc-800"
                   }`}
                 >
                   {tItem}
@@ -271,10 +334,10 @@ export default function UrgeIntercept({ onBack }: UrgeInterceptProps) {
               <button
                 type="button"
                 onClick={() => setTrigger("other")}
-                className={`text-left text-xs p-2.5 rounded-lg border transition-all ${
+                className={`text-left text-xs p-2.5 rounded-xl border transition-all ${
                   trigger === "other"
-                    ? "border-blue-500 bg-blue-500/10 text-white font-medium"
-                    : "border-slate-800 bg-slate-800/40 text-slate-300 hover:bg-slate-800"
+                    ? "border-purple-500 bg-purple-500/10 text-white font-medium"
+                    : "border-zinc-800 bg-zinc-800/40 text-zinc-300 hover:bg-zinc-800"
                 }`}
               >
                 {t("Something else...", "Something else...")}
@@ -286,14 +349,19 @@ export default function UrgeIntercept({ onBack }: UrgeInterceptProps) {
                 placeholder={t("Type your trigger...", "Type your trigger...")}
                 value={customTrigger}
                 onChange={(e) => setCustomTrigger(e.target.value)}
-                className="w-full mt-2 px-3 py-2 bg-slate-800 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-blue-500"
+                className="w-full mt-2 px-3 py-2 bg-zinc-800 border border-zinc-700 rounded-xl text-sm text-white focus:outline-none focus:border-purple-500"
               />
             )}
           </div>
 
           {/* Emotion selection */}
           <div className="mb-6">
-            <label className="block text-sm font-medium text-slate-300 mb-2">{t("What emotion is driving this?", "What emotion is driving this?")}</label>
+            <label className="block text-sm font-medium text-zinc-300 mb-2">
+              {t(
+                "What emotion is driving this?",
+                "What emotion is driving this?",
+              )}
+            </label>
             <div className="flex flex-wrap gap-1.5">
               {commonEmotions.map((e) => (
                 <button
@@ -302,8 +370,8 @@ export default function UrgeIntercept({ onBack }: UrgeInterceptProps) {
                   onClick={() => setEmotion(e)}
                   className={`px-3 py-1.5 rounded-full text-xs border transition-all ${
                     emotion === e
-                      ? "border-indigo-400 bg-indigo-500/10 text-white font-medium"
-                      : "border-slate-800 bg-slate-800/30 text-slate-400 hover:bg-slate-800/60"
+                      ? "border-purple-400 bg-purple-500/10 text-white font-medium"
+                      : "border-zinc-800 bg-zinc-800/30 text-zinc-400 hover:bg-zinc-800/60"
                   }`}
                 >
                   {e}
@@ -315,15 +383,16 @@ export default function UrgeIntercept({ onBack }: UrgeInterceptProps) {
           <div className="flex gap-3">
             <button
               onClick={() => setStep("alternatives")}
-              className="flex-1 py-3 bg-slate-800 hover:bg-slate-700 rounded-xl font-medium text-sm border border-slate-700/60 transition-colors cursor-pointer"
+              className="flex-1 py-3 bg-zinc-800 hover:bg-zinc-700 rounded-2xl font-medium text-sm border border-zinc-700/60 transition-colors cursor-pointer"
             >
               {t("Skip to Alternatives", "Skip to Alternatives")}
             </button>
             <button
               onClick={handleStartBreathing}
-              className="flex-1 py-3 bg-blue-500 hover:bg-blue-600 active:bg-blue-700 rounded-xl font-medium text-sm shadow-lg shadow-blue-500/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="flex-1 py-3 bg-purple-500 hover:bg-purple-600 active:bg-purple-700 rounded-2xl font-medium text-sm shadow-lg shadow-purple-500/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
-              <Wind className="w-4 h-4 animate-pulse" /> {t("Start Guided Breath", "Start Guided Breath")}
+              <Wind className="w-4 h-4 animate-pulse" />{" "}
+              {t("Start Guided Breath", "Start Guided Breath")}
             </button>
           </div>
         </motion.div>
@@ -331,42 +400,57 @@ export default function UrgeIntercept({ onBack }: UrgeInterceptProps) {
 
       {/* STEP 2: GUIDED BREATHING TIMER SCREEN */}
       {step === "breathing" && (
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex flex-col items-center py-4">
-          <div className="w-full flex justify-between items-center text-slate-400 mb-8">
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="flex flex-col items-center py-4"
+        >
+          <div className="w-full flex justify-between items-center text-zinc-400 mb-8">
             <button
               onClick={() => setStep("intro")}
-              className="text-slate-400 hover:text-white flex items-center text-xs gap-1 cursor-pointer"
+              className="text-zinc-400 hover:text-white flex items-center text-xs gap-1 cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5" /> {t("Back", "Back")}
             </button>
-            <span className="text-xs font-mono bg-slate-800 px-2.5 py-1 rounded-full text-slate-300 flex items-center gap-1.5 border border-slate-700/40">
+            <span className="text-xs font-mono bg-zinc-800 px-2.5 py-1 rounded-full text-zinc-300 flex items-center gap-1.5 border border-zinc-700/40">
               <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-purple-500"></span>
               </span>
-              {t("Intercept Timer: {{timeLeft}}s", { timeLeft, defaultValue: `Intercept Timer: ${timeLeft}s` })}
+              {t("Intercept Timer: {{timeLeft}}s", {
+                timeLeft,
+                defaultValue: `Intercept Timer: ${timeLeft}s`,
+              })}
             </span>
             <button
               onClick={() => setSoundEnabled(!soundEnabled)}
-              className="p-1.5 bg-slate-800 hover:bg-slate-700 rounded-lg text-slate-300 cursor-pointer"
+              className="p-1.5 bg-zinc-800 hover:bg-zinc-700 rounded-xl text-zinc-300 cursor-pointer"
               title={soundEnabled ? "Mute bell" : "Enable bell"}
             >
-              {soundEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
+              {soundEnabled ? (
+                <Volume2 className="w-4 h-4" />
+              ) : (
+                <VolumeX className="w-4 h-4" />
+              )}
             </button>
           </div>
 
           {/* Box Breathing Circle Graphic */}
           <div className="relative w-72 h-72 flex items-center justify-center my-6">
             {/* Pulsing Outer Rings */}
-            <div className="absolute inset-0 border border-blue-500/5 rounded-full animate-ping" />
-            <div className="absolute w-64 h-64 border border-blue-500/10 rounded-full animate-pulse" />
+            <div className="absolute inset-0 border border-purple-500/5 rounded-full animate-ping" />
+            <div className="absolute w-64 h-64 border border-purple-500/10 rounded-full animate-pulse" />
 
             {/* Circular breathing core */}
             <motion.div
               animate={{
                 scale: getCircleScale(),
-                borderColor: breathPhase.startsWith("Hold") ? "rgba(99,102,241,0.6)" : "rgba(59,130,246,0.6)",
-                backgroundColor: breathPhase.startsWith("Hold") ? "rgba(99,102,241,0.06)" : "rgba(59,130,246,0.06)",
+                borderColor: breathPhase.startsWith("Hold")
+                  ? "rgba(99,102,241,0.6)"
+                  : "rgba(59,130,246,0.6)",
+                backgroundColor: breathPhase.startsWith("Hold")
+                  ? "rgba(99,102,241,0.06)"
+                  : "rgba(59,130,246,0.06)",
               }}
               transition={{
                 duration: 4,
@@ -379,26 +463,36 @@ export default function UrgeIntercept({ onBack }: UrgeInterceptProps) {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="text-lg font-bold tracking-wider text-blue-300"
+                className="text-xl font-bold tracking-tight tracking-wider text-purple-300"
               >
                 {breathPhase}
               </motion.div>
-              <div className="text-4xl font-black text-white font-mono mt-1">{breathCounter}s</div>
+              <div className="text-4xl font-black text-white font-mono mt-1">
+                {breathCounter}s
+              </div>
             </motion.div>
           </div>
 
           <div className="text-center max-w-sm mt-4 min-h-[60px]">
-            <p className="text-lg font-medium text-slate-200">{getPhaseDescription()}</p>
-            <p className="text-xs text-slate-500 mt-2">
-              {t("Sensing an urge is a wave that peaks. Just float on this wave for 90 seconds. You don't have to fight it.", "Sensing an urge is a wave that peaks. Just float on this wave for 90 seconds. You don't have to fight it.")}
+            <p className="text-lg font-medium text-zinc-200">
+              {getPhaseDescription()}
+            </p>
+            <p className="text-xs text-zinc-500 mt-2">
+              {t(
+                "Sensing an urge is a wave that peaks. Just float on this wave for 90 seconds. You don't have to fight it.",
+                "Sensing an urge is a wave that peaks. Just float on this wave for 90 seconds. You don't have to fight it.",
+              )}
             </p>
           </div>
 
           <button
             onClick={() => setStep("alternatives")}
-            className="mt-8 text-xs text-slate-400 hover:text-red-400 underline cursor-pointer"
+            className="mt-8 text-xs text-zinc-400 hover:text-red-400 underline cursor-pointer"
           >
-            {t("I can't breathe, let me choose alternatives instead", "I can't breathe, let me choose alternatives instead")}
+            {t(
+              "I can't breathe, let me choose alternatives instead",
+              "I can't breathe, let me choose alternatives instead",
+            )}
           </button>
         </motion.div>
       )}
@@ -409,33 +503,58 @@ export default function UrgeIntercept({ onBack }: UrgeInterceptProps) {
           <div className="flex items-center justify-between mb-6">
             <button
               onClick={() => setStep("intro")}
-              className="text-slate-400 hover:text-white flex items-center text-sm gap-1 cursor-pointer"
+              className="text-zinc-400 hover:text-white flex items-center text-sm gap-1 cursor-pointer"
             >
-              <ArrowLeft className="w-4 h-4" /> {t("Back to Intro", "Back to Intro")}
+              <ArrowLeft className="w-4 h-4" />{" "}
+              {t("Back to Intro", "Back to Intro")}
             </button>
-            <span className="text-xs font-semibold text-slate-400">{t("Choose an Alternative Action", "Choose an Alternative Action")}</span>
+            <span className="text-xs font-semibold text-zinc-400">
+              {t(
+                "Choose an Alternative Action",
+                "Choose an Alternative Action",
+              )}
+            </span>
           </div>
 
-          <h2 className="text-xl font-bold mb-1 text-center">{t("We don't block. We redirect.", "We don't block. We redirect.")}</h2>
-          <p className="text-xs text-slate-400 text-center mb-6">
-            {t("If you need contact or reassurance, let's fulfill it safely without harming your growth.", "If you need contact or reassurance, let's fulfill it safely without harming your growth.")}
+          <h2 className="text-xl font-bold mb-1 text-center">
+            {t("We don't block. We redirect.", "We don't block. We redirect.")}
+          </h2>
+          <p className="text-xs text-zinc-400 text-center mb-6">
+            {t(
+              "If you need contact or reassurance, let's fulfill it safely without harming your growth.",
+              "If you need contact or reassurance, let's fulfill it safely without harming your growth.",
+            )}
           </p>
 
           <div className="space-y-4 max-h-[380px] overflow-y-auto pr-2">
             {/* OPTION A: Support Circle */}
-            <div className="bg-slate-800/40 border border-slate-700/40 rounded-xl p-4">
-              <h3 className="text-sm font-semibold text-blue-400 flex items-center gap-1.5 mb-2">
-                <Phone className="w-4 h-4" /> {t("Reach Support Circle", "Reach Support Circle")} ({contacts.length}/3)
+            <div className="bg-zinc-800/40 border border-zinc-700/40 rounded-2xl p-4">
+              <h3 className="text-sm font-semibold text-purple-400 flex items-center gap-1.5 mb-2">
+                <Phone className="w-4 h-4" />{" "}
+                {t("Reach Support Circle", "Reach Support Circle")} (
+                {contacts.length}/3)
               </h3>
               {contacts.length === 0 ? (
-                <p className="text-xs text-slate-500">{t("No contacts saved in your local Support Circle yet. Configure this in the Support tab.", "No contacts saved in your local Support Circle yet. Configure this in the Support tab.")}</p>
+                <p className="text-xs text-zinc-500">
+                  {t(
+                    "No contacts saved in your local Support Circle yet. Configure this in the Support tab.",
+                    "No contacts saved in your local Support Circle yet. Configure this in the Support tab.",
+                  )}
+                </p>
               ) : (
                 <div className="grid grid-cols-1 gap-2 mt-2">
                   {contacts.map((c) => (
-                    <div key={c.id} className="flex justify-between items-center bg-slate-900/60 p-2.5 rounded-lg border border-slate-800 text-xs">
+                    <div
+                      key={c.id}
+                      className="flex justify-between items-center bg-zinc-900/60 p-2.5 rounded-xl border border-zinc-800 text-xs"
+                    >
                       <div>
-                        <p className="font-semibold text-slate-200">{t(c.name, c.name)}</p>
-                        <p className="text-[10px] text-slate-500">{t(c.relationship, c.relationship)} • {c.phone}</p>
+                        <p className="font-semibold text-zinc-200">
+                          {t(c.name, c.name)}
+                        </p>
+                        <p className="text-[10px] text-zinc-500">
+                          {t(c.relationship, c.relationship)} • {c.phone}
+                        </p>
                       </div>
                       <div className="flex gap-1.5">
                         <a
@@ -444,7 +563,7 @@ export default function UrgeIntercept({ onBack }: UrgeInterceptProps) {
                             setSelectedAlternative("Called Support Contact");
                             setStep("complete");
                           }}
-                          className="px-2.5 py-1.5 bg-green-500/10 hover:bg-green-500/20 border border-green-500/20 text-green-400 rounded-md font-semibold text-[11px]"
+                          className="px-2.5 py-1.5 bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/20 text-purple-400 rounded-md font-semibold text-[11px]"
                         >
                           {t("Call", "Call")}
                         </a>
@@ -454,7 +573,7 @@ export default function UrgeIntercept({ onBack }: UrgeInterceptProps) {
                             setSelectedAlternative("Texted Support Contact");
                             setStep("complete");
                           }}
-                          className="px-2.5 py-1.5 bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/20 text-blue-400 rounded-md font-semibold text-[11px]"
+                          className="px-2.5 py-1.5 bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/20 text-purple-400 rounded-md font-semibold text-[11px]"
                         >
                           {t("Text", "Text")}
                         </a>
@@ -466,17 +585,34 @@ export default function UrgeIntercept({ onBack }: UrgeInterceptProps) {
             </div>
 
             {/* OPTION B: Read Reality Cards */}
-            <div className="bg-slate-800/40 border border-slate-700/40 rounded-xl p-4">
-              <h3 className="text-sm font-semibold text-indigo-400 flex items-center gap-1.5 mb-2">
-                <Heart className="w-4 h-4" /> {t("Read Breakup Reality Checks", "Read Breakup Reality Checks")}
+            <div className="bg-zinc-800/40 border border-zinc-700/40 rounded-2xl p-4">
+              <h3 className="text-sm font-semibold text-purple-400 flex items-center gap-1.5 mb-2">
+                <Heart className="w-4 h-4" />{" "}
+                {t(
+                  "Read Breakup Reality Checks",
+                  "Read Breakup Reality Checks",
+                )}
               </h3>
-              <p className="text-xs text-slate-400 mb-3">{t("Disrupt your thinking traps by seeing what's actually true.", "Disrupt your thinking traps by seeing what's actually true.")}</p>
+              <p className="text-xs text-zinc-400 mb-3">
+                {t(
+                  "Disrupt your thinking traps by seeing what's actually true.",
+                  "Disrupt your thinking traps by seeing what's actually true.",
+                )}
+              </p>
               {realityChecks.length > 0 && (
-                <div className="border border-indigo-500/10 bg-indigo-500/5 p-3 rounded-lg text-xs">
-                  <p className="font-semibold text-red-400">{t("💭 Mind's Lie:", "💭 Mind's Lie:")}</p>
-                  <p className="text-slate-300 mt-1">"{realityChecks[0].cognitiveDistortion}"</p>
-                  <p className="font-semibold text-emerald-400 mt-2.5">{t("🛡️ Grounded Truth:", "🛡️ Grounded Truth:")}</p>
-                  <p className="text-slate-200 mt-1">{realityChecks[0].objectiveReality}</p>
+                <div className="border border-purple-500/10 bg-purple-500/5 p-3 rounded-xl text-xs">
+                  <p className="font-semibold text-red-400">
+                    {t("💭 Mind's Lie:", "💭 Mind's Lie:")}
+                  </p>
+                  <p className="text-zinc-300 mt-1">
+                    "{realityChecks[0].cognitiveDistortion}"
+                  </p>
+                  <p className="font-semibold text-purple-400 mt-2.5">
+                    {t("🛡️ Grounded Truth:", "🛡️ Grounded Truth:")}
+                  </p>
+                  <p className="text-zinc-200 mt-1">
+                    {realityChecks[0].objectiveReality}
+                  </p>
                 </div>
               )}
               <button
@@ -484,60 +620,95 @@ export default function UrgeIntercept({ onBack }: UrgeInterceptProps) {
                   setSelectedAlternative("Read Reality Checks");
                   setStep("complete");
                 }}
-                className="w-full mt-2.5 py-1.5 bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/20 rounded-lg text-indigo-300 font-semibold text-xs cursor-pointer"
+                className="w-full mt-2.5 py-1.5 bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/20 rounded-xl text-purple-300 font-semibold text-xs cursor-pointer"
               >
-                {t("Let me read all reality checks", "Let me read all reality checks")}
+                {t(
+                  "Let me read all reality checks",
+                  "Let me read all reality checks",
+                )}
               </button>
             </div>
 
             {/* OPTION C: Writing in Journal */}
-            <div className="bg-slate-800/40 border border-slate-700/40 rounded-xl p-4">
-              <h3 className="text-sm font-semibold text-emerald-400 flex items-center gap-1.5 mb-2">
-                <FileText className="w-4 h-4" /> {t("Pour into your Journal", "Pour into your Journal")}
+            <div className="bg-zinc-800/40 border border-zinc-700/40 rounded-2xl p-4">
+              <h3 className="text-sm font-semibold text-purple-400 flex items-center gap-1.5 mb-2">
+                <FileText className="w-4 h-4" />{" "}
+                {t("Pour into your Journal", "Pour into your Journal")}
               </h3>
-              <p className="text-xs text-slate-400 mb-3">{t("Write a raw letter to them that you will NEVER send. Keep your power.", "Write a raw letter to them that you will NEVER send. Keep your power.")}</p>
+              <p className="text-xs text-zinc-400 mb-3">
+                {t(
+                  "Write a raw letter to them that you will NEVER send. Keep your power.",
+                  "Write a raw letter to them that you will NEVER send. Keep your power.",
+                )}
+              </p>
               <button
                 onClick={() => {
                   setSelectedAlternative("Wrote in Journal");
                   setStep("complete");
                 }}
-                className="w-full py-2 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/20 rounded-lg text-emerald-300 font-semibold text-xs cursor-pointer"
+                className="w-full py-2 bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/20 rounded-xl text-purple-300 font-semibold text-xs cursor-pointer"
               >
-                {t("Start Logging Emotion & Diary", "Start Logging Emotion & Diary")}
+                {t(
+                  "Start Logging Emotion & Diary",
+                  "Start Logging Emotion & Diary",
+                )}
               </button>
             </div>
 
             {/* Other suggestions */}
-            <div className="bg-slate-800/20 rounded-xl p-3 border border-slate-800/40 text-xs space-y-2 text-slate-400">
-              <p className="font-medium text-slate-300">{t("Other gentle suggestions to break the loop:", "Other gentle suggestions to break the loop:")}</p>
+            <div className="bg-zinc-800/20 rounded-2xl p-3 border border-zinc-800/40 text-xs space-y-2 text-zinc-400">
+              <p className="font-medium text-zinc-300">
+                {t(
+                  "Other gentle suggestions to break the loop:",
+                  "Other gentle suggestions to break the loop:",
+                )}
+              </p>
               <ul className="list-disc pl-4 space-y-1">
-                <li>{t("Splash ice-cold water on your face. This activates the mammalian dive reflex to drop panic immediately.", "Splash ice-cold water on your face. This activates the mammalian dive reflex to drop panic immediately.")}</li>
-                <li>{t("Leave your phone in another room, set a physical timer, and do 10 pushups or write 3 things you see.", "Leave your phone in another room, set a physical timer, and do 10 pushups or write 3 things you see.")}</li>
-                <li>{t("Go for a fast 5-minute walk outside without looking at your screen. Focus on the sky.", "Go for a fast 5-minute walk outside without looking at your screen. Focus on the sky.")}</li>
+                <li>
+                  {t(
+                    "Splash ice-cold water on your face. This activates the mammalian dive reflex to drop panic immediately.",
+                    "Splash ice-cold water on your face. This activates the mammalian dive reflex to drop panic immediately.",
+                  )}
+                </li>
+                <li>
+                  {t(
+                    "Leave your phone in another room, set a physical timer, and do 10 pushups or write 3 things you see.",
+                    "Leave your phone in another room, set a physical timer, and do 10 pushups or write 3 things you see.",
+                  )}
+                </li>
+                <li>
+                  {t(
+                    "Go for a fast 5-minute walk outside without looking at your screen. Focus on the sky.",
+                    "Go for a fast 5-minute walk outside without looking at your screen. Focus on the sky.",
+                  )}
+                </li>
               </ul>
             </div>
 
             {/* AI Coach Section */}
-            <div className="mt-6 p-4 rounded-xl bg-purple-500/10 border border-purple-500/20">
+            <div className="mt-6 p-4 rounded-2xl bg-purple-500/10 border border-purple-500/20">
               <div className="flex items-center gap-3 mb-3">
-                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-purple-400 to-pink-500 flex items-center justify-center shadow-lg shadow-purple-500/20">
+                <div className="w-10 h-10 rounded-full bg-purple-500/10   flex items-center justify-center shadow-lg shadow-purple-500/20">
                   <Brain className="w-5 h-5 text-white" />
                 </div>
                 <div>
                   <h3 className="font-semibold text-purple-300">
-                    {t('AI Recovery Coach', 'AI Recovery Coach')}
+                    {t("AI Recovery Coach", "AI Recovery Coach")}
                   </h3>
                   <p className="text-xs text-purple-400 mt-0.5">
-                    {t('Talk it out. Get personalized CBT guidance right now.', 'Talk it out. Get personalized CBT guidance right now.')}
+                    {t(
+                      "Talk it out. Get personalized CBT guidance right now.",
+                      "Talk it out. Get personalized CBT guidance right now.",
+                    )}
                   </p>
                 </div>
               </div>
               <button
                 onClick={() => setShowCoach(true)}
-                className="w-full py-2 bg-purple-600 hover:bg-purple-500 border border-purple-400/50 rounded-lg text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                className="w-full py-2 bg-purple-600 hover:bg-purple-500 border border-purple-400/50 rounded-xl text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 <Brain className="w-4 h-4" />
-                {t('Talk to AI Coach', 'Talk to AI Coach')}
+                {t("Talk to AI Coach", "Talk to AI Coach")}
               </button>
             </div>
           </div>
@@ -545,16 +716,19 @@ export default function UrgeIntercept({ onBack }: UrgeInterceptProps) {
           <div className="mt-6 flex gap-3">
             <button
               onClick={onBack}
-              className="flex-1 py-2.5 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs font-semibold cursor-pointer"
+              className="flex-1 py-2.5 bg-zinc-800 hover:bg-zinc-700 rounded-xl text-xs font-semibold cursor-pointer"
             >
-              {t("I feeling stable, back to Shield", "I feeling stable, back to Shield")}
+              {t(
+                "I feeling stable, back to Shield",
+                "I feeling stable, back to Shield",
+              )}
             </button>
             <button
               onClick={() => {
                 setSelectedAlternative("Stood through urge");
                 setStep("complete");
               }}
-              className="flex-1 py-2.5 bg-blue-500 hover:bg-blue-600 rounded-lg text-xs font-semibold cursor-pointer"
+              className="flex-1 py-2.5 bg-purple-500 hover:bg-purple-600 rounded-xl text-xs font-semibold cursor-pointer"
             >
               {t("Urge Passed • Log Progress", "Urge Passed • Log Progress")}
             </button>
@@ -564,36 +738,53 @@ export default function UrgeIntercept({ onBack }: UrgeInterceptProps) {
 
       {/* STEP 4: URGE PASSED / SPIRAL DEFEATED CELEBRATION */}
       {step === "complete" && (
-        <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="text-center py-4">
-          <div className="bg-emerald-500/10 text-emerald-400 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 border border-emerald-500/20 shadow-[0_0_20px_rgba(16,185,129,0.1)]">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          className="text-center py-4"
+        >
+          <div className="bg-purple-500/10 text-purple-400 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 border border-purple-500/20 shadow-[0_0_20px_rgba(16,185,129,0.1)]">
             <CheckCircle2 className="w-10 h-10" />
           </div>
 
-          <h2 className="text-2xl font-bold tracking-tight text-emerald-300">{t("You defeated the spiral.", "You defeated the spiral.")}</h2>
-          <p className="text-slate-400 text-sm mt-1 max-w-sm mx-auto">
-            {t("You added space, withstood the urge, and did not relapse. That is emotional strength in action.", "You added space, withstood the urge, and did not relapse. That is emotional strength in action.")}
+          <h2 className="text-2xl font-bold tracking-tight text-purple-300">
+            {t("You defeated the spiral.", "You defeated the spiral.")}
+          </h2>
+          <p className="text-zinc-400 text-sm mt-1 max-w-sm mx-auto">
+            {t(
+              "You added space, withstood the urge, and did not relapse. That is emotional strength in action.",
+              "You added space, withstood the urge, and did not relapse. That is emotional strength in action.",
+            )}
           </p>
 
-          <div className="bg-slate-800/40 rounded-xl p-4 border border-slate-700/30 my-6 text-left max-w-sm mx-auto space-y-4">
+          <div className="bg-zinc-800/40 rounded-2xl p-4 border border-zinc-700/30 my-6 text-left max-w-sm mx-auto space-y-4">
             <div>
-              <span className="text-xs text-slate-500 block">{t("Dopamine Substitute Chosen", "Dopamine Substitute Chosen")}</span>
-              <span className="text-sm font-semibold text-blue-300 flex items-center gap-1.5 mt-0.5">
-                <Compass className="w-3.5 h-3.5 text-blue-400" /> {t(selectedAlternative, selectedAlternative)}
+              <span className="text-xs text-zinc-500 block">
+                {t("Dopamine Substitute Chosen", "Dopamine Substitute Chosen")}
+              </span>
+              <span className="text-sm font-semibold text-purple-300 flex items-center gap-1.5 mt-0.5">
+                <Compass className="w-3.5 h-3.5 text-purple-400" />{" "}
+                {t(selectedAlternative, selectedAlternative)}
               </span>
             </div>
 
             {/* Post-Urge intensity rating */}
             <div>
-              <label className="text-xs text-slate-500 block mb-1">{t("How strong is the urge now? (1-10)", "How strong is the urge now? (1-10)")}</label>
+              <label className="text-xs text-zinc-500 block mb-1">
+                {t(
+                  "How strong is the urge now? (1-10)",
+                  "How strong is the urge now? (1-10)",
+                )}
+              </label>
               <div className="flex gap-1.5">
                 {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((num) => (
                   <button
                     key={num}
                     onClick={() => setPostIntensity(num)}
-                    className={`flex-1 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                    className={`flex-1 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                       postIntensity === num
-                        ? "bg-emerald-500 text-white"
-                        : "bg-slate-800 text-slate-400 hover:bg-slate-700"
+                        ? "bg-purple-500 text-white"
+                        : "bg-zinc-800 text-zinc-400 hover:bg-zinc-700"
                     }`}
                   >
                     {num}
@@ -603,12 +794,20 @@ export default function UrgeIntercept({ onBack }: UrgeInterceptProps) {
             </div>
 
             <div>
-              <label className="text-xs text-slate-500 block mb-1">{t("Add details (e.g. what helped you most?)", "Add details (e.g. what helped you most?)")}</label>
+              <label className="text-xs text-zinc-500 block mb-1">
+                {t(
+                  "Add details (e.g. what helped you most?)",
+                  "Add details (e.g. what helped you most?)",
+                )}
+              </label>
               <textarea
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                placeholder={t("Write down any notes for your future self...", "Write down any notes for your future self...")}
-                className="w-full text-xs p-2.5 bg-slate-900 border border-slate-800 rounded-lg text-slate-200 focus:outline-none focus:border-emerald-500"
+                placeholder={t(
+                  "Write down any notes for your future self...",
+                  "Write down any notes for your future self...",
+                )}
+                className="w-full text-xs p-2.5 bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] border-none rounded-xl text-zinc-200 focus:outline-none focus:border-purple-500"
                 rows={3}
               />
             </div>
@@ -616,7 +815,7 @@ export default function UrgeIntercept({ onBack }: UrgeInterceptProps) {
 
           <button
             onClick={handleSaveUrgeLog}
-            className="w-full max-w-xs py-3 bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 rounded-xl font-semibold text-sm shadow-lg shadow-emerald-500/20 transition-colors cursor-pointer"
+            className="w-full max-w-xs py-3 bg-purple-500 hover:bg-purple-600 active:bg-purple-700 rounded-2xl font-semibold text-sm shadow-lg shadow-purple-500/20 transition-colors cursor-pointer"
           >
             {t("Save to my Offline Insights", "Save to my Offline Insights")}
           </button>
@@ -624,10 +823,7 @@ export default function UrgeIntercept({ onBack }: UrgeInterceptProps) {
       )}
 
       {/* Coach Dialog Modal */}
-      <CoachDialog
-        open={showCoach}
-        onClose={() => setShowCoach(false)}
-      />
+      <CoachDialog open={showCoach} onClose={() => setShowCoach(false)} />
     </div>
   );
 }
