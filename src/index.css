@@ -1,9 +1,62 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Alice&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap");
 @import "tailwindcss";
+ 
+:root {
+  --bg-primary: #0f0f0f;
+  --bg-secondary: #1a1a1a;
+  --bg-tertiary: #2a2a2a;
+  --accent-primary: #a855f7; /* purple-500 */
+  --accent-secondary: #7c3aed; /* violet-600 */
+  --accent-glow: rgba(168, 85, 247, 0.4);
+}
+ 
+.theme-forest {
+  --bg-primary: #0a1a10;
+  --bg-secondary: #14261a;
+  --bg-tertiary: #1e3326;
+  --accent-primary: #10b981; /* emerald-500 */
+  --accent-secondary: #059669; /* emerald-600 */
+  --accent-glow: rgba(16, 185, 129, 0.4);
+}
+ 
+.theme-sunset {
+  --bg-primary: #1a0a10;
+  --bg-secondary: #261016;
+  --bg-tertiary: #33161e;
+  --accent-primary: #f97316; /* orange-500 */
+  --accent-secondary: #ea580c; /* orange-600 */
+  --accent-glow: rgba(249, 115, 22, 0.4);
+}
+ 
+.theme-ocean {
+  --bg-primary: #0a111a;
+  --bg-secondary: #101a26;
+  --bg-tertiary: #162533;
+  --accent-primary: #0ea5e9; /* sky-500 */
+  --accent-secondary: #0284c7; /* sky-600 */
+  --accent-glow: rgba(14, 165, 233, 0.4);
+}
 
+.theme-lavender {
+  --bg-primary: #120a1a;
+  --bg-secondary: #1d1026;
+  --bg-tertiary: #281633;
+  --accent-primary: #8b5cf6; /* violet-500 */
+  --accent-secondary: #7c3aed; /* violet-600 */
+  --accent-glow: rgba(139, 92, 246, 0.4);
+}
+ 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Alice", serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-bg-app: var(--bg-primary);
+  --color-bg-card: var(--bg-secondary);
+  --color-bg-input: var(--bg-tertiary);
+  --color-brand: var(--accent-primary);
+  --color-brand-dark: var(--accent-secondary);
+  --color-brand-glow: var(--accent-glow);
 
   --animate-pulse: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
   --animate-fall: fall 5s linear infinite;

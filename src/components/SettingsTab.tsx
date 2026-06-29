@@ -16,6 +16,7 @@ import {
   HelpCircle,
   CheckCircle2,
   RefreshCw,
+  Palette,
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { db, subscribe } from "../utils/db";
@@ -24,6 +25,7 @@ import {
   ProtectionModeState,
   TriggerDomain,
   AntiRelapsePlan,
+  AppTheme,
 } from "../types";
 import { useTranslation } from "react-i18next";
 import { Globe } from "lucide-react";
@@ -38,6 +40,8 @@ export default function SettingsTab() {
   const [triggers, setTriggers] = useState<TriggerDomain[]>([]);
   const [newTrigName, setNewTrigName] = useState<string>("");
   const [newTrigUrl, setNewTrigUrl] = useState<string>("");
+
+  const [currentTheme, setCurrentTheme] = useState<AppTheme>(db.getTheme());
 
   // Protection mode states
   const [protection, setProtection] = useState<ProtectionModeState>({
@@ -84,12 +88,14 @@ export default function SettingsTab() {
     );
     const subPin = subscribe("pin", () => setPinSettings(db.getPinSettings()));
     const subPlan = subscribe("plans", () => setSavedPlans(db.getPlans()));
+    const subTheme = subscribe("theme", () => setCurrentTheme(db.getTheme()));
 
     return () => {
       subTrig();
       subProt();
       subPin();
       subPlan();
+      subTheme();
     };
   }, []);
 
@@ -302,11 +308,11 @@ export default function SettingsTab() {
       {/* LEFT PANEL: PROTECTION & TRIGGER DIRECTORY (lg:col-span-6) */}
       <div className="lg:col-span-6 space-y-8">
         {/* Language Selection */}
-        <div className="bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5 shadow-xl space-y-4">
+        <div className="bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5 shadow-xl space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Globe className="w-5 h-5 text-purple-400" />
-              <h2 className="text-lg font-bold text-zinc-200">
+              <Globe className="w-5 h-5 text-brand" />
+              <h2 className="text-lg font-display text-zinc-200 leading-[1.35]">
                 {t("Language Settings")}
               </h2>
             </div>
@@ -315,7 +321,7 @@ export default function SettingsTab() {
                 onClick={() => setLanguage("en")}
                 className={`px-3 py-1.5 rounded-md font-semibold transition-colors ${
                   language.startsWith("en")
-                    ? "bg-purple-500 text-white"
+                    ? "bg-brand text-white"
                     : "text-zinc-400 hover:text-white"
                 }`}
               >
@@ -325,7 +331,7 @@ export default function SettingsTab() {
                 onClick={() => setLanguage("ru")}
                 className={`px-3 py-1.5 rounded-md font-semibold transition-colors ${
                   language.startsWith("ru")
-                    ? "bg-purple-500 text-white"
+                    ? "bg-brand text-white"
                     : "text-zinc-400 hover:text-white"
                 }`}
               >
@@ -338,11 +344,55 @@ export default function SettingsTab() {
           </p>
         </div>
 
+        {/* Theme Selection */}
+        <div className="bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5 shadow-xl space-y-4">
+          <div className="flex items-center gap-2">
+            <Palette className="w-5 h-5 text-brand" />
+            <h2 className="text-lg font-display text-zinc-200 leading-[1.35]">
+              {t("Color Theme")}
+            </h2>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            {(
+              [
+                { id: "deep-ocean", name: t("Deep Ocean"), color: "bg-[#0a111a]" },
+                { id: "forest", name: t("Forest"), color: "bg-[#0a1a10]" },
+                { id: "sunset", name: t("Sunset"), color: "bg-[#1a0a10]" },
+                { id: "lavender", name: t("Lavender"), color: "bg-[#120a1a]" },
+              ] as const
+            ).map((theme) => (
+              <button
+                key={theme.id}
+                onClick={() => db.setTheme(theme.id)}
+                className={`group flex flex-col items-center gap-2 p-3 rounded-2xl border transition-all ${
+                  currentTheme === theme.id
+                    ? "bg-brand/10 border-brand"
+                    : "bg-zinc-800/50 border-zinc-700/50 hover:border-zinc-500"
+                }`}
+              >
+                <div
+                  className={`w-10 h-10 rounded-full border-2 border-white/10 ${theme.color} group-hover:scale-110 transition-transform`}
+                />
+                <span
+                  className={`text-[10px] font-bold uppercase tracking-wider ${
+                    currentTheme === theme.id ? "text-brand" : "text-zinc-500"
+                  }`}
+                >
+                  {theme.name}
+                </span>
+              </button>
+            ))}
+          </div>
+          <p className="text-xs text-zinc-500 leading-relaxed">
+            {t("Switch between different soothing UI color palettes designed for emotional recovery.")}
+          </p>
+        </div>
+
         {/* 1. Trigger Domain Freeze (Protection Mode) */}
-        <div className="bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5 shadow-xl relative overflow-hidden">
+        <div className="bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5 shadow-xl relative overflow-hidden">
           <div className="flex items-center gap-2 mb-3">
-            <Clock strokeWidth={1.5} className="w-5 h-5 text-purple-400" />
-            <h2 className="text-lg font-bold text-zinc-200">
+            <Clock strokeWidth={1.5} className="w-5 h-5 text-brand" />
+            <h2 className="text-lg font-display text-zinc-200 leading-[1.35]">
               {t("Trigger link Freeze Mode", "Trigger link Freeze Mode")}
             </h2>
           </div>
@@ -402,10 +452,10 @@ export default function SettingsTab() {
         </div>
 
         {/* 2. Trigger Directory Directory */}
-        <div className="bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5 shadow-xl">
+        <div className="bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5 shadow-xl">
           <div className="flex items-center gap-2 mb-3">
-            <ShieldAlert className="w-5 h-5 text-purple-400" />
-            <h2 className="text-lg font-bold text-zinc-200">
+            <ShieldAlert className="w-5 h-5 text-brand" />
+            <h2 className="text-lg font-display text-zinc-200 leading-[1.35]">
               {t("Saved ex-partner Trigger profiles")}
             </h2>
           </div>
@@ -478,11 +528,11 @@ export default function SettingsTab() {
         </div>
 
         {/* 3. System Restrictions step-by-step Wizard */}
-        <div className="bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5 shadow-xl">
+        <div className="bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5 shadow-xl">
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2">
-              <Smartphone className="w-5 h-5 text-purple-400" />
-              <h2 className="text-lg font-bold text-zinc-200">
+              <Smartphone className="w-5 h-5 text-brand" />
+              <h2 className="text-lg font-display text-zinc-200 leading-[1.35]">
                 {t("System restriction Guide")}
               </h2>
             </div>
@@ -491,7 +541,7 @@ export default function SettingsTab() {
                 onClick={() => setOsWizard("ios")}
                 className={`px-2 py-1 rounded-md font-semibold transition-colors ${
                   osWizard === "ios"
-                    ? "bg-purple-500 text-white"
+                    ? "bg-brand text-white"
                     : "text-zinc-400 hover:text-white"
                 }`}
               >
@@ -501,7 +551,7 @@ export default function SettingsTab() {
                 onClick={() => setOsWizard("android")}
                 className={`px-2 py-1 rounded-md font-semibold transition-colors ${
                   osWizard === "android"
-                    ? "bg-purple-500 text-white"
+                    ? "bg-brand text-white"
                     : "text-zinc-400 hover:text-white"
                 }`}
               >
@@ -649,10 +699,10 @@ export default function SettingsTab() {
       {/* RIGHT PANEL: ANTI-RELAPSE & PASSCODE/DATA (lg:col-span-6) */}
       <div className="lg:col-span-6 space-y-8">
         {/* 1. Offline Anti-Relapse Plan Generator */}
-        <div className="bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5 shadow-xl space-y-4">
+        <div className="bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5 shadow-xl space-y-4">
           <div className="flex items-center gap-2">
-            <FileText className="w-5 h-5 text-purple-400" />
-            <h2 className="text-lg font-bold text-zinc-200">
+            <FileText className="w-5 h-5 text-brand" />
+            <h2 className="text-lg font-display text-zinc-200 leading-[1.35]">
               {t("Anti-Relapse Strategy guide")}
             </h2>
           </div>
@@ -713,7 +763,7 @@ export default function SettingsTab() {
 
             <button
               type="submit"
-              className="w-full py-2 bg-purple-500 hover:bg-purple-600 rounded-2xl font-bold text-sm"
+              className="w-full py-2 bg-brand hover:bg-brand-dark rounded-2xl font-bold text-sm"
             >
               {t("Compile & Save Strategy Guidebook 📝")}
             </button>
@@ -753,7 +803,7 @@ export default function SettingsTab() {
                   </div>
 
                   <div>
-                    <span className="font-semibold text-purple-300 block mb-0.5">
+                    <span className="font-semibold text-brand block mb-0.5">
                       {t("🛡️ Emergency Steps:")}
                     </span>
                     <ul className="list-decimal pl-4 space-y-0.5 text-zinc-400">
@@ -771,9 +821,9 @@ export default function SettingsTab() {
 
                   {/* AI Enhancement Section */}
                   {plan.aiAdvice ? (
-                    <div className="bg-purple-500/5 border border-purple-500/10 p-3 rounded-xl text-purple-300 space-y-1">
+                    <div className="bg-brand/5 border border-brand/10 p-3 rounded-xl text-brand space-y-1">
                       <p className="font-bold flex items-center gap-1">
-                        <Sparkles strokeWidth={1.5} className="w-3.5 h-3.5 text-purple-400 animate-pulse" />{" "}
+                        <Sparkles strokeWidth={1.5} className="w-3.5 h-3.5 text-brand animate-pulse" />{" "}
                         {t("✨ Custom AI Advice Checklist:")}
                       </p>
                       <p className="text-[11px] leading-relaxed whitespace-pre-wrap">
@@ -784,7 +834,7 @@ export default function SettingsTab() {
                     <button
                       onClick={() => handleEnhanceWithAI(plan.id)}
                       disabled={aiGenerating}
-                      className="w-full py-1.5 bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/20 rounded-xl text-purple-300 font-semibold text-[11px] flex items-center justify-center gap-1 cursor-pointer disabled:opacity-50"
+                      className="w-full py-1.5 bg-brand/10 hover:bg-brand/20 border border-brand/20 rounded-xl text-brand font-semibold text-[11px] flex items-center justify-center gap-1 cursor-pointer disabled:opacity-50"
                     >
                       {aiGenerating ? (
                         <>
@@ -793,7 +843,7 @@ export default function SettingsTab() {
                         </>
                       ) : (
                         <>
-                          <Sparkles strokeWidth={1.5} className="w-3.5 h-3.5 text-purple-400" />{" "}
+                          <Sparkles strokeWidth={1.5} className="w-3.5 h-3.5 text-brand" />{" "}
                           Enhance steps with server AI Advice
                         </>
                       )}
@@ -809,11 +859,11 @@ export default function SettingsTab() {
         </div>
 
         {/* 2. Visual Passcode Locking Settings */}
-        <div className="bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5 shadow-xl space-y-4">
+        <div className="bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5 shadow-xl space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Lock strokeWidth={1.5} className="w-5 h-5 text-purple-400" />
-              <h2 className="text-lg font-bold text-zinc-200">
+              <Lock strokeWidth={1.5} className="w-5 h-5 text-brand" />
+              <h2 className="text-lg font-display text-zinc-200 leading-[1.35]">
                 {t("Local PIN Lock")}
               </h2>
             </div>
@@ -827,7 +877,7 @@ export default function SettingsTab() {
               className={`px-3 py-1.5 rounded-xl text-sm font-bold transition-all cursor-pointer ${
                 pinSettings.isEnabled
                   ? "bg-red-500/15 text-red-400 border border-red-500/25 hover:bg-red-500/25"
-                  : "bg-purple-500 text-white hover:bg-purple-500"
+                  : "bg-brand text-white hover:bg-brand"
               }`}
             >
               {pinSettings.isEnabled
@@ -851,7 +901,7 @@ export default function SettingsTab() {
                 onSubmit={handleSavePin}
                 className="p-4 bg-zinc-800/80 border border-zinc-800 rounded-2xl space-y-3"
               >
-                <h3 className="text-sm font-bold text-purple-300 uppercase tracking-widest">
+                <h3 className="text-sm font-bold text-brand uppercase tracking-widest">
                   {t("Set 4-Digit PIN")}
                 </h3>
 
@@ -903,7 +953,7 @@ export default function SettingsTab() {
                   </button>
                   <button
                     type="submit"
-                    className="px-3 py-1 bg-purple-500 hover:bg-purple-500 rounded text-sm font-bold"
+                    className="px-3 py-1 bg-brand hover:bg-brand-dark rounded text-sm font-bold"
                   >
                     {t("Save Passcode")}
                   </button>
@@ -914,10 +964,10 @@ export default function SettingsTab() {
         </div>
 
         {/* 3. Data Administration backups */}
-        <div className="bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5 shadow-xl space-y-4">
+        <div className="bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5 shadow-xl space-y-4">
           <div className="flex items-center gap-2">
-            <Database className="w-5 h-5 text-purple-400" />
-            <h2 className="text-lg font-bold text-zinc-200">
+            <Database className="w-5 h-5 text-brand" />
+            <h2 className="text-lg font-display text-zinc-200 leading-[1.35]">
               {t("Backup & Privacy Controls")}
             </h2>
           </div>
@@ -933,13 +983,13 @@ export default function SettingsTab() {
               onClick={handleExport}
               className="py-3 bg-zinc-800 hover:bg-zinc-700/80 border border-zinc-700/40 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
-              <Download strokeWidth={1.5} className="w-4 h-4 text-purple-400" />{" "}
+              <Download strokeWidth={1.5} className="w-4 h-4 text-brand" />{" "}
               {t("Export Backup (JSON)")}
             </button>
 
             {/* Import */}
             <label className="py-3 bg-zinc-800 hover:bg-zinc-700/80 border border-zinc-700/40 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer text-center relative">
-              <Upload strokeWidth={1.5} className="w-4 h-4 text-purple-400" />{" "}
+              <Upload strokeWidth={1.5} className="w-4 h-4 text-brand" />{" "}
               {t("Import Backup (JSON)")}
               <input
                 type="file"

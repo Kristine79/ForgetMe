@@ -175,7 +175,7 @@ export const processGardenAction = (
     milestone = {
       type: "level_up",
       title: `Сад уровня ${newLevel}! 🏆`,
-      message: `Твой сад процветает. Уровень ${newLevel} — это ${GARDEN_LEVEL_XP[newLevel - 1]} очков заботы о себе.`,
+      message: `Твой сад процветает. Уровень ${newLevel} — это ${GARDEN_LEVEL_XP[newLevel - 1]} собранных семян заботы о себе.`,
       celebration: "stars",
     };
   }

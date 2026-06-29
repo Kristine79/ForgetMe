@@ -30,11 +30,11 @@ export const CoachMessageComponent: React.FC<CoachMessageProps> = ({
         <div
           className={`px-4 py-3 rounded-2xl ${isCoach ? "bg-[#1a1a1a] text-zinc-300 shadow-sm border border-zinc-800 rounded-tl-sm" : "bg-purple-600 text-white rounded-tr-sm shadow-lg shadow-purple-500/10"}`}
         >
-          <p className="text-base whitespace-pre-wrap leading-relaxed">
+          <p className="text-base whitespace-pre-wrap leading-relaxed font-sans">
             {message.text}
           </p>
           <p
-            className={`text-[10px] mt-1 text-right ${isCoach ? "text-zinc-400" : "text-purple-200"}`}
+            className={`text-[10px] mt-1 text-right font-sans ${isCoach ? "text-zinc-400" : "text-purple-200"}`}
           >
             {new Date(message.timestamp).toLocaleTimeString([], {
               hour: "2-digit",

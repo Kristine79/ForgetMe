@@ -53,6 +53,7 @@ import { LetterReader } from "./components/FutureLetter/LetterReader";
 import { onAuthStateChanged, signInAnonymously } from "firebase/auth";
 import { auth } from "./lib/firebase";
 import { firebaseService } from "./services/firebaseService";
+import { Onboarding } from "./components/Onboarding";
 
 type TabType =
   | "home"
@@ -74,6 +75,14 @@ type TabType =
 export default function App() {
   const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState<TabType>("home");
+  const [showOnboarding, setShowOnboarding] = useState(false);
+
+  useEffect(() => {
+    const hasCompletedOnboarding = localStorage.getItem("onboarding_completed");
+    if (!hasCompletedOnboarding) {
+      setShowOnboarding(true);
+    }
+  }, []);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [pinSettings, setPinSettings] = useState<PinSettings>({
     isEnabled: false,
@@ -108,8 +117,15 @@ export default function App() {
       } else {
         try {
           await signInAnonymously(auth);
-        } catch (e) {
+        } catch (e: any) {
           console.error("Firebase auth failed", e);
+          if (e.code === "auth/admin-restricted-operation") {
+            console.warn(
+              "IMPORTANT: Anonymous Authentication is NOT enabled in your Firebase project. " +
+              "To fix this, go to the Firebase Console -> Authentication -> Sign-in method, " +
+              "and enable the 'Anonymous' provider. The leaderboard will not work until this is enabled."
+            );
+          }
         }
       }
     });
@@ -153,14 +169,34 @@ export default function App() {
       setProtection(db.getProtectionState()),
     );
 
+    const subTheme = subscribe("theme", (newTheme) => {
+      applyTheme(newTheme);
+    });
+
+    // Apply theme on initial load
+    applyTheme(db.getTheme());
+
     setIsInitializing(false);
 
     return () => {
       subPin();
       subTrig();
       subProt();
+      subTheme();
     };
   }, []);
+
+  const applyTheme = (theme: string) => {
+    // Remove existing theme classes
+    const html = document.documentElement;
+    html.classList.forEach((cls) => {
+      if (cls.startsWith("theme-")) html.classList.remove(cls);
+    });
+
+    if (theme !== "deep-ocean") {
+      html.classList.add(`theme-${theme}`);
+    }
+  };
 
   // Cooldown countdown timer for home screen
   useEffect(() => {
@@ -299,18 +335,28 @@ export default function App() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#0f0f0f] text-zinc-200 font-sans selection:bg-purple-500/30 selection:text-purple-200 flex flex-col pb-20 relative overflow-x-hidden">
+    <div className="min-h-screen bg-bg-app text-zinc-200 font-sans selection:bg-brand/30 selection:text-brand flex flex-col pb-20 relative overflow-x-hidden">
+      <AnimatePresence>
+        {showOnboarding && (
+          <Onboarding 
+            onComplete={() => {
+              setShowOnboarding(false);
+              localStorage.setItem("onboarding_completed", "true");
+            }} 
+          />
+        )}
+      </AnimatePresence>
       <div className="relative z-10 flex flex-col min-h-screen">
         {/* Skip to Content */}
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-purple-500 text-white px-4 py-2 rounded-md z-50 font-bold"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-brand text-white px-4 py-2 rounded-md z-50 font-bold"
         >
           Skip to content
         </a>
 
         {/* App Header */}
-        <header className="sticky top-0 z-40 bg-[#0f0f0f]/80 backdrop-blur-md border-b border-zinc-800/80 px-4 py-3 flex items-center justify-between">
+        <header className="sticky top-0 z-40 bg-bg-app/80 backdrop-blur-md border-b border-zinc-800/80 px-4 py-3 flex items-center justify-between">
           <div
             className="flex items-center gap-2 cursor-pointer"
             onClick={() => setActiveTab("home")}
@@ -332,19 +378,19 @@ export default function App() {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 onClick={() => setIsMenuOpen(false)}
-                className="fixed inset-0 bg-[#0f0f0f]/80 backdrop-blur-sm z-[100]"
+                className="fixed inset-0 bg-bg-app/80 backdrop-blur-sm z-[100]"
               />
               <motion.div
                 initial={{ x: "-100%" }}
                 animate={{ x: 0 }}
                 exit={{ x: "-100%" }}
                 transition={{ type: "spring", damping: 25, stiffness: 200 }}
-                className="fixed top-0 left-0 bottom-0 w-64 max-w-[80vw] bg-[#1a1a1a] z-[100] border-r border-zinc-800/20 shadow-2xl flex flex-col"
+                className="fixed top-0 left-0 bottom-0 w-64 max-w-[80vw] bg-bg-card z-[100] border-r border-zinc-800/20 shadow-2xl flex flex-col"
               >
                 <div className="flex-1 overflow-y-auto py-6 pb-32">
                   {MENU_GROUPS.map((group, idx) => (
-                    <div key={idx} className="mb-6 px-4">
-                      <h3 className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest mb-2 px-2">
+                    <div key={idx} className="mb-4 px-4">
+                      <h3 className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest mb-1 px-2">
                         {group.title}
                       </h3>
                       <div className="space-y-1">
@@ -358,14 +404,14 @@ export default function App() {
                                 setActiveTab(item.id as TabType);
                                 setIsMenuOpen(false);
                               }}
-                              className={`w-full flex items-start gap-3 px-3 py-2.5 rounded-2xl transition-colors ${
+                              className={`w-full flex items-start gap-2.5 px-3 py-1.5 rounded-xl transition-colors ${
                                 isActive
-                                  ? "bg-purple-500/10 text-purple-400"
+                                  ? "bg-brand/10 text-brand"
                                   : "text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200"
                               }`}
                             >
-                              <Icon className="w-5 h-5 mt-0.5 shrink-0" />
-                              <span className="font-medium text-base text-left">
+                              <Icon className="w-4 h-4 mt-1 shrink-0" />
+                              <span className="font-medium text-sm text-left">
                                 {item.label}
                               </span>
                             </button>
@@ -534,7 +580,7 @@ export default function App() {
         )}
 
         {/* Bottom Navigation */}
-        <nav className="fixed bottom-0 left-0 right-0 z-40 bg-[#1a1a1a] shadow-[0_-4px_20px_rgba(0,0,0,0.5)] border-none">
+        <nav className="fixed bottom-0 left-0 right-0 z-40 bg-bg-card shadow-[0_-4px_20px_rgba(0,0,0,0.5)] border-none">
           <div className="flex items-center justify-around px-1 py-1">
             {[
               { id: "home", icon: Shield, label: t("Home", "Главная") },
@@ -560,14 +606,14 @@ export default function App() {
                   aria-expanded={tab.id === "menu" ? isMenuOpen : undefined}
                   className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-2xl transition-colors relative ${
                     isActive
-                      ? "text-purple-400"
+                      ? "text-brand"
                       : "text-zinc-500 hover:text-zinc-400"
                   }`}
                 >
                   {isActive && (
                     <motion.div
                       layoutId="bottomNavTabIndicator"
-                      className="absolute inset-0 bg-purple-500/10 rounded-2xl"
+                      className="absolute inset-0 bg-brand/10 rounded-2xl"
                       transition={{
                         type: "spring",
                         bounce: 0.2,

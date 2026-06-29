@@ -132,10 +132,10 @@ export default function InsightsTab() {
       {/* Overview Cards Row */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <div className="bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] border-none rounded-2xl p-4 text-white">
-          <p className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">
+          <p className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider font-sans">
             {t("Total Urges Resisted", "Total Urges Resisted")}
           </p>
-          <p className="text-4xl font-black text-purple-400 mt-1">
+          <p className="text-4xl font-black text-purple-400 mt-1 font-sans">
             {urges.length}
           </p>
           <span className="text-[10px] text-zinc-500 font-mono">
@@ -143,10 +143,10 @@ export default function InsightsTab() {
           </span>
         </div>
         <div className="bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] border-none rounded-2xl p-4 text-white">
-          <p className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">
+          <p className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider font-sans">
             {t("Avg Urge Intensity", "Avg Urge Intensity")}
           </p>
-          <p className="text-4xl font-black text-purple-400 mt-1">
+          <p className="text-4xl font-black text-purple-400 mt-1 font-sans">
             {urges.length > 0
               ? (
                   urges.reduce((sum, u) => sum + u.intensity, 0) / urges.length
@@ -161,10 +161,10 @@ export default function InsightsTab() {
           </span>
         </div>
         <div className="bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] border-none rounded-2xl p-4 text-white">
-          <p className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">
+          <p className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider font-sans">
             {t("Highest Trigger Window", "Highest Trigger Window")}
           </p>
-          <p className="text-2xl font-bold text-rose-400 mt-2.5">
+          <p className="text-2xl font-display text-rose-400 mt-2.5">
             {t("Late Night", "Late Night")}
           </p>
           <span className="text-[10px] text-zinc-500 font-mono">
@@ -172,10 +172,10 @@ export default function InsightsTab() {
           </span>
         </div>
         <div className="bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] border-none rounded-2xl p-4 text-white">
-          <p className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">
+          <p className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider font-sans">
             {t("Top Healing Action", "Top Healing Action")}
           </p>
-          <p className="text-base font-bold text-purple-400 truncate mt-3">
+          <p className="text-xl font-display text-purple-400 truncate mt-3">
             {t(
               topHelped[0]?.name || "Guided Breath",
               topHelped[0]?.name || "Guided Breath",
@@ -193,7 +193,7 @@ export default function InsightsTab() {
         <div className="bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5 text-white flex flex-col justify-between h-[320px]">
           <div className="flex items-center gap-2 mb-3">
             <TrendingUp className="w-4 h-4 text-purple-400" />
-            <h3 className="text-base font-bold text-zinc-200">
+            <h3 className="text-lg font-display text-zinc-200 leading-[1.35]">
               {t(
                 "Urge Frequency Trend (Last 3 Weeks)",
                 "Urge Frequency Trend (Last 3 Weeks)",
@@ -260,7 +260,7 @@ export default function InsightsTab() {
         <div className="bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5 text-white flex flex-col justify-between h-[320px]">
           <div className="flex items-center gap-2 mb-3">
             <Clock strokeWidth={1.5} className="w-4 h-4 text-purple-400" />
-            <h3 className="text-base font-bold text-zinc-200">
+            <h3 className="text-lg font-display text-zinc-200 leading-[1.35]">
               {t(
                 "Hourly Vulnerability Distribution",
                 "Hourly Vulnerability Distribution",
@@ -338,7 +338,7 @@ export default function InsightsTab() {
         <div className="bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5 text-white">
           <div className="flex items-center gap-2 mb-4">
             <AlertTriangle strokeWidth={1.5} className="w-4 h-4 text-purple-400" />
-            <h3 className="text-base font-bold text-zinc-200 font-sans">
+            <h3 className="text-lg font-display text-zinc-200 leading-[1.35]">
               {t("Top Breakup Triggers", "Top Breakup Triggers")}
             </h3>
           </div>
@@ -391,7 +391,7 @@ export default function InsightsTab() {
         <div className="bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5 text-white">
           <div className="flex items-center gap-2 mb-4">
             <Lightbulb className="w-4 h-4 text-purple-400" />
-            <h3 className="text-base font-bold text-zinc-200">
+            <h3 className="text-lg font-display text-zinc-200 leading-[1.35]">
               {t(
                 "What Broke Your Spirals Best?",
                 "What Broke Your Spirals Best?",

@@ -45,7 +45,7 @@ export const LocationTriggersTab: React.FC = () => {
     stopWatching,
     requestPermission,
   } = useGeolocation({
-    enableHighAccuracy: false,
+    enableHighAccuracy: true,
     updateInterval: 30000,
   });
 
@@ -113,7 +113,7 @@ export const LocationTriggersTab: React.FC = () => {
     <div className="space-y-4 pb-24">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-3xl font-bold text-zinc-200">
+          <h2 className="text-3xl md:text-4xl font-display text-zinc-200 leading-[1.35]">
             📍 {t("Location Triggers", "Локации-триггеры")}
           </h2>
           <p className="text-base text-zinc-500 dark:text-zinc-400">
@@ -214,7 +214,7 @@ export const LocationTriggersTab: React.FC = () => {
                     </div>
                     <div className="flex-1">
                       <div className="flex items-center gap-2">
-                        <h3 className="font-semibold text-zinc-100">
+                        <h3 className="text-xl font-display text-zinc-100 leading-[1.35]">
                           {zone.name}
                         </h3>
                         <span className="text-sm px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-700">

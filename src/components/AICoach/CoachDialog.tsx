@@ -118,12 +118,12 @@ export const CoachDialog: React.FC<CoachDialogProps> = ({ open, onClose }) => {
               <span className="text-purple-400 text-sm font-black tracking-tighter">AI</span>
             </div>
             <div>
-              <h2 className="font-bold tracking-tight text-zinc-100 text-lg leading-none">
+              <h2 className="font-display tracking-tight text-zinc-100 text-xl leading-none">
                 AI Friend
               </h2>
               <div className="flex items-center gap-1.5 mt-1">
                 <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                <p className="text-[10px] text-emerald-500 font-bold uppercase tracking-widest leading-none">Online</p>
+                <p className="text-[10px] text-emerald-500 font-sans font-bold uppercase tracking-widest leading-none">Online</p>
               </div>
             </div>
           </div>

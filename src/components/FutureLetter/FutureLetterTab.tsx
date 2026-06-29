@@ -55,7 +55,7 @@ export const FutureLetterTab: React.FC<FutureLetterTabProps> = ({
     <div className="space-y-6 pb-24">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-3xl font-bold text-zinc-200">
+          <h2 className="text-3xl md:text-4xl font-display text-zinc-200 leading-[1.35]">
             ✉️ {t("Letters to the Future", "Письма в будущее")}
           </h2>
           <p className="text-base text-zinc-500 dark:text-zinc-400">

@@ -77,3 +77,5 @@ export interface GamificationState {
   lastActionTimestamp: number | null;
   unlockedAchievements: string[]; // IDs
 }
+
+export type AppTheme = "deep-ocean" | "forest" | "sunset" | "lavender";

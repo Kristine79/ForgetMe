@@ -112,10 +112,10 @@ export const WriteLetter: React.FC<WriteLetterProps> = ({
           {t("Back to letters", "Назад к письмам")}
         </button>
         <div className="text-center mt-4">
-          <h2 className="text-3xl font-bold text-zinc-200">
+          <h2 className="text-3xl md:text-4xl font-display text-zinc-100 leading-[1.35]">
             ✉️ {t("Letter to the Future", "Письмо в будущее")}
           </h2>
-          <p className="text-base text-zinc-500 dark:text-zinc-400 mt-1">
+          <p className="text-base text-zinc-500 dark:text-zinc-400 mt-1 font-sans">
             {t(
               "Write a letter to yourself that will arrive later",
               "Напиши себе письмо, которое придёт через время",
@@ -305,10 +305,10 @@ export const WriteLetter: React.FC<WriteLetterProps> = ({
         </button>
 
         <div className="text-center">
-          <h2 className="text-2xl font-bold text-zinc-200">
+          <h2 className="text-3xl md:text-4xl font-display text-zinc-100 leading-[1.35]">
             {t("Letter Preview", "Предпросмотр письма")}
           </h2>
-          <p className="text-base text-zinc-500 dark:text-zinc-400">
+          <p className="text-base text-zinc-500 dark:text-zinc-400 font-sans">
             {t(
               "This is how it will look when received",
               "Так оно будет выглядеть при получении",
@@ -322,10 +322,10 @@ export const WriteLetter: React.FC<WriteLetterProps> = ({
           </div>
 
           <div className="space-y-3 mt-4">
-            <div className="text-sm text-zinc-400">
+            <div className="text-sm text-zinc-400 font-sans">
               {t("Letter from", "Письмо от")} {new Date().toLocaleDateString()}
             </div>
-            <h3 className="text-2xl font-bold tracking-tight text-zinc-200">
+            <h3 className="text-2xl font-display tracking-tight text-zinc-100 leading-[1.35]">
               {title}
             </h3>
             <p className="text-base text-zinc-600 dark:text-zinc-400 whitespace-pre-wrap">

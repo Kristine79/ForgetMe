@@ -34,8 +34,8 @@ export const AchievementsTab: React.FC = () => {
         
         <div className="relative z-10 flex items-center justify-between mb-8">
           <div>
-            <h2 className="text-2xl font-bold tracking-tight">Ваш прогресс</h2>
-            <p className="text-zinc-400 text-sm mt-1">Каждый шаг приближает к покою</p>
+            <h2 className="text-2xl font-display text-white leading-[1.35]">Ваш прогресс</h2>
+            <p className="text-zinc-400 text-sm font-sans mt-1">Каждый шаг приближает к покою</p>
           </div>
           <div className="bg-purple-500/20 p-3 rounded-2xl border border-purple-500/20">
             <Trophy className="w-8 h-8 text-purple-400" />
@@ -62,7 +62,7 @@ export const AchievementsTab: React.FC = () => {
       <div className="bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-6 text-white">
         <div className="flex items-center gap-2 mb-6">
           <Target className="w-5 h-5 text-purple-400" />
-          <h3 className="text-xl font-bold tracking-tight">Лидеры сообщества</h3>
+          <h3 className="text-xl font-display text-white leading-[1.35]">Лидеры сообщества</h3>
         </div>
         
         <div className="space-y-3">
@@ -87,7 +87,7 @@ export const AchievementsTab: React.FC = () => {
                   </div>
                   <div className="flex items-center gap-1">
                     <span className="font-bold text-purple-400">{user.score || 0}</span>
-                    <span className="text-[10px] text-zinc-500 uppercase font-bold">XP</span>
+                    <span className="text-[10px] text-zinc-500 uppercase font-bold">🌱</span>
                   </div>
                 </div>
               );
@@ -104,7 +104,7 @@ export const AchievementsTab: React.FC = () => {
       <div className="bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-6 text-white">
         <div className="flex items-center gap-2 mb-6">
           <Medal className="w-5 h-5 text-purple-400" />
-          <h3 className="text-xl font-bold tracking-tight">Все достижения</h3>
+          <h3 className="text-xl font-display text-white leading-[1.35]">Все достижения</h3>
         </div>
 
         <div className="grid grid-cols-3 sm:grid-cols-4 gap-y-8 gap-x-4">

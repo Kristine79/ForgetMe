@@ -35,10 +35,10 @@ export const RecoveryTab: React.FC<RecoveryTabProps> = ({ onNavigate }) => {
         <div className="w-16 h-16 bg-purple-500/20 text-purple-400 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg shadow-purple-500/10">
           <Timer strokeWidth={1.5} className="w-8 h-8" />
         </div>
-        <h2 className="text-3xl font-extrabold tracking-tight text-white mb-2">
+        <h2 className="text-3xl md:text-4xl font-display text-white mb-3 leading-[1.35]">
           {t("Recovery Timeline", "Таймер восстановления")}
         </h2>
-        <p className="text-zinc-400 text-base leading-relaxed">
+        <p className="text-zinc-400 text-base font-sans leading-relaxed">
           {t(
             "Every second counts. Keep adding space.",
             "Каждая секунда важна. Увеличивайте дистанцию.",
@@ -47,13 +47,13 @@ export const RecoveryTab: React.FC<RecoveryTabProps> = ({ onNavigate }) => {
       </div>
 
       <div className="bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-8 text-center shadow-sm">
-        <h3 className="text-zinc-400 font-bold uppercase tracking-widest text-sm mb-6">
+        <h3 className="text-zinc-400 font-bold uppercase tracking-widest text-xs mb-6 font-sans">
           {t("Current Clean Streak", "Текущий период без срывов")}
         </h3>
-        <div className="flex items-center justify-center gap-4 text-white font-mono">
+        <div className="flex items-center justify-center gap-4 text-white font-sans">
           <div className="flex flex-col items-center">
             <span className="text-5xl font-black">{currentStreakDays}</span>
-            <span className="text-[10px] uppercase text-zinc-500 mt-2 font-sans font-bold tracking-wider">
+            <span className="text-[10px] uppercase text-zinc-500 mt-2 font-bold tracking-wider">
               {t("Days", "Дни")}
             </span>
           </div>
@@ -62,7 +62,7 @@ export const RecoveryTab: React.FC<RecoveryTabProps> = ({ onNavigate }) => {
             <span className="text-5xl font-black">
               {new Date(now).getHours().toString().padStart(2, "0")}
             </span>
-            <span className="text-[10px] uppercase text-zinc-500 mt-2 font-sans font-bold tracking-wider">
+            <span className="text-[10px] uppercase text-zinc-500 mt-2 font-bold tracking-wider">
               {t("Hours", "Часы")}
             </span>
           </div>
@@ -71,7 +71,7 @@ export const RecoveryTab: React.FC<RecoveryTabProps> = ({ onNavigate }) => {
             <span className="text-5xl font-black">
               {new Date(now).getMinutes().toString().padStart(2, "0")}
             </span>
-            <span className="text-[10px] uppercase text-zinc-500 mt-2 font-sans font-bold tracking-wider">
+            <span className="text-[10px] uppercase text-zinc-500 mt-2 font-bold tracking-wider">
               {t("Minutes", "Минуты")}
             </span>
           </div>

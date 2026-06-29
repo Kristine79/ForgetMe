@@ -48,7 +48,7 @@ export const AddTriggerZone: React.FC<AddTriggerZoneProps> = ({
           <X strokeWidth={1.5} className="w-5 h-5" />
         </button>
 
-        <h3 className="text-2xl font-bold mb-4 text-zinc-200">
+        <h3 className="text-2xl font-display mb-4 text-zinc-100 leading-[1.35]">
           {t("Add Trigger Zone", "Добавить триггерную зону")}
         </h3>
 

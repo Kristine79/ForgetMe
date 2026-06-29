@@ -1,6 +1,6 @@
 {
   "name": "ForgetMe",
-  "description": "A privacy-first progressive web app for breakup recovery, featuring trigger management, emotional journaling, achievements, and an anonymous community leaderboard.",
-  "requestFramePermissions": [],
+  "description": "Приватное приложение для восстановления после расставания с управлением триггерами, эмоциональным дневником, достижениями и анонимной таблицей лидеров.",
+  "requestFramePermissions": ["geolocation"],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

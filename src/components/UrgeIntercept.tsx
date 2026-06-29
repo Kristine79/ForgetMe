@@ -270,10 +270,10 @@ export default function UrgeIntercept({ onBack }: UrgeInterceptProps) {
           </div>
 
           <div className="text-center mb-6">
-            <h1 className="text-3xl font-bold tracking-tight">
+            <h1 className="text-3xl md:text-4xl font-display text-white leading-[1.35]">
               {t("Pause, take a breath.", "Pause, take a breath.")}
             </h1>
-            <p className="text-zinc-400 text-base leading-relaxed mt-1">
+            <p className="text-zinc-400 text-base font-sans leading-relaxed mt-1">
               {t(
                 "Your brain wants a quick hit of checking their profile. Let's add 90 seconds of awareness first.",
                 "Your brain wants a quick hit of checking their profile. Let's add 90 seconds of awareness first.",
@@ -463,11 +463,11 @@ export default function UrgeIntercept({ onBack }: UrgeInterceptProps) {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="text-2xl font-bold tracking-tight tracking-wider text-purple-300"
+                className="text-2xl font-display tracking-wider text-purple-300 leading-[1.35]"
               >
                 {breathPhase}
               </motion.div>
-              <div className="text-4xl font-black text-white font-mono mt-1">
+              <div className="text-4xl font-black text-white font-sans mt-1">
                 {breathCounter}s
               </div>
             </motion.div>
@@ -516,7 +516,7 @@ export default function UrgeIntercept({ onBack }: UrgeInterceptProps) {
             </span>
           </div>
 
-          <h2 className="text-2xl font-bold mb-1 text-center">
+          <h2 className="text-2xl font-display mb-1 text-center leading-[1.35]">
             {t("We don't block. We redirect.", "We don't block. We redirect.")}
           </h2>
           <p className="text-sm text-zinc-400 text-center mb-6">
@@ -747,7 +747,7 @@ export default function UrgeIntercept({ onBack }: UrgeInterceptProps) {
             <CheckCircle2 className="w-10 h-10" />
           </div>
 
-          <h2 className="text-3xl font-bold tracking-tight text-purple-300">
+          <h2 className="text-3xl font-display text-purple-300 leading-[1.35]">
             {t("You defeated the spiral.", "You defeated the spiral.")}
           </h2>
           <p className="text-zinc-400 text-base leading-relaxed mt-1 max-w-sm mx-auto">

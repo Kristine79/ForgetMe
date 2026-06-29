@@ -107,7 +107,7 @@ export default function JournalTab() {
       <div className="lg:col-span-5 space-y-6">
         <div className="bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5 text-white">
           <div className="flex items-center gap-2 mb-4">
-            <h2 className="text-2xl font-bold tracking-tight">
+            <h2 className="text-2xl font-display text-white leading-[1.35]">
               {t("Let It Out & Let It Go", "Выговориться и отпустить")}
             </h2>
           </div>
@@ -244,7 +244,7 @@ export default function JournalTab() {
         <div className="bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5 text-white">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
             <div className="flex items-center gap-2">
-              <h2 className="text-2xl font-bold tracking-tight">
+              <h2 className="text-2xl font-display text-white leading-[1.35]">
                 {t("Local Archives ({{count}})", {
                   count: filteredEntries.length,
                   defaultValue: `Local Archives (${filteredEntries.length})`,

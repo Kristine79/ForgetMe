@@ -62,23 +62,16 @@ export default function RealityCheckTab() {
     >
       {/* Introduction Header */}
       <div className="bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-6 text-white text-center relative overflow-hidden">
-        <h1 className="text-3xl font-bold tracking-tight pt-2 flex items-center justify-center gap-2">
-          <motion.div
-            animate={{ rotateY: [0, 180, 0] }}
-            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-          >
-            <Eye strokeWidth={1.5} className="w-6 h-6 text-purple-400" />
-          </motion.div>
+        <h1 className="text-2xl md:text-3xl font-display text-white pt-2 leading-tight">
           {t("Breakup Reality Mirror", "Зеркало реальности")}
         </h1>
-        <p className="text-zinc-400 text-base leading-relaxed mt-2 max-w-xl mx-auto leading-relaxed">
+        <p className="text-zinc-400 text-sm md:text-base leading-relaxed mt-2 max-w-xl mx-auto text-center px-4">
           {t(
             "Grief edits your memories. It magnifies the good, ignores the friction, and tricks your brain into lies to seek contact. Use these cards to check your thinking.",
-            "Grief edits your memories. It magnifies the good, ignores the friction, and tricks your brain into lies to seek contact. Use these cards to check your thinking.",
+            "Горе редактирует ваши воспоминания. Оно преувеличивает хорошее, игнорирует проблемы и обманом заставляет мозг искать контакт. Используйте эти карточки для проверки своих мыслей.",
           )}
         </p>
-        <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] text-zinc-500 font-bold uppercase tracking-widest">
-          <Lightbulb strokeWidth={2} className="w-3 h-3 text-amber-500" />
+        <div className="flex items-center justify-center gap-1.5 mt-3 text-[10px] text-purple-400 font-bold uppercase tracking-widest">
           <span>{t("Click any card below to flip it", "Нажми на любую карточку, чтобы перевернуть ее")}</span>
         </div>
       </div>
@@ -109,7 +102,7 @@ export default function RealityCheckTab() {
               onSubmit={handleCreate}
               className="bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5 text-white space-y-4"
             >
-              <h3 className="text-base font-semibold text-purple-300 flex items-center gap-1.5">
+              <h3 className="text-xl font-display text-purple-300 flex items-center gap-1.5 leading-[1.35]">
                 <Sparkles strokeWidth={1.5} className="w-4 h-4" />{" "}
                 {t(
                   "Add a Custom Breakup Thinking Trap",
@@ -166,19 +159,19 @@ export default function RealityCheckTab() {
                 </div>
               </div>
 
-              <div className="flex justify-end gap-2">
+              <div className="flex flex-col gap-3">
+                <button
+                  type="submit"
+                  className="w-full py-3 bg-purple-500 hover:bg-purple-600 active:bg-purple-700 rounded-2xl text-base font-bold shadow-lg shadow-purple-500/10 transition-all cursor-pointer"
+                >
+                  {t("Save Reality Card", "Сохранить карту реальности")}
+                </button>
                 <button
                   type="button"
                   onClick={() => setShowAddForm(false)}
-                  className="px-3.5 py-2 bg-zinc-800 hover:bg-zinc-700 rounded-2xl text-sm font-semibold cursor-pointer"
+                  className="w-full py-2.5 bg-zinc-800 hover:bg-zinc-700 rounded-2xl text-sm font-semibold transition-colors cursor-pointer text-zinc-400"
                 >
-                  {t("Cancel", "Cancel")}
-                </button>
-                <button
-                  type="submit"
-                  className="px-4 py-2 bg-purple-500 hover:bg-purple-500 rounded-2xl text-sm font-semibold shadow-md cursor-pointer"
-                >
-                  {t("Save Reality Card", "Save Reality Card")}
+                  {t("Cancel", "Отмена")}
                 </button>
               </div>
             </form>
@@ -193,7 +186,7 @@ export default function RealityCheckTab() {
           return (
             <div
               key={card.id}
-              className="relative h-[240px] perspective-1000 cursor-pointer group"
+              className="relative h-[320px] perspective-1000 cursor-pointer group"
               onClick={() => {
                 if (!isFlipped) {
                   // Only count when flipping to the truth
@@ -240,12 +233,12 @@ export default function RealityCheckTab() {
                   </div>
 
                   <div className="my-auto py-2">
-                    <p className="text-zinc-400 font-medium text-lg italic leading-relaxed text-center px-2">
+                    <p className="text-zinc-400 font-sans text-lg italic leading-relaxed text-justify px-1">
                       "{t(card.cognitiveDistortion, card.cognitiveDistortion)}"
                     </p>
                   </div>
 
-                  <div className="flex items-center justify-between text-[11px] text-zinc-500 font-bold uppercase tracking-[0.15em] group-hover:text-purple-400 transition-colors">
+                  <div className="flex items-center justify-between text-[11px] text-amber-400/90 font-bold uppercase tracking-[0.15em] group-hover:text-amber-300 transition-colors">
                     <div className="flex items-center gap-1.5">
                       <RotateCcw strokeWidth={2} className="w-3.5 h-3.5 group-hover:rotate-180 transition-transform duration-500" />
                       <span>{t("Tap to flip", "Нажми для проверки")}</span>
@@ -254,26 +247,24 @@ export default function RealityCheckTab() {
                 </div>
 
                 {/* BACK SIDE: The Grounded Truth */}
-                <div className="absolute inset-0 w-full h-full backface-hidden rotate-y-180 bg-[#0c0c0c] border border-purple-500/10 rounded-2xl p-6 flex flex-col justify-between shadow-[0_0_40px_rgba(168,85,247,0.03)]">
-                  <div>
-                    <span className="flex items-center gap-1.5 bg-purple-500/10 border border-purple-500/20 px-3 py-1 rounded-full text-[10px] text-purple-400 font-black tracking-widest uppercase">
-                      <Shield strokeWidth={2} className="w-3 h-3" />
-                      {t("Grounded Reality", "Объективная реальность")}
-                    </span>
+                <div className="absolute inset-0 w-full h-full backface-hidden rotate-y-180 bg-purple-500/10 border border-purple-500/20 rounded-2xl p-6 flex flex-col shadow-lg shadow-purple-500/5">
+                  <div className="flex items-start gap-3 mb-4 flex-1">
+                    <Shield strokeWidth={2} className="w-5 h-5 text-purple-400 shrink-0 mt-1" />
+                    <div className="flex-1 min-w-0 flex flex-col justify-center">
+                      <span className="text-[10px] text-purple-400 font-black tracking-widest uppercase block mb-2">
+                        {t("Grounded Reality", "Объективная реальность")}
+                      </span>
+                      <p className="text-purple-200 text-sm md:text-base leading-relaxed text-justify font-sans">
+                        {t(card.objectiveReality, card.objectiveReality)}
+                      </p>
+                    </div>
                   </div>
 
-                  <div className="my-auto py-2">
-                    <p className="text-zinc-100 text-base leading-relaxed text-center font-medium">
-                      {t(card.objectiveReality, card.objectiveReality)}
-                    </p>
-                  </div>
-
-                  <div className="flex items-center justify-between text-[11px] text-zinc-600 font-bold uppercase tracking-[0.15em]">
-                    <span className="text-purple-500/60">
-                      {t("Hold your boundary", "Держи границы")}
-                    </span>
+                  <div className="mt-auto flex items-center justify-between text-[10px] text-purple-400/60 font-bold uppercase tracking-widest">
+                    <span>{t("Hold your boundary", "Держи границы")}</span>
                     <div className="flex items-center gap-1.5">
-                      <RotateCcw strokeWidth={2} className="w-3.5 h-3.5" />
+                      <RotateCcw strokeWidth={2} className="w-3 h-3" />
+                      <span>{t("Flip back", "Назад")}</span>
                     </div>
                   </div>
                 </div>

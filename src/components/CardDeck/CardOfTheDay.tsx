@@ -79,8 +79,8 @@ export const CardOfTheDay: React.FC<CardOfTheDayProps> = ({ card, onView }) => {
             {getIcon()}
           </div>
           <div className="flex-1 min-w-0">
-            <h3 className="font-bold text-2xl mb-1 text-zinc-100 tracking-tight">{card.front.title}</h3>
-            <p className="text-base text-zinc-400 line-clamp-2 leading-relaxed">
+            <h3 className="font-display text-2xl mb-1 text-zinc-100 leading-[1.35] tracking-tight">{card.front.title}</h3>
+            <p className="text-base font-sans text-zinc-400 line-clamp-2 leading-relaxed">
               {card.front.content}
             </p>
           </div>

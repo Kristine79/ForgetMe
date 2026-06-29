@@ -45,7 +45,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
           <div className="w-16 h-16 bg-purple-500/20 text-purple-400 rounded-full flex items-center justify-center mx-auto mb-4">
             <Shield strokeWidth={1.5} className="w-8 h-8" />
           </div>
-          <h2 className="text-3xl font-bold text-white mb-2">
+          <h2 className="text-3xl md:text-4xl font-display text-white mb-3 leading-[1.35]">
             {t("Welcome to ForgetMe", "Добро пожаловать в ForgetMe")}
           </h2>
           <div className="flex items-center justify-center gap-2 mt-2">
@@ -78,10 +78,10 @@ export const HomeTab: React.FC<HomeTabProps> = ({
               1
             </div>
             <div>
-              <h3 className="font-bold tracking-tight text-zinc-100">
+              <h3 className="font-display text-lg text-zinc-100 leading-tight">
                 {t("Add trigger domains", "Добавить триггерные домены")}
               </h3>
-              <p className="text-sm text-zinc-500 mt-1.5 leading-relaxed">
+              <p className="text-sm font-sans text-zinc-500 mt-1.5 leading-relaxed">
                 {t(
                   "List the social profiles you want to avoid checking.",
                   "Укажите соцсети, которые вы хотите перестать проверять.",
@@ -98,10 +98,10 @@ export const HomeTab: React.FC<HomeTabProps> = ({
               2
             </div>
             <div>
-              <h3 className="font-bold tracking-tight text-zinc-100">
+              <h3 className="font-display text-lg text-zinc-100 leading-tight">
                 {t("Set up Support Circle", "Настроить круг поддержки")}
               </h3>
-              <p className="text-sm text-zinc-500 mt-1.5 leading-relaxed">
+              <p className="text-sm font-sans text-zinc-500 mt-1.5 leading-relaxed">
                 {t(
                   "Add trusted friends to contact in moments of weakness.",
                   "Добавьте близких людей для экстренной связи.",
@@ -118,10 +118,10 @@ export const HomeTab: React.FC<HomeTabProps> = ({
               3
             </div>
             <div>
-              <h3 className="font-bold tracking-tight text-zinc-100">
+              <h3 className="font-display text-lg text-zinc-100 leading-tight">
                 {t("Meet your AI Friend", "Познакомьтесь с AI Другом")}
               </h3>
-              <p className="text-sm text-zinc-500 mt-1.5 leading-relaxed">
+              <p className="text-sm font-sans text-zinc-500 mt-1.5 leading-relaxed">
                 {t(
                   "Get personalized support when you need it most.",
                   "Получите персональную поддержку в трудную минуту.",
@@ -138,7 +138,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
     <div className="max-w-xl mx-auto space-y-6 pb-20 pt-4 px-4">
       {/* 1. Greeting & Streak */}
       <div className="text-center mb-6">
-        <h2 className="text-3xl font-extrabold tracking-tight text-white mb-2">
+        <h2 className="text-3xl md:text-4xl font-display text-white mb-3 leading-[1.35]">
           {t("Welcome back", "С возвращением")}
         </h2>
         <div className="inline-flex items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] border-none text-sm font-bold uppercase tracking-wider">

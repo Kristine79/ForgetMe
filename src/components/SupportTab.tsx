@@ -65,11 +65,11 @@ export default function SupportTab() {
         <div className="space-y-2 text-center md:text-left">
           <div className="flex items-center justify-center md:justify-start gap-2 text-purple-400">
             <Users strokeWidth={1.5} className="w-5 h-5" />
-            <h1 className="text-2xl font-bold">
+            <h1 className="text-xl font-display leading-[1.35]">
               {t("Local Support Circle", "Local Support Circle")}
             </h1>
           </div>
-          <h2 className="text-3xl font-bold tracking-tight">
+          <h2 className="text-3xl md:text-4xl font-display tracking-tight leading-[1.35]">
             {t(
               "Your Accountability Lifelines",
               "Your Accountability Lifelines",
@@ -219,7 +219,7 @@ export default function SupportTab() {
                 {t(contact.relationship, contact.relationship)}
               </span>
 
-              <h3 className="text-2xl font-bold tracking-tight text-zinc-100 mt-2.5">
+              <h3 className="text-2xl font-display text-zinc-100 mt-2.5 leading-[1.35]">
                 {contact.name}
               </h3>
               <p className="text-sm font-mono text-zinc-400 mt-0.5">

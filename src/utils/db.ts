@@ -7,6 +7,7 @@ import {
   PinSettings,
   ProtectionModeState,
   AntiRelapsePlan,
+  AppTheme,
 } from "../types";
 import { processGardenAction } from "./gardenEngine";
 import { checkAchievements } from "./gamification";
@@ -29,6 +30,7 @@ type DBEvent =
   | "locationRecords"
   | "audioAnchors"
   | "gamification"
+  | "theme"
   | "achievementUnlocked";
 const listeners: Record<DBEvent, Set<(data?: any) => void>> = {
   urges: new Set(),
@@ -45,6 +47,7 @@ const listeners: Record<DBEvent, Set<(data?: any) => void>> = {
   locationRecords: new Set(),
   audioAnchors: new Set(),
   gamification: new Set(),
+  theme: new Set(),
   achievementUnlocked: new Set(),
 };
 
@@ -95,6 +98,71 @@ const DEFAULT_REALITY_CHECKS: RealityCheckCard[] = [
       "I just want to make sure they are safe and okay. It's coming from a place of pure care.",
     objectiveReality:
       "While you do care, this is often a clever excuse your brain makes to bypass your boundary and seek a temporary dopamine hit of connection. They have their own support system now.",
+  },
+  {
+    id: "rc-6",
+    cognitiveDistortion: "If they loved me, they wouldn't have left.",
+    objectiveReality:
+      "Love and compatibility are different. People can love you deeply and still realize the relationship isn't sustainable for their health or yours.",
+  },
+  {
+    id: "rc-7",
+    cognitiveDistortion:
+      "I need to explain my side one last time for them to truly understand.",
+    objectiveReality:
+      "You cannot control their perception of you. Repeatedly explaining often leads to more conflict, not understanding. Acceptance is your own job, not theirs.",
+  },
+  {
+    id: "rc-8",
+    cognitiveDistortion: "They are already seeing someone else; I've been replaced.",
+    objectiveReality:
+      "Someone 'new' isn't a replacement for you. It's often a distraction or a different chapter. Your value isn't tied to their relationship status.",
+  },
+  {
+    id: "rc-9",
+    cognitiveDistortion:
+      "I am falling behind in life because I'm stuck grieving while they move on.",
+    objectiveReality:
+      "Grief isn't a race. Everyone heals at different speeds. Your only job is to be kind to yourself as you navigate this transition.",
+  },
+  {
+    id: "rc-10",
+    cognitiveDistortion:
+      "I will never find someone as attractive/smart/funny as them.",
+    objectiveReality:
+      "Your brain is currently biased toward their specific traits. You will eventually appreciate different qualities in new people that you can't even imagine right now.",
+  },
+  {
+    id: "rc-11",
+    cognitiveDistortion: "Looking at their old photos helps me remember the 'real' them.",
+    objectiveReality:
+      "Looking at photos keeps you anchored in a past that no longer exists. The 'real' them right now is someone you are no longer in a relationship with.",
+  },
+  {
+    id: "rc-12",
+    cognitiveDistortion:
+      "I have to stay friends with them to show I'm mature and over it.",
+    objectiveReality:
+      "Forced friendship often prevents true healing. Maturity is recognizing when you need space to recover, even if that means no contact for a long time.",
+  },
+  {
+    id: "rc-13",
+    cognitiveDistortion: "My life has no meaning or color without our shared plans.",
+    objectiveReality:
+      "Your life had meaning before them, and it will have meaning after. You are in the process of reclaiming your individual identity and future.",
+  },
+  {
+    id: "rc-14",
+    cognitiveDistortion: "If I work on myself and change, they will see it and come back.",
+    objectiveReality:
+      "Self-improvement should be for you, not a performance for them. If they come back, it should be because of mutual growth, not a calculated transformation.",
+  },
+  {
+    id: "rc-15",
+    cognitiveDistortion:
+      "Every day I don't talk to them feels like I'm losing them all over again.",
+    objectiveReality:
+      "Every day of no contact is a day your brain is actually rewiring and healing. You aren't losing them; you are gaining yourself back.",
   },
 ];
 
@@ -437,7 +505,16 @@ export const db = {
   getCards: (): RealityCheckCard[] => {
     const stored = localStorage.getItem("ncs_cards");
     if (!stored) return DEFAULT_REALITY_CHECKS;
-    return JSON.parse(stored);
+    const cards: RealityCheckCard[] = JSON.parse(stored);
+    
+    // Merge defaults to ensure new system cards are added for existing users
+    const merged = [...DEFAULT_REALITY_CHECKS];
+    cards.forEach(card => {
+      if (!merged.find(m => m.id === card.id)) {
+        merged.push(card);
+      }
+    });
+    return merged;
   },
   saveCard: (card: Omit<RealityCheckCard, "id">) => {
     const list = db.getCards();
@@ -865,6 +942,16 @@ export const db = {
       console.error("Failed to import backup data", e);
       return false;
     }
+  },
+
+  // Theme management
+  getTheme(): AppTheme {
+    return (localStorage.getItem("ncs_theme") as AppTheme) || "deep-ocean";
+  },
+
+  setTheme(theme: AppTheme) {
+    localStorage.setItem("ncs_theme", theme);
+    notify("theme", theme);
   },
 
   clearAllData: () => {

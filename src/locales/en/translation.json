@@ -392,5 +392,70 @@
   "Лаванда": "Lavender",
   "Дуб": "Oak",
   "Сакура": "Sakura",
-  "Кактус": "Cactus"
+  "Кактус": "Cactus",
+  "Deep Ocean": "Deep Ocean",
+  "Forest": "Forest",
+  "Sunset": "Sunset",
+  "Lavender": "Lavender",
+  "Color Theme": "Color Theme",
+  "Switch between different soothing UI color palettes designed for emotional recovery.": "Switch between different soothing UI color palettes designed for emotional recovery.",
+  "Zones": "Zones",
+  "Stats": "Stats",
+  "History": "History",
+  "Track": "Track",
+  "Tracking": "Tracking",
+  "Overall Statistics": "Overall Statistics",
+  "Days Tracked": "Days Tracked",
+  "Success Rate": "Success Rate",
+  "Most Dangerous Zone": "Most Dangerous Zone",
+  "Safest Zone": "Safest Zone",
+  "success rate": "success rate",
+  "Radius:": "Radius:",
+  "Triggers:": "Triggers:",
+  "Alternative:": "Alternative:",
+  "Success:": "Success:",
+  "Deactivate": "Deactivate",
+  "Activate": "Activate",
+  "Radius (meters)": "Radius (meters)",
+  "Safe Alternative Action": "Safe Alternative Action",
+  "e.g., Call a friend": "e.g., Call a friend",
+  "Zone will be created at your current location.": "Zone will be created at your current location.",
+  "Save Zone": "Save Zone",
+  "Zone Type": "Zone Type",
+  "Places associated with the urge to check their profile": "Places associated with the urge to check their profile",
+  "Geolocation access is disabled. Please enable it in browser settings.": "Geolocation access is disabled. Please enable it in browser settings.",
+  "Audio Anchor": "Audio Anchor",
+  "Sounds and affirmations for quick calming": "Sounds and affirmations for quick calming",
+  "Record": "Record",
+  "Beats": "Beats",
+  "Playing now": "Playing now",
+  "Library": "Library",
+  "My Anchors": "My Anchors",
+  "No favorite anchors": "No favorite anchors",
+  "Tap the heart icon to add favorites": "Tap the heart icon to add favorites",
+  "onboarding": {
+    "welcome": {
+      "title": "Welcome to ForgetMe",
+      "description": "A safe space designed to help you navigate through breakup recovery with mindfulness and privacy."
+    },
+    "journal": {
+      "title": "Emotional Journaling",
+      "description": "Express your feelings without judgment. Track your emotional journey and earn rewards for consistent self-reflection."
+    },
+    "triggers": {
+      "title": "Trigger Management",
+      "description": "Identify and manage 'danger zones' using geolocation triggers. We'll help you stay strong when you're near places that cause urges."
+    },
+    "anchors": {
+      "title": "Audio Anchors",
+      "description": "Access calming sounds and personal affirmations instantly when you need a moment of peace."
+    },
+    "community": {
+      "title": "Anonymous Community",
+      "description": "You're not alone. Stay motivated with an anonymous leaderboard and see how others are progressing in their recovery."
+    },
+    "getStarted": "Get Started",
+    "next": "Next",
+    "skip": "Skip"
+  }
 }
