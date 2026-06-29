@@ -71,7 +71,7 @@ export default function RealityCheckTab() {
             "Горе редактирует ваши воспоминания. Оно преувеличивает хорошее, игнорирует проблемы и обманом заставляет мозг искать контакт. Используйте эти карточки для проверки своих мыслей.",
           )}
         </p>
-        <div className="flex items-center justify-center gap-1.5 mt-3 text-[10px] text-purple-400 font-bold uppercase tracking-widest">
+        <div className="flex items-center justify-center gap-1.5 mt-3 text-[10px] text-purple-400/80 font-bold uppercase tracking-widest">
           <span>{t("Click any card below to flip it", "Нажми на любую карточку, чтобы перевернуть ее")}</span>
         </div>
       </div>
@@ -186,7 +186,7 @@ export default function RealityCheckTab() {
           return (
             <div
               key={card.id}
-              className="relative h-[320px] perspective-1000 cursor-pointer group"
+              className="perspective-1000 cursor-pointer group"
               onClick={() => {
                 if (!isFlipped) {
                   // Only count when flipping to the truth
@@ -202,12 +202,12 @@ export default function RealityCheckTab() {
               id={`reality-card-${card.id}`}
             >
               <div
-                className={`relative w-full h-full transition-transform duration-500 transform-style-3d ${
+                className={`grid grid-cols-1 grid-rows-1 w-full transition-transform duration-700 transform-style-3d ${
                   isFlipped ? "rotate-y-180" : ""
                 }`}
               >
                 {/* FRONT SIDE: The Distortion (Lie) */}
-                <div className="absolute inset-0 w-full h-full backface-hidden bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] border-none/80 rounded-2xl p-6 flex flex-col justify-between shadow-lg">
+                <div className="col-start-1 row-start-1 relative w-full backface-hidden bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] border border-zinc-800 rounded-2xl p-6 flex flex-col justify-between">
                   <div className="flex justify-between items-start">
                     <span className="flex items-center gap-1.5 bg-red-500/10 border border-red-500/20 px-3 py-1 rounded-full text-[10px] text-red-400 font-black tracking-widest uppercase">
                       <motion.div
@@ -232,13 +232,13 @@ export default function RealityCheckTab() {
                     )}
                   </div>
 
-                  <div className="my-auto py-2">
+                  <div className="my-8">
                     <p className="text-zinc-400 font-sans text-lg italic leading-relaxed text-justify px-1">
                       "{t(card.cognitiveDistortion, card.cognitiveDistortion)}"
                     </p>
                   </div>
 
-                  <div className="flex items-center justify-between text-[11px] text-amber-400/90 font-bold uppercase tracking-[0.15em] group-hover:text-amber-300 transition-colors">
+                  <div className="flex items-center justify-between text-[11px] text-purple-400/90 font-bold uppercase tracking-[0.15em] group-hover:text-purple-300 transition-colors">
                     <div className="flex items-center gap-1.5">
                       <RotateCcw strokeWidth={2} className="w-3.5 h-3.5 group-hover:rotate-180 transition-transform duration-500" />
                       <span>{t("Tap to flip", "Нажми для проверки")}</span>
@@ -247,20 +247,21 @@ export default function RealityCheckTab() {
                 </div>
 
                 {/* BACK SIDE: The Grounded Truth */}
-                <div className="absolute inset-0 w-full h-full backface-hidden rotate-y-180 bg-purple-500/10 border border-purple-500/20 rounded-2xl p-6 flex flex-col shadow-lg shadow-purple-500/5">
-                  <div className="flex items-start gap-3 mb-4 flex-1">
-                    <Shield strokeWidth={2} className="w-5 h-5 text-purple-400 shrink-0 mt-1" />
-                    <div className="flex-1 min-w-0 flex flex-col justify-center">
-                      <span className="text-[10px] text-purple-400 font-black tracking-widest uppercase block mb-2">
+                <div className="col-start-1 row-start-1 relative w-full backface-hidden rotate-y-180 bg-[#1a1a1a] border border-purple-500/30 rounded-2xl p-6 flex flex-col shadow-lg shadow-purple-500/10">
+                  <div className="flex items-start gap-3 mb-2 flex-1">
+                    <div className="flex-1 min-w-0 flex flex-col justify-center h-full">
+                      <span className="text-[10px] text-purple-400 font-black tracking-widest uppercase block mb-3">
                         {t("Grounded Reality", "Объективная реальность")}
                       </span>
-                      <p className="text-purple-200 text-sm md:text-base leading-relaxed text-justify font-sans">
-                        {t(card.objectiveReality, card.objectiveReality)}
-                      </p>
+                      <div className="flex-1 flex flex-col justify-center">
+                        <p className="text-purple-100 text-base md:text-lg leading-relaxed text-justify font-sans">
+                          {t(card.objectiveReality, card.objectiveReality)}
+                        </p>
+                      </div>
                     </div>
                   </div>
 
-                  <div className="mt-auto flex items-center justify-between text-[10px] text-purple-400/60 font-bold uppercase tracking-widest">
+                  <div className="mt-8 flex items-center justify-between text-[10px] text-purple-400/60 font-bold uppercase tracking-widest">
                     <span>{t("Hold your boundary", "Держи границы")}</span>
                     <div className="flex items-center gap-1.5">
                       <RotateCcw strokeWidth={2} className="w-3 h-3" />

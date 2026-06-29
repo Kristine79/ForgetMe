@@ -17,15 +17,17 @@ service cloud.firestore {
       // Allow reading single profile if signed in
       allow get: if isSignedIn();
       // Allow listing users for the leaderboard (limited to score/displayName)
-      allow list: if request.query.limit <= 10;
+      allow list: if request.query.limit <= 20;
       
       // Allow creation/update by owner
       allow create: if isOwner(userId) && isValidUser(incoming());
-      allow update: if isOwner(userId) && isValidUser(incoming());
+      allow update: if isOwner(userId) && isValidUser(incoming())
+                    && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'score', 'updatedAt', 'totalJournalEntries', 'totalUrgeIntercepts', 'currentStreak', 'longestStreak', 'lastActionTimestamp', 'unlockedAchievements']);
     }
 
     function isValidUser(data) {
-      return data.displayName is string && data.displayName.size() <= 50
+      return data.keys().hasAll(['displayName', 'score', 'updatedAt'])
+          && data.displayName is string && data.displayName.size() <= 100
           && data.score is number
           && data.updatedAt is timestamp;
     }
@@ -38,9 +40,10 @@ service cloud.firestore {
     }
 
     function isValidJournal(data) {
-      return data.userId is string && data.userId.size() <= 128
+      return data.keys().hasAll(['userId', 'content', 'createdAt'])
+          && data.userId is string && data.userId.size() <= 128
           && data.content is string && data.content.size() <= 10000
-          && (data.createdAt is timestamp || !data.keys().hasAll(['createdAt']));
+          && data.createdAt is timestamp;
     }
 
     match /urges/{urgeId} {
@@ -51,8 +54,9 @@ service cloud.firestore {
     }
 
     function isValidUrge(data) {
-      return data.userId is string && data.userId.size() <= 128
-          && (data.createdAt is timestamp || !data.keys().hasAll(['createdAt']));
+      return data.keys().hasAll(['userId', 'createdAt'])
+          && data.userId is string && data.userId.size() <= 128
+          && data.createdAt is timestamp;
     }
   }
 }

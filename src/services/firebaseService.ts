@@ -10,7 +10,8 @@ import {
   onSnapshot,
   Timestamp,
   increment,
-  updateDoc
+  updateDoc,
+  where
 } from "firebase/firestore";
 import { db, auth } from "../lib/firebase";
 import { GamificationState, JournalEntry, UrgeEvent } from "../types";
@@ -146,17 +147,27 @@ export const firebaseService = {
   getJournals: async (userId: string) => {
     const journalsRef = collection(db, "journals");
     try {
-      const snap = await getDocs(journalsRef);
-      return snap.docs
-        .map(doc => doc.data())
-        .filter((d: any) => d.userId === userId);
+      const q = query(journalsRef, where("userId", "==", userId), orderBy("createdAt", "desc"));
+      const snap = await getDocs(q);
+      return snap.docs.map(doc => doc.data());
     } catch (error) {
       handleFirestoreError(error, OperationType.LIST, "journals");
       return [];
     }
   },
 
-  // Urges
+  getUrges: async (userId: string) => {
+    const urgesRef = collection(db, "urges");
+    try {
+      const q = query(urgesRef, where("userId", "==", userId), orderBy("createdAt", "desc"));
+      const snap = await getDocs(q);
+      return snap.docs.map(doc => doc.data());
+    } catch (error) {
+      handleFirestoreError(error, OperationType.LIST, "urges");
+      return [];
+    }
+  },
+
   addUrge: async (userId: string, urge: UrgeEvent) => {
     const urgeRef = doc(collection(db, "urges"));
     try {
