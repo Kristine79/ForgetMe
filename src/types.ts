@@ -58,3 +58,22 @@ export interface AntiRelapsePlan {
   letterToSelf: string;
   aiAdvice?: string;
 }
+
+export interface Achievement {
+  id: string;
+  title: string;
+  description: string;
+  icon: string;
+  unlockedAt: number | null;
+  requirementType: "journal_count" | "streak_days" | "urge_intercepts" | "protection_mode";
+  requirementValue: number;
+}
+
+export interface GamificationState {
+  totalJournalEntries: number;
+  totalUrgeIntercepts: number;
+  currentStreak: number;
+  longestStreak: number;
+  lastActionTimestamp: number | null;
+  unlockedAchievements: string[]; // IDs
+}

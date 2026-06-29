@@ -1,0 +1,31 @@
+{
+  "collections": {
+    "users": {
+      "displayName": "string",
+      "totalJournalEntries": "number",
+      "totalUrgeIntercepts": "number",
+      "currentStreak": "number",
+      "longestStreak": "number",
+      "lastActionTimestamp": "number",
+      "unlockedAchievements": "array",
+      "score": "number"
+    },
+    "journals": {
+      "userId": "string",
+      "timestamp": "number",
+      "emotion": "string",
+      "trigger": "string",
+      "whatNeeded": "string",
+      "notes": "string"
+    },
+    "urges": {
+      "userId": "string",
+      "timestamp": "number",
+      "intensity": "number",
+      "trigger": "string",
+      "emotion": "string",
+      "whatHelped": "string",
+      "notes": "string"
+    }
+  }
+}

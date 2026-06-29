@@ -20,6 +20,7 @@ import {
   X,
   Sparkles,
   Timer,
+  Trophy,
   HelpCircle,
   ChevronRight,
 } from "lucide-react";
@@ -37,6 +38,8 @@ import { WriteLetter } from "./components/FutureLetter/WriteLetter";
 import { LocationTriggersTab } from "./components/LocationTriggers/LocationTriggersTab";
 import { AudioAnchorTab } from "./components/AudioAnchor/AudioAnchorTab";
 import { CardDeckTab } from "./components/CardDeck/CardDeckTab";
+import { AchievementsTab } from "./components/AchievementsTab";
+import { AchievementNotification } from "./components/AchievementNotification";
 import { HomeTab } from "./components/HomeTab";
 import { RecoveryTab } from "./components/RecoveryTab";
 import { FAQTab } from "./components/FAQTab";
@@ -47,6 +50,9 @@ import { useTranslation } from "react-i18next";
 import { letterScheduler } from "./utils/letterScheduler";
 import { LetterReminder } from "./components/FutureLetter/LetterReminder";
 import { LetterReader } from "./components/FutureLetter/LetterReader";
+import { onAuthStateChanged, signInAnonymously } from "firebase/auth";
+import { auth } from "./lib/firebase";
+import { firebaseService } from "./services/firebaseService";
 
 type TabType =
   | "home"
@@ -62,6 +68,7 @@ type TabType =
   | "audio"
   | "cards"
   | "recovery"
+  | "achievements"
   | "faq";
 
 export default function App() {
@@ -93,10 +100,28 @@ export default function App() {
   const [countdownStr, setCountdownStr] = useState<string>("");
 
   useEffect(() => {
+    // Firebase Auth sync
+    const unsubAuth = onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        const state = db.getGamificationState();
+        await firebaseService.updateUserProfile(user.uid, state, "User_" + user.uid.slice(0, 4));
+      } else {
+        try {
+          await signInAnonymously(auth);
+        } catch (e) {
+          console.error("Firebase auth failed", e);
+        }
+      }
+    });
+
     if (localStorage.getItem("coachTooltipDismissed") !== "true") {
       const timer = setTimeout(() => setShowCoachTooltip(true), 3000);
-      return () => clearTimeout(timer);
+      return () => {
+        unsubAuth();
+        clearTimeout(timer);
+      };
     }
+    return () => unsubAuth();
   }, []);
 
   const dismissCoachTooltip = (e?: React.MouseEvent) => {
@@ -228,7 +253,8 @@ export default function App() {
       title: t("Protection", "Защита"),
       items: [
         { id: "home", icon: Shield, label: t("Triggers", "Триггеры") },
-        { id: "insights", icon: Activity, label: t("Progress", "Прогресс") },
+        { id: "insights", icon: Activity, label: t("Insights", "Статистика") },
+        { id: "achievements", icon: Trophy, label: t("Achievements", "Достижения") },
         { id: "recovery", icon: Timer, label: t("Recovery", "Восстановление") },
       ],
     },
@@ -412,12 +438,15 @@ export default function App() {
                 {activeTab === "support" && <SupportTab />}
                 {activeTab === "insights" && <InsightsTab />}
                 {activeTab === "settings" && <SettingsTab />}
-                {activeTab === "recovery" && <RecoveryTab />}
+                {activeTab === "recovery" && <RecoveryTab onNavigate={setActiveTab} />}
+                {activeTab === "achievements" && <AchievementsTab />}
                 {activeTab === "faq" && <FAQTab />}
               </motion.div>
             )}
           </AnimatePresence>
         </main>
+
+        <AchievementNotification />
 
         {/* Global AI Friend Floating Button */}
         <motion.div
@@ -510,6 +539,7 @@ export default function App() {
             {[
               { id: "home", icon: Shield, label: t("Home", "Главная") },
               { id: "journal", icon: BookOpen, label: t("Journal", "Дневник") },
+              { id: "achievements", icon: Trophy, label: t("Achievements", "Достижения") },
               { id: "garden", icon: Leaf, label: t("Garden", "Сад") },
               { id: "cards", icon: Sparkles, label: t("Cards", "Карты") },
               { id: "menu", icon: Menu, label: "" },

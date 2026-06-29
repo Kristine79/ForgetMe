@@ -3,7 +3,11 @@ import { useTranslation } from "react-i18next";
 import { Timer, Trophy, Clock, Target, Calendar } from "lucide-react";
 import { db, subscribe } from "../utils/db";
 
-export const RecoveryTab: React.FC = () => {
+interface RecoveryTabProps {
+  onNavigate?: (tab: any) => void;
+}
+
+export const RecoveryTab: React.FC<RecoveryTabProps> = ({ onNavigate }) => {
   const { t } = useTranslation();
   const [gardenState, setGardenState] = useState(db.getGardenState());
   const [now, setNow] = useState(Date.now());
@@ -85,7 +89,10 @@ export const RecoveryTab: React.FC = () => {
           </span>
         </div>
 
-        <div className="bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] border-none rounded-2xl p-5 flex flex-col items-center text-center">
+        <button 
+          onClick={() => onNavigate?.("achievements")}
+          className="bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] border-none rounded-2xl p-5 flex flex-col items-center text-center hover:border-purple-500/50 transition-all"
+        >
           <Target className="w-6 h-6 text-purple-400 mb-2" />
           <span className="text-3xl font-bold text-white">
             {gardenState.unlockedSpecies.length}
@@ -93,7 +100,7 @@ export const RecoveryTab: React.FC = () => {
           <span className="text-[10px] uppercase tracking-wider text-zinc-500 font-bold mt-1">
             {t("Milestones Reached", "Достигнуто этапов")}
           </span>
-        </div>
+        </button>
       </div>
 
       <div className="bg-purple-500/10 border border-purple-500/20 rounded-2xl p-4 mt-6 flex items-start gap-4">

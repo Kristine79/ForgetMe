@@ -1,6 +1,6 @@
 {
   "name": "ForgetMe",
-  "description": "A privacy-first progressive web app that helps you pause and practice mindfulness before checking an ex-partner's profiles after a breakup.",
+  "description": "A privacy-first progressive web app for breakup recovery, featuring trigger management, emotional journaling, achievements, and an anonymous community leaderboard.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

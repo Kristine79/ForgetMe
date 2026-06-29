@@ -9,6 +9,9 @@ import {
   AntiRelapsePlan,
 } from "../types";
 import { processGardenAction } from "./gardenEngine";
+import { checkAchievements } from "./gamification";
+import { firebaseService } from "../services/firebaseService";
+import { auth } from "../lib/firebase";
 
 // Simple pub/sub system to notify components when data changes
 type DBEvent =
@@ -24,8 +27,10 @@ type DBEvent =
   | "futureLetters"
   | "triggerZones"
   | "locationRecords"
-  | "audioAnchors";
-const listeners: Record<DBEvent, Set<() => void>> = {
+  | "audioAnchors"
+  | "gamification"
+  | "achievementUnlocked";
+const listeners: Record<DBEvent, Set<(data?: any) => void>> = {
   urges: new Set(),
   journals: new Set(),
   cards: new Set(),
@@ -39,17 +44,19 @@ const listeners: Record<DBEvent, Set<() => void>> = {
   triggerZones: new Set(),
   locationRecords: new Set(),
   audioAnchors: new Set(),
+  gamification: new Set(),
+  achievementUnlocked: new Set(),
 };
 
-export function subscribe(event: DBEvent, callback: () => void): () => void {
+export function subscribe(event: DBEvent, callback: (data?: any) => void): () => void {
   listeners[event].add(callback);
   return () => {
     listeners[event].delete(callback);
   };
 }
 
-function notify(event: DBEvent) {
-  listeners[event].forEach((cb) => cb());
+function notify(event: DBEvent, data?: any) {
+  listeners[event].forEach((cb) => cb(data));
 }
 
 // Default system reality checks
@@ -345,6 +352,17 @@ export const db = {
       localStorage.setItem("ncs_triggerZones", JSON.stringify([]));
       localStorage.setItem("ncs_locationRecords", JSON.stringify([]));
       localStorage.setItem("ncs_audioAnchors", JSON.stringify([]));
+      localStorage.setItem(
+        "ncs_gamification",
+        JSON.stringify({
+          totalJournalEntries: 0,
+          totalUrgeIntercepts: 0,
+          currentStreak: 0,
+          longestStreak: 0,
+          lastActionTimestamp: null,
+          unlockedAchievements: [],
+        }),
+      );
     }
   },
 
@@ -373,6 +391,14 @@ export const db = {
     list.unshift(newUrge);
     localStorage.setItem("ncs_urges", JSON.stringify(list));
     notify("urges");
+
+    // Sync to Firebase
+    if (auth.currentUser) {
+      firebaseService.addUrge(auth.currentUser.uid, newUrge);
+    }
+
+    // Update gamification for urge intercept
+    db.updateGamification("urge_intercepts");
   },
 
   // Journals
@@ -392,6 +418,14 @@ export const db = {
     list.unshift(newEntry);
     localStorage.setItem("ncs_journals", JSON.stringify(list));
     notify("journals");
+
+    // Sync to Firebase
+    if (auth.currentUser) {
+      firebaseService.addJournal(auth.currentUser.uid, newEntry);
+    }
+
+    // Update gamification for journal entry
+    db.updateGamification("journal_count");
   },
   deleteJournal: (id: string) => {
     const list = db.getJournals().filter((x) => x.id !== id);
@@ -503,6 +537,9 @@ export const db = {
       const gardenState = db.getGardenState();
       const result = processGardenAction("protection_activated", gardenState);
       db.updateGardenState(result);
+
+      // Update gamification for protection mode
+      db.updateGamification("protection_mode", hours);
     }
     notify("protection");
   },
@@ -675,6 +712,71 @@ export const db = {
     const list = db.getAudioAnchors().filter((a: any) => a.id !== id);
     localStorage.setItem("ncs_audioAnchors", JSON.stringify(list));
     notify("audioAnchors");
+  },
+
+  // Gamification
+  getGamificationState: (): any => {
+    const defaultState = {
+      totalJournalEntries: 0,
+      totalUrgeIntercepts: 0,
+      currentStreak: 0,
+      longestStreak: 0,
+      lastActionTimestamp: null,
+      unlockedAchievements: [],
+    };
+    try {
+      const stored = localStorage.getItem("ncs_gamification");
+      return stored ? JSON.parse(stored) : defaultState;
+    } catch {
+      return defaultState;
+    }
+  },
+  updateGamification: (type: "journal_count" | "urge_intercepts" | "protection_mode", value: number = 1) => {
+    const state = db.getGamificationState();
+    const now = Date.now();
+    const oneDay = 24 * 60 * 60 * 1000;
+
+    if (type === "journal_count") state.totalJournalEntries += value;
+    if (type === "urge_intercepts") state.totalUrgeIntercepts += value;
+    
+    // Streak logic
+    if (state.lastActionTimestamp) {
+      const last = new Date(state.lastActionTimestamp).setHours(0, 0, 0, 0);
+      const today = new Date(now).setHours(0, 0, 0, 0);
+      const diff = (today - last) / oneDay;
+
+      if (diff === 1) {
+        state.currentStreak += 1;
+      } else if (diff > 1) {
+        state.currentStreak = 1;
+      }
+    } else {
+      state.currentStreak = 1;
+    }
+
+    if (state.currentStreak > state.longestStreak) {
+      state.longestStreak = state.currentStreak;
+    }
+
+    state.lastActionTimestamp = now;
+
+    // Check achievements
+    const newlyUnlocked = checkAchievements(state);
+
+    if (newlyUnlocked.length > 0) {
+      newlyUnlocked.forEach((ach: any) => {
+        state.unlockedAchievements.push(ach.id);
+        notify("achievementUnlocked", ach);
+      });
+    }
+
+    localStorage.setItem("ncs_gamification", JSON.stringify(state));
+    notify("gamification");
+
+    // Sync to Firebase
+    if (auth.currentUser) {
+      firebaseService.updateUserProfile(auth.currentUser.uid, state, "User_" + auth.currentUser.uid.slice(0, 4));
+    }
   },
 
   // Database Management

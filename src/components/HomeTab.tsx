@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { Shield, BookOpen, Brain, AudioLines, Flame } from "lucide-react";
+import { Shield, BookOpen, Brain, AudioLines, Flame, Trophy } from "lucide-react";
 import { CardOfTheDay } from "./CardDeck/CardOfTheDay";
 import { cardDeckService } from "../services/cardDeckService";
 import type { Card } from "../types/cardDeck";
@@ -48,7 +48,20 @@ export const HomeTab: React.FC<HomeTabProps> = ({
           <h2 className="text-3xl font-bold text-white mb-2">
             {t("Welcome to ForgetMe", "Добро пожаловать в ForgetMe")}
           </h2>
-          <p className="text-zinc-400 text-base leading-relaxed">
+          <div className="flex items-center justify-center gap-2 mt-2">
+            <div className="bg-orange-500/10 border border-orange-500/20 px-3 py-1 rounded-full flex items-center gap-1.5">
+              <Flame className="w-4 h-4 text-orange-500 fill-orange-500" />
+              <span className="text-orange-400 font-bold text-sm">{currentStreak} {t("day streak", "дн. стрик")}</span>
+            </div>
+            <button 
+              onClick={() => onNavigate("achievements")}
+              className="bg-purple-500/10 border border-purple-500/20 px-3 py-1 rounded-full flex items-center gap-1.5"
+            >
+              <Trophy className="w-4 h-4 text-purple-400" />
+              <span className="text-purple-400 font-bold text-sm">{t("Achievements", "Достижения")}</span>
+            </button>
+          </div>
+          <p className="text-zinc-400 text-base leading-relaxed mt-4">
             {t(
               "Let's set up your safe space.",
               "Давайте настроим ваше безопасное пространство.",

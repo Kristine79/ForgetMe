@@ -30,14 +30,14 @@ export default function JournalTab() {
     useState<string>("All");
 
   const emotionsList = [
-    { id: "Loneliness", label: t("Loneliness", "Одиночество"), prompt: t("What part of your old routine do you miss most right now?", "По какой части вашей старой рутины вы сейчас скучаете больше всего?") },
-    { id: "Grief", label: t("Grief", "Горе"), prompt: t("Allow yourself to name one thing that feels like a loss today.", "Назовите одну вещь, которая сегодня ощущается как невосполнимая потеря.") },
-    { id: "Anger", label: t("Anger", "Гнев"), prompt: t("What boundary of yours was crossed? Write it without filtering.", "Какая ваша граница была нарушена? Пишите без цензуры.") },
-    { id: "Anxiety", label: t("Anxiety", "Тревога"), prompt: t("What is the 'worst case' your mind is painting? Let's look at it.", "Какой «худший сценарий» рисует ваш разум? Давайте взглянем на него.") },
-    { id: "Nostalgia", label: t("Nostalgia", "Ностальгия"), prompt: t("Is this a memory of reality, or a memory of a feeling? Describe the difference.", "Это воспоминание о реальности или воспоминание о чувстве? Опишите разницу.") },
-    { id: "FOMO", label: t("FOMO", "Страх упущенного"), prompt: t("What do you think you are missing out on? Is it real or imagined?", "Что, по-вашему, вы упускаете? Это реально или это воображение?") },
-    { id: "Hopeful", label: t("Hopeful", "Надежда"), prompt: t("What is one small thing you can do for yourself today?", "Что вы можете сделать для себя сегодня, даже самое маленькое?") },
-    { id: "Regret", label: t("Regret", "Сожаление"), prompt: t("If you could give your past self one piece of kind advice, what would it be?", "Если бы вы могли дать себе в прошлом один добрый совет, что бы это было?") },
+    { id: "Loneliness", label: t("Loneliness", "Одиночество"), emoji: "🧘", prompt: t("What part of your old routine do you miss most right now?", "По какой части вашей старой рутины вы сейчас скучаете больше всего?") },
+    { id: "Grief", label: t("Grief", "Горе"), emoji: "🥀", prompt: t("Allow yourself to name one thing that feels like a loss today.", "Назовите одну вещь, которая сегодня ощущается как невосполнимая потеря.") },
+    { id: "Anger", label: t("Anger", "Гнев"), emoji: "🔥", prompt: t("What boundary of yours was crossed? Write it without filtering.", "Какая ваша граница была нарушена? Пишите без цензуры.") },
+    { id: "Anxiety", label: t("Anxiety", "Тревога"), emoji: "🌪️", prompt: t("What is the 'worst case' your mind is painting? Let's look at it.", "Какой «худший сценарий» рисует ваш разум? Давайте взглянем на него.") },
+    { id: "Nostalgia", label: t("Nostalgia", "Ностальгия"), emoji: "🕰️", prompt: t("Is this a memory of reality, or a memory of a feeling? Describe the difference.", "Это воспоминание о реальности или воспоминание о чувстве? Опишите разницу.") },
+    { id: "FOMO", label: t("FOMO", "Страх упущенного"), emoji: "📱", prompt: t("What do you think you are missing out on? Is it real or imagined?", "Что, по-вашему, вы упускаете? Это реально или это воображение?") },
+    { id: "Hopeful", label: t("Hopeful", "Надежда"), emoji: "🌱", prompt: t("What is one small thing you can do for yourself today?", "Что вы можете сделать для себя сегодня, даже самое маленькое?") },
+    { id: "Regret", label: t("Regret", "Сожаление"), emoji: "⏮️", prompt: t("If you could give your past self one piece of kind advice, what would it be?", "Если бы вы могли дать себе в прошлом один добрый совет, что бы это было?") },
   ];
 
   const needsList = [
@@ -133,13 +133,14 @@ export default function JournalTab() {
                     key={emo.id}
                     type="button"
                     onClick={() => setEmotion(emo.label)}
-                    className={`px-3 py-1.5 rounded-xl text-sm border transition-all duration-300 ${
+                    className={`px-3 py-1.5 rounded-xl text-sm border transition-all duration-300 flex items-center gap-1.5 ${
                       emotion === emo.label
                         ? "bg-purple-500 text-white border-purple-500 shadow-[0_0_15px_rgba(168,85,247,0.4)] scale-105 font-bold"
                         : "bg-zinc-900 border-zinc-800 text-zinc-400 hover:border-zinc-700 hover:bg-zinc-800"
                     }`}
                   >
-                    {emo.label}
+                    <span>{emo.emoji}</span>
+                    <span>{emo.label}</span>
                   </button>
                 ))}
               </div>
@@ -326,7 +327,8 @@ export default function JournalTab() {
                     </button>
 
                     <div className="flex flex-wrap items-center gap-2 mb-2 text-[10px] text-zinc-500">
-                      <span className="bg-purple-500/10 text-purple-400 font-semibold px-2 py-0.5 rounded-full border border-purple-500/10">
+                      <span className="bg-purple-500/10 text-purple-400 font-semibold px-2 py-0.5 rounded-full border border-purple-500/10 flex items-center gap-1">
+                        <span>{emotionsList.find(e => e.label === entry.emotion || e.id === entry.emotion)?.emoji}</span>
                         {t(entry.emotion, entry.emotion)}
                       </span>
                       <span>•</span>
