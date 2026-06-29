@@ -335,7 +335,7 @@ export default function App() {
   ];
 
   return (
-    <div className="min-h-screen bg-bg-app text-zinc-200 font-sans selection:bg-brand/30 selection:text-brand flex flex-col pb-20 relative overflow-x-hidden">
+    <div className="min-h-screen bg-bg-app text-text-main font-sans selection:bg-brand/30 selection:text-brand flex flex-col pb-20 relative overflow-x-hidden">
       <AnimatePresence>
         {showOnboarding && (
           <Onboarding 
@@ -365,7 +365,20 @@ export default function App() {
             tabIndex={0}
             aria-label="Go to Home"
           >
-            <img src="/logo.svg" alt="ForgetMe Logo" className="h-8 w-auto" />
+            <div className="text-xl font-bold tracking-tight text-text-main flex items-center select-none">
+              <span className="font-sans font-medium">Forget</span>
+              <motion.span
+                animate={{ opacity: [1, 0.4, 1], scale: [1, 1.1, 1] }}
+                transition={{
+                  duration: 3.5,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+                className="text-brand font-display lowercase"
+              >
+                me
+              </motion.span>
+            </div>
           </div>
         </header>
 
@@ -387,7 +400,23 @@ export default function App() {
                 transition={{ type: "spring", damping: 25, stiffness: 200 }}
                 className="fixed top-0 left-0 bottom-0 w-64 max-w-[80vw] bg-bg-card z-[100] border-r border-zinc-800/20 shadow-2xl flex flex-col"
               >
-                <div className="flex-1 overflow-y-auto py-6 pb-32">
+                <div className="flex-1 overflow-y-auto pb-32">
+                  <div className="px-6 py-8 border-b border-zinc-800/10 mb-2">
+                    <div className="text-2xl font-bold tracking-tight text-text-main flex items-center select-none">
+                      <span className="font-sans font-medium">Forget</span>
+                      <motion.span
+                        animate={{ opacity: [1, 0.4, 1], scale: [1, 1.1, 1] }}
+                        transition={{
+                          duration: 3.5,
+                          repeat: Infinity,
+                          ease: "easeInOut",
+                        }}
+                        className="text-brand font-display lowercase"
+                      >
+                        me
+                      </motion.span>
+                    </div>
+                  </div>
                   {MENU_GROUPS.map((group, idx) => (
                     <div key={idx} className="mb-4 px-4">
                       <h3 className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest mb-1 px-2">
@@ -495,17 +524,15 @@ export default function App() {
         <AchievementNotification />
 
         {/* Global AI Friend Floating Button */}
-        <motion.div
-          drag
-          dragConstraints={{ left: -300, right: 0, top: -500, bottom: 0 }}
-          dragElastic={0.1}
-          dragMomentum={false}
-          className={`fixed z-50 flex flex-col items-end transition-all duration-700 ease-in-out ${
-            isCoachMinimized ? "bottom-24 -right-10 hover:-right-8" : "bottom-24 right-4"
+        <div
+          className={`fixed z-50 flex flex-col items-end transition-all duration-700 cubic-bezier(0.4, 0, 0.2, 1) ${
+            showGlobalCoach ? "pointer-events-none opacity-0 scale-90 translate-y-10" : "pointer-events-auto opacity-100 scale-100 translate-y-0"
+          } ${
+            isCoachMinimized ? "bottom-24 -right-6" : "bottom-24 right-4"
           }`}
         >
           <AnimatePresence>
-            {showCoachTooltip && !isCoachMinimized && (
+            {showCoachTooltip && !isCoachMinimized && !showGlobalCoach && (
               <motion.div
                 initial={{ opacity: 0, y: 10, scale: 0.9 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -542,12 +569,14 @@ export default function App() {
                   dismissCoachTooltip();
                 }
               }}
-              className={`bg-purple-500 rounded-full shadow-lg shadow-purple-500/20 text-white transition-all duration-500 ${
-                isCoachMinimized ? "p-3 pr-12 opacity-60 hover:opacity-100 scale-90" : "p-4 hover:scale-105 active:scale-95"
+              className={`bg-purple-600 rounded-full shadow-2xl text-white transition-all duration-500 flex items-center justify-center ${
+                isCoachMinimized 
+                  ? "w-12 h-12 translate-x-4 opacity-40 hover:opacity-100 hover:translate-x-0" 
+                  : "w-14 h-14 hover:scale-110 active:scale-90 shadow-purple-500/40"
               }`}
               aria-label="Talk to AI Friend"
             >
-              <Brain strokeWidth={1.5} className="w-6 h-6" />
+              <Brain strokeWidth={2} className={`${isCoachMinimized ? "w-5 h-5 -translate-x-3" : "w-6 h-6"}`} />
             </button>
 
             {!isCoachMinimized && (
@@ -563,12 +592,15 @@ export default function App() {
               </button>
             )}
           </div>
-        </motion.div>
+        </div>
 
         {/* Global Coach Dialog Modal */}
         <CoachDialog
           open={showGlobalCoach}
-          onClose={() => setShowGlobalCoach(false)}
+          onClose={() => {
+            setShowGlobalCoach(false);
+            setIsCoachMinimized(true);
+          }}
         />
 
         {/* Letter Reader Modal */}

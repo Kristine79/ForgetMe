@@ -78,4 +78,4 @@ export interface GamificationState {
   unlockedAchievements: string[]; // IDs
 }
 
-export type AppTheme = "deep-ocean" | "forest" | "sunset" | "lavender";
+export type AppTheme = "deep-ocean" | "forest" | "sunset" | "lavender" | "blueberry";

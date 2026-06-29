@@ -57,45 +57,45 @@ export const AchievementNotification: React.FC = () => {
             initial={{ scale: 0.9, opacity: 0, y: 20 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.9, opacity: 0, y: 20 }}
-            className="bg-[#1a1a1a] border border-zinc-800 rounded-[2.5rem] p-8 max-w-sm w-full shadow-2xl text-center relative overflow-hidden"
+            className="bg-bg-card border border-white/5 rounded-[2.5rem] p-8 max-w-sm w-full shadow-2xl text-center relative overflow-hidden"
           >
             {/* Background Glow */}
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-32 bg-purple-500/20 blur-[60px] rounded-full" />
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-32 bg-brand/20 blur-[60px] rounded-full" />
 
             <button
               onClick={() => setActiveAchievement(null)}
-              className="absolute top-4 right-4 p-2 text-zinc-500 hover:text-white transition-colors"
+              className="absolute top-4 right-4 p-2 text-text-main/20 hover:text-text-main transition-colors"
             >
               <X className="w-6 h-6" />
             </button>
 
             <div className="mb-6 relative">
-              <div className="w-24 h-24 bg-gradient-to-br from-purple-500/20 to-pink-500/20 rounded-full flex items-center justify-center mx-auto border border-purple-500/30">
+              <div className="w-24 h-24 bg-brand/10 rounded-full flex items-center justify-center mx-auto border border-brand/20">
                 <span className="text-5xl">{activeAchievement.icon}</span>
               </div>
               <motion.div
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 transition={{ delay: 0.3, type: "spring" }}
-                className="absolute -bottom-2 -right-2 w-10 h-10 bg-amber-400 rounded-full flex items-center justify-center shadow-lg border-4 border-[#1a1a1a]"
+                className="absolute -bottom-2 -right-2 w-10 h-10 bg-brand rounded-full flex items-center justify-center shadow-lg border-4 border-bg-card"
               >
-                <Trophy className="w-5 h-5 text-amber-900" />
+                <Trophy className="w-5 h-5 text-white" />
               </motion.div>
             </div>
 
-            <h3 className="text-zinc-500 text-xs font-bold uppercase tracking-[0.2em] mb-2">
+            <h3 className="text-text-main/40 text-xs font-bold uppercase tracking-[0.2em] mb-2">
               Достижение получено!
             </h3>
-            <h2 className="text-2xl font-bold text-white mb-3 tracking-tight">
+            <h2 className="text-2xl font-bold text-text-main mb-3 tracking-tight">
               {activeAchievement.title}
             </h2>
-            <p className="text-zinc-400 text-base leading-relaxed mb-8">
+            <p className="text-text-main/50 text-base leading-relaxed mb-8">
               {activeAchievement.description}
             </p>
 
             <button
               onClick={() => setActiveAchievement(null)}
-              className="w-full py-4 bg-purple-600 hover:bg-purple-500 text-white font-bold rounded-2xl transition-all shadow-lg shadow-purple-900/20 active:scale-[0.98]"
+              className="w-full py-4 bg-brand hover:bg-brand-dark text-white font-bold rounded-2xl transition-all shadow-lg shadow-brand/20 active:scale-[0.98]"
             >
               Круто!
             </button>

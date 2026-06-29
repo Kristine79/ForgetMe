@@ -32,7 +32,7 @@ const Card = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={`rounded-2xl border border-zinc-200 bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-2xl border-none text-zinc-200 ${className || ""}`}
+    className={`bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-2xl border border-white/5 text-text-main ${className || ""}`}
     {...props}
   />
 ));
@@ -91,29 +91,29 @@ export const LetterEnvelope: React.FC<LetterEnvelopeProps> = ({
     // Открытое письмо
     return (
       <Card
-        className={`relative overflow-hidden cursor-pointer hover:shadow-lg transition-all`}
+        className={`relative overflow-hidden cursor-pointer hover:shadow-lg transition-all border border-white/5 bg-bg-inner/30`}
         onClick={onClick}
       >
         <div
-          className={`absolute inset-0 bg-purple-500/10 ${gradient} opacity-10`}
+          className={`absolute inset-0 bg-brand/10 ${gradient} opacity-10`}
         />
         <div className="relative p-4">
-          <div className="flex items-start gap-3">
-            <div className="text-4xl">{MOOD_EMOJIS[letter.mood] || "💌"}</div>
+          <div className="flex items-start gap-4">
+            <div className="text-4xl filter drop-shadow-md">{MOOD_EMOJIS[letter.mood] || "💌"}</div>
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2">
-                <h3 className="font-semibold text-zinc-800 dark:text-zinc-200 truncate">
-                  {letter.title}
+                <h3 className="font-bold text-text-main truncate tracking-tight">
+                   {letter.title}
                 </h3>
                 {letter.reaction && (
                   <span className="text-xl">{letter.reaction}</span>
                 )}
               </div>
-              <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-0.5 line-clamp-2">
+              <p className="text-sm text-text-main/40 mt-1 line-clamp-2 leading-relaxed">
                 {letter.content}
               </p>
-              <div className="flex items-center gap-2 mt-2">
-                <Badge variant="outline" className="text-sm">
+              <div className="flex items-center gap-2 mt-3">
+                <Badge variant="outline" className="text-[10px] uppercase font-bold tracking-wider text-brand border-brand/20 bg-brand/5">
                   <MailOpen className="w-3 h-3 mr-1" />
                   Прочитано{" "}
                   {letter.readAt
@@ -122,7 +122,7 @@ export const LetterEnvelope: React.FC<LetterEnvelopeProps> = ({
                 </Badge>
               </div>
             </div>
-            <ChevronRight strokeWidth={1.5} className="w-5 h-5 text-zinc-400 flex-shrink-0" />
+            <ChevronRight strokeWidth={2} className="w-5 h-5 text-brand/50 flex-shrink-0 mt-1" />
           </div>
         </div>
       </Card>
@@ -135,13 +135,13 @@ export const LetterEnvelope: React.FC<LetterEnvelopeProps> = ({
       className={`relative overflow-hidden cursor-pointer transition-all duration-500 ${
         isAnimating
           ? "scale-105 shadow-2xl"
-          : "hover:shadow-lg hover:-tranzinc-y-0.5"
-      } ${isDelivered ? "border-purple-300 dark:border-purple-700" : "border-gray-200 dark:border-gray-700"}`}
+          : "hover:shadow-lg hover:-translate-y-0.5"
+      } ${isDelivered ? "border-brand/40 bg-bg-inner/50" : "border-white/5 bg-bg-card"}`}
       onClick={onClick}
     >
       {/* Фон */}
       <div
-        className={`absolute inset-0 bg-purple-500/10 ${gradient} ${
+        className={`absolute inset-0 bg-brand/10 ${gradient} ${
           isDelivered ? "opacity-20" : "opacity-5"
         } transition-opacity duration-500`}
       />
@@ -180,12 +180,12 @@ export const LetterEnvelope: React.FC<LetterEnvelopeProps> = ({
         {/* Печать */}
         <div className="absolute top-3 right-3">
           {isDelivered ? (
-            <div className="w-10 h-10 rounded-full bg-purple-100 dark:bg-purple-900/50 flex items-center justify-center animate-pulse">
-              <Sparkles strokeWidth={1.5} className="w-5 h-5 text-purple-500" />
+            <div className="w-10 h-10 rounded-full bg-brand/10 border border-brand/20 flex items-center justify-center animate-pulse">
+              <Sparkles strokeWidth={1.5} className="w-5 h-5 text-brand" />
             </div>
           ) : (
-            <div className="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
-              <Lock strokeWidth={1.5} className="w-4 h-4 text-zinc-400" />
+            <div className="w-10 h-10 rounded-full bg-bg-inner border border-white/5 flex items-center justify-center">
+              <Lock strokeWidth={1.5} className="w-4 h-4 text-text-main/20" />
             </div>
           )}
         </div>
@@ -193,7 +193,7 @@ export const LetterEnvelope: React.FC<LetterEnvelopeProps> = ({
         {/* Иконка конверта */}
         <div className="mb-3">
           <div
-            className={`text-4xl transition-all duration-300 ${
+            className={`text-4xl transition-all duration-300 filter drop-shadow-md ${
               isDelivered ? "animate-bounce" : ""
             }`}
           >
@@ -203,19 +203,19 @@ export const LetterEnvelope: React.FC<LetterEnvelopeProps> = ({
 
         {/* Информация */}
         <div>
-          <h3 className="font-semibold text-zinc-800 dark:text-zinc-200 truncate pr-12">
+          <h3 className="font-bold text-text-main truncate pr-12 tracking-tight">
             {letter.title}
           </h3>
 
-          <div className="flex items-center gap-2 mt-1">
+          <div className="flex items-center gap-2 mt-2">
             {isDelivered ? (
-              <Badge className="bg-purple-100 dark:bg-purple-900/50 text-purple-400 dark:text-purple-300 text-sm">
+              <Badge className="bg-brand/10 text-brand border-brand/20 text-[10px] uppercase font-bold tracking-wider">
                 <MailOpen className="w-3 h-3 mr-1" />
                 Доставлено
               </Badge>
             ) : (
-              <Badge variant="outline" className="text-sm">
-                <Clock strokeWidth={1.5} className="w-3 h-3 mr-1" />
+              <Badge variant="outline" className="text-[10px] uppercase font-bold tracking-wider text-text-main/40 border-white/5">
+                <Clock strokeWidth={1.5} className="w-3 h-3 mr-1 text-brand" />
                 {daysLeft === 0
                   ? "Сегодня"
                   : daysLeft === 1
@@ -223,13 +223,13 @@ export const LetterEnvelope: React.FC<LetterEnvelopeProps> = ({
                     : `${daysLeft} ${daysLeft < 5 ? "дня" : "дней"}`}
               </Badge>
             )}
-            <Badge variant="outline" className="text-sm">
+            <Badge variant="outline" className="text-[10px] border-white/5 bg-bg-inner/50">
               {MOOD_EMOJIS[letter.mood]}
             </Badge>
           </div>
 
           {/* Дата */}
-          <p className="text-sm text-zinc-400 mt-2">
+          <p className="text-[11px] text-text-main/30 mt-3 font-medium uppercase tracking-wider">
             {isDelivered
               ? `Доставлено: ${new Date(letter.deliveryDate).toLocaleDateString(
                   "ru-RU",

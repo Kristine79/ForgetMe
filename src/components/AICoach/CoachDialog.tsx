@@ -17,29 +17,51 @@ export const CoachDialog: React.FC<CoachDialogProps> = ({ open, onClose }) => {
   const [messages, setMessages] = useState<CoachMessage[]>([]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [isCollapsed, setIsCollapsed] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (open && messages.length === 0) {
+      const initialText = i18n.language === "ru" 
+        ? "Привет. Я здесь, чтобы поддержать тебя. Чувствовать сильную тягу, боль или растерянность в этом процессе — абсолютно нормально. Что у тебя на уме прямо сейчас? Можешь написать или просто нажать на микрофон и выговориться."
+        : "Hello. I'm here to support you. It's totally normal to feel strong urges, pain, or confusion during this process. What's on your mind right now? You can write or just tap the microphone and speak out.";
+      
+      const initialButtons = i18n.language === "ru"
+        ? ["Мне очень плохо прямо сейчас", "Я хочу написать ему/ей", "Просто побудем в тишине"]
+        : ["I feel very bad right now", "I want to write to them", "Let's just stay in silence"];
+
       setMessages([
         {
           id: "initial",
           sender: "coach",
-          text: t(
-            "Hello. I'm here to support you. It's totally normal to feel strong urges during this process. What's on your mind right now?",
-          ),
+          text: initialText,
           timestamp: Date.now(),
+          quickReplies: initialButtons,
         },
       ]);
     }
-  }, [open, messages.length, t]);
+  }, [open, messages.length, i18n.language]);
 
   useEffect(() => {
     if (messagesEndRef.current) {
       messagesEndRef.current.scrollIntoView({ behavior: "smooth" });
     }
-  }, [messages, isCollapsed]);
+  }, [messages]);
+
+  const parseCoachResponse = (response: string) => {
+    if (response.includes("[BUTTONS]")) {
+      const parts = response.split("[BUTTONS]");
+      const text = parts[0].trim();
+      try {
+        const buttonsText = parts[1].trim();
+        const buttons = JSON.parse(buttonsText);
+        return { text, buttons: Array.isArray(buttons) ? buttons : [] };
+      } catch (e) {
+        console.error("Failed to parse buttons", e);
+        return { text: response, buttons: [] };
+      }
+    }
+    return { text: response, buttons: [] };
+  };
 
   const handleSend = async (text: string = input) => {
     if (!text.trim() || isLoading) return;
@@ -71,20 +93,23 @@ export const CoachDialog: React.FC<CoachDialogProps> = ({ open, onClose }) => {
         lastJournalEntry: lastJournal,
       };
 
-      const reply = await sendCoachMessage(
+      const replyRaw = await sendCoachMessage(
         text,
         messages,
         context,
         i18n.language,
       );
 
+      const { text: replyText, buttons } = parseCoachResponse(replyRaw);
+
       setMessages((prev) => [
         ...prev,
         {
           id: (Date.now() + 1).toString(),
           sender: "coach",
-          text: reply,
+          text: replyText,
           timestamp: Date.now(),
+          quickReplies: buttons,
         },
       ]);
     } catch (e) {
@@ -96,21 +121,12 @@ export const CoachDialog: React.FC<CoachDialogProps> = ({ open, onClose }) => {
 
   if (!open) return null;
 
-  const toggleCollapse = () => setIsCollapsed(!isCollapsed);
+  const lastMessage = messages[messages.length - 1];
+  const showQuickReplies = lastMessage?.sender === "coach" && !isLoading && lastMessage.quickReplies;
 
   return (
-    <div
-      className={`fixed z-50 flex transition-all duration-500 ${
-        isCollapsed
-          ? "bottom-24 right-4 items-end justify-end pointer-events-none"
-          : "inset-0 items-center justify-center p-4 bg-black/80 backdrop-blur-md"
-      }`}
-    >
-      <div
-        className={`bg-[#1a1a1a] w-full max-w-md rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] flex flex-col border border-zinc-800 overflow-hidden transition-all duration-500 pointer-events-auto ${
-          isCollapsed ? "h-[500px] w-[350px] scale-90 opacity-0 pointer-events-none translate-x-20 translate-y-20" : "h-[85vh] max-h-[850px]"
-        }`}
-      >
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+      <div className="bg-[#1a1a1a] w-full max-w-md h-[85vh] max-h-[850px] rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] flex flex-col border border-zinc-800 overflow-hidden transition-all duration-500">
         {/* Header */}
         <div className="px-5 py-4 flex items-center justify-between bg-[#1a1a1a] border-b border-zinc-800">
           <div className="flex items-center gap-3">
@@ -119,7 +135,7 @@ export const CoachDialog: React.FC<CoachDialogProps> = ({ open, onClose }) => {
             </div>
             <div>
               <h2 className="font-display tracking-tight text-zinc-100 text-xl leading-none">
-                AI Friend
+                FORGETME AI
               </h2>
               <div className="flex items-center gap-1.5 mt-1">
                 <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
@@ -129,14 +145,8 @@ export const CoachDialog: React.FC<CoachDialogProps> = ({ open, onClose }) => {
           </div>
           <div className="flex items-center gap-1">
             <button
-              onClick={toggleCollapse}
-              title={isCollapsed ? t("Expand") : t("Collapse")}
-              className="p-2 text-zinc-500 hover:text-zinc-200 rounded-xl hover:bg-zinc-800 transition-colors"
-            >
-              <div className={`w-4 h-4 border-2 border-zinc-500 rounded-sm transition-all ${isCollapsed ? "bg-zinc-500" : "group-hover:border-zinc-200"}`} />
-            </button>
-            <button
               onClick={onClose}
+              title={t("Minimize", "Свернуть")}
               className="p-2 text-zinc-500 hover:text-zinc-200 rounded-xl hover:bg-zinc-800 transition-colors"
             >
               <X strokeWidth={1.5} className="w-5 h-5" />
@@ -167,8 +177,8 @@ export const CoachDialog: React.FC<CoachDialogProps> = ({ open, onClose }) => {
               </div>
             </div>
           )}
-          {messages.length < 3 && !isLoading && (
-            <QuickReplies onReply={handleSend} />
+          {showQuickReplies && (
+            <QuickReplies replies={lastMessage.quickReplies || []} onReply={handleSend} />
           )}
           <div ref={messagesEndRef} />
         </div>

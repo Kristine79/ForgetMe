@@ -3,6 +3,7 @@ export interface CoachMessage {
   sender: "user" | "coach";
   text: string;
   timestamp: number;
+  quickReplies?: string[];
 }
 
 export interface CoachContext {

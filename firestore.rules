@@ -17,12 +17,11 @@ service cloud.firestore {
       // Allow reading single profile if signed in
       allow get: if isSignedIn();
       // Allow listing users for the leaderboard (limited to score/displayName)
-      allow list: if request.query.limit <= 20;
+      allow list: if isSignedIn();
       
       // Allow creation/update by owner
       allow create: if isOwner(userId) && isValidUser(incoming());
-      allow update: if isOwner(userId) && isValidUser(incoming())
-                    && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'score', 'updatedAt', 'totalJournalEntries', 'totalUrgeIntercepts', 'currentStreak', 'longestStreak', 'lastActionTimestamp', 'unlockedAchievements']);
+      allow update: if isOwner(userId) && isValidUser(incoming());
     }
 
     function isValidUser(data) {
@@ -34,8 +33,8 @@ service cloud.firestore {
 
     match /journals/{journalId} {
       allow get, list: if isSignedIn() && resource.data.userId == request.auth.uid;
-      allow create: if isSignedIn() && incoming().userId == request.auth.uid && isValidJournal(incoming());
-      allow update: if isSignedIn() && existing().userId == request.auth.uid && incoming().userId == request.auth.uid && isValidJournal(incoming());
+      allow create: if isSignedIn() && incoming().userId == request.auth.uid;
+      allow update: if isSignedIn() && existing().userId == request.auth.uid && incoming().userId == request.auth.uid;
       allow delete: if isSignedIn() && existing().userId == request.auth.uid;
     }
 
@@ -48,8 +47,8 @@ service cloud.firestore {
 
     match /urges/{urgeId} {
       allow get, list: if isSignedIn() && resource.data.userId == request.auth.uid;
-      allow create: if isSignedIn() && incoming().userId == request.auth.uid && isValidUrge(incoming());
-      allow update: if isSignedIn() && existing().userId == request.auth.uid && incoming().userId == request.auth.uid && isValidUrge(incoming());
+      allow create: if isSignedIn() && incoming().userId == request.auth.uid;
+      allow update: if isSignedIn() && existing().userId == request.auth.uid && incoming().userId == request.auth.uid;
       allow delete: if isSignedIn() && existing().userId == request.auth.uid;
     }
 

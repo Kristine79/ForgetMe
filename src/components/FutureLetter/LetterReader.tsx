@@ -44,49 +44,49 @@ export const LetterReader: React.FC<LetterReaderProps> = ({
   );
 
   return (
-    <div className="fixed inset-0 bg-zinc-900/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 bg-bg-main/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
       <div className="w-full max-w-lg">
         {!isRevealed ? (
           <div className="text-center animate-pulse">
             <div className="text-8xl mb-4">✉️</div>
-            <p className="text-white text-xl font-medium">
+            <p className="text-text-main text-xl font-medium">
               {t("Opening letter...", "Открываю письмо...")}
             </p>
           </div>
         ) : !showReaction ? (
-          <div className="bg-white dark:bg-zinc-900 p-6 rounded-2xl max-h-[80vh] overflow-y-auto animate-scale-in relative border border-zinc-200 dark:border-zinc-700 shadow-xl">
+          <div className="bg-bg-card p-6 rounded-2xl max-h-[80vh] overflow-y-auto animate-scale-in relative border border-white/5 shadow-xl">
             {letter.isRead && (
               <button
                 onClick={onClose}
-                className="absolute top-4 right-4 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200"
+                className="absolute top-4 right-4 text-text-main/40 hover:text-text-main cursor-pointer"
               >
                 <X strokeWidth={1.5} className="w-5 h-5" />
               </button>
             )}
             <div className="text-center mb-6">
-              <div className="inline-block bg-purple-100 dark:bg-purple-900/50 rounded-full px-3 py-1 text-sm text-purple-600 dark:text-purple-300 font-medium">
+              <div className="inline-block bg-brand/20 rounded-full px-3 py-1 text-sm text-brand font-medium">
                 📅 {t("Written", "Написано")} {daysAgo}{" "}
                 {t("days ago", "дней назад")}
               </div>
-              <p className="text-sm text-zinc-400 mt-2">
+              <p className="text-sm text-text-main/30 mt-2">
                 {new Date(letter.writtenAt).toLocaleDateString()}
               </p>
             </div>
 
-            <div className="prose dark:prose-invert max-w-none">
-              <h2 className="text-2xl font-bold text-center text-purple-700 dark:text-purple-300 mb-4">
+            <div className="prose prose-invert max-w-none">
+              <h2 className="text-2xl font-bold text-center text-brand mb-4">
                 {letter.title}
               </h2>
-              <div className="text-zinc-700 dark:text-zinc-200 whitespace-pre-wrap leading-relaxed">
+              <div className="text-text-main/80 whitespace-pre-wrap leading-relaxed">
                 {letter.content}
               </div>
             </div>
 
             {!letter.isRead && (
               <>
-                <div className="my-6 border-t border-dashed border-zinc-200 dark:border-zinc-700" />
+                <div className="my-6 border-t border-dashed border-white/5" />
                 <div className="text-center">
-                  <p className="text-base text-zinc-500 dark:text-zinc-400 mb-4">
+                  <p className="text-base text-text-main/50 mb-4">
                     {t(
                       "How do you feel after reading this letter?",
                       "Как ты себя чувствуешь, прочитав это письмо?",
@@ -94,7 +94,7 @@ export const LetterReader: React.FC<LetterReaderProps> = ({
                   </p>
                   <button
                     onClick={() => setShowReaction(true)}
-                    className="py-2.5 px-6 rounded-2xl font-medium text-white bg-purple-500/10   hover: hover: transition-colors"
+                    className="py-2.5 px-6 rounded-2xl font-medium text-text-main bg-brand/10 border border-brand/20 hover:bg-brand/20 transition-colors cursor-pointer"
                   >
                     {t("Share reaction", "Поделиться реакцией")}
                   </button>
@@ -103,8 +103,8 @@ export const LetterReader: React.FC<LetterReaderProps> = ({
             )}
           </div>
         ) : (
-          <div className="bg-white dark:bg-zinc-900 p-6 rounded-2xl animate-scale-in border border-zinc-200 dark:border-zinc-700 shadow-xl">
-            <h3 className="text-2xl font-bold tracking-tight text-center mb-4 text-zinc-200">
+          <div className="bg-bg-card p-6 rounded-2xl animate-scale-in border border-white/5 shadow-xl">
+            <h3 className="text-2xl font-bold tracking-tight text-center mb-4 text-text-main">
               {t("Your reaction ✨", "Твоя реакция ✨")}
             </h3>
 
@@ -113,10 +113,10 @@ export const LetterReader: React.FC<LetterReaderProps> = ({
                 <button
                   key={emoji}
                   onClick={() => setSelectedReaction(emoji)}
-                  className={`text-4xl p-2 rounded-2xl transition-all ${
+                  className={`text-4xl p-2 rounded-2xl transition-all cursor-pointer ${
                     selectedReaction === emoji
-                      ? "bg-purple-100 dark:bg-purple-900/50 scale-125 ring-2 ring-purple-400"
-                      : "hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                      ? "bg-brand/20 scale-125 ring-2 ring-brand"
+                      : "hover:bg-bg-inner"
                   }`}
                 >
                   {emoji}
@@ -125,7 +125,7 @@ export const LetterReader: React.FC<LetterReaderProps> = ({
             </div>
 
             <div className="mb-6">
-              <label className="text-sm font-medium text-zinc-500 dark:text-zinc-400 mb-2 block">
+              <label className="text-sm font-medium text-text-main/40 mb-2 block">
                 {t(
                   "What do you want to say to yourself right now?",
                   "Что ты хочешь сказать себе сейчас?",
@@ -139,14 +139,14 @@ export const LetterReader: React.FC<LetterReaderProps> = ({
                   "Например: 'Я горжусь тем, как далеко я зашла'",
                 )}
                 rows={3}
-                className="w-full p-3 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/50 text-zinc-900 dark:text-zinc-100 text-base"
+                className="w-full p-3 rounded-xl border border-none bg-bg-inner text-text-main text-base focus:outline-none focus:border-brand/50"
               />
             </div>
 
             <button
               onClick={handleReaction}
               disabled={isSaving || !selectedReaction}
-              className="w-full py-3 rounded-2xl font-medium bg-purple-500 hover:bg-purple-500 text-white disabled:opacity-50 transition-colors"
+              className="w-full py-3 rounded-2xl font-medium bg-brand hover:bg-brand-dark text-white disabled:opacity-50 transition-colors cursor-pointer"
             >
               {t("Save reaction", "Сохранить реакцию")}
             </button>

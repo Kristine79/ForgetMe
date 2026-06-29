@@ -28,7 +28,7 @@ const Card = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={`rounded-2xl border border-zinc-200 bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-2xl border-none text-zinc-200 ${className || ""}`}
+    className={`rounded-2xl bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] border-none text-text-main ${className || ""}`}
     {...props}
   />
 ));
@@ -46,11 +46,11 @@ const Button = ({
     "inline-flex items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50";
   const variants: any = {
     ghost:
-      "hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200",
+      "hover:bg-bg-inner text-text-main/70 hover:text-text-main",
     outline:
-      "border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800",
+      "border border-white/5 hover:bg-bg-inner",
     default:
-      "bg-zinc-900 text-white hover:bg-zinc-900/90 dark:bg-zinc-50 dark:text-zinc-900",
+      "bg-brand text-white hover:bg-brand-dark",
   };
   const sizes: any = {
     sm: "h-9 px-3 text-sm",
@@ -87,7 +87,7 @@ const Input = React.forwardRef<
   return (
     <input
       type={type}
-      className={`flex h-10 w-full rounded-md border border-none bg-[#0f0f0f] px-4 py-3 text-base rounded-2xl shadow-inner text-zinc-200 dark:ring-offset-zinc-950 dark:placeholder:text-zinc-400 dark:focus-visible:ring-zinc-300 ${className || ""}`}
+      className={`flex h-10 w-full rounded-md border border-none bg-bg-inner px-4 py-3 text-base rounded-2xl shadow-inner text-text-main focus:outline-none focus:border-brand/50 ${className || ""}`}
       ref={ref}
       {...props}
     />
@@ -101,7 +101,7 @@ const Textarea = React.forwardRef<
 >(({ className, ...props }, ref) => {
   return (
     <textarea
-      className={`flex min-h-[80px] w-full rounded-md border border-none bg-[#0f0f0f] px-4 py-3 text-base rounded-2xl shadow-inner text-zinc-200 dark:ring-offset-zinc-950 dark:placeholder:text-zinc-400 dark:focus-visible:ring-zinc-300 ${className || ""}`}
+      className={`flex min-h-[80px] w-full rounded-md border border-none bg-bg-inner px-4 py-3 text-base rounded-2xl shadow-inner text-text-main focus:outline-none focus:border-brand/50 ${className || ""}`}
       ref={ref}
       {...props}
     />
@@ -248,10 +248,10 @@ export const AnchorRecorder: React.FC<AnchorRecorderProps> = ({
                 <Button
                   variant={isRecording ? "default" : "outline"}
                   size="lg"
-                  className={`w-16 h-16 rounded-full ${
+                  className={`w-16 h-16 rounded-full cursor-pointer ${
                     isRecording
-                      ? "bg-red-500 hover:bg-red-600 animate-pulse"
-                      : ""
+                      ? "bg-rose-500 hover:bg-rose-600 animate-pulse"
+                      : "bg-bg-inner"
                   }`}
                   onClick={
                     isRecording ? handleStopRecording : handleStartRecording
@@ -262,9 +262,9 @@ export const AnchorRecorder: React.FC<AnchorRecorderProps> = ({
                   }
                 >
                   {isRecording ? (
-                    <Square strokeWidth={1.5} className="w-6 h-6" />
+                    <Square strokeWidth={1.5} className="w-6 h-6 text-white" />
                   ) : (
-                    <Mic strokeWidth={1.5} className="w-6 h-6" />
+                    <Mic strokeWidth={1.5} className="w-6 h-6 text-brand" />
                   )}
                 </Button>
 
@@ -272,26 +272,27 @@ export const AnchorRecorder: React.FC<AnchorRecorderProps> = ({
                   <Button
                     variant="outline"
                     size="icon"
-                    className="w-10 h-10 rounded-full"
+                    className="w-10 h-10 rounded-full cursor-pointer bg-bg-inner"
                     onClick={isPaused ? resumeRecording : pauseRecording}
                   >
                     {isPaused ? (
-                      <Play strokeWidth={1.5} className="w-4 h-4" />
+                      <Play strokeWidth={1.5} className="w-4 h-4 text-brand" />
                     ) : (
-                      <Pause strokeWidth={1.5} className="w-4 h-4" />
+                      <Pause strokeWidth={1.5} className="w-4 h-4 text-brand" />
                     )}
                   </Button>
                 )}
               </>
             ) : (
               <div className="flex items-center gap-2">
-                <Badge className="text-base">
+                <Badge className="text-base text-brand border-brand/20 bg-brand/10">
                   <Clock strokeWidth={1.5} className="w-4 h-4 mr-1" />
                   {formatDuration(recording.duration)}
                 </Badge>
                 <Button
                   variant="outline"
                   size="sm"
+                  className="cursor-pointer"
                   onClick={() => {
                     setRecording(null);
                     cancelRecording();
@@ -307,7 +308,7 @@ export const AnchorRecorder: React.FC<AnchorRecorderProps> = ({
           {/* Таймер */}
           {isRecording && (
             <div className="text-center">
-              <span className="text-3xl font-mono font-bold text-red-500">
+              <span className="text-3xl font-mono font-bold text-rose-500">
                 {formatDuration(duration)}
               </span>
             </div>
@@ -351,10 +352,10 @@ export const AnchorRecorder: React.FC<AnchorRecorderProps> = ({
                   <button
                     key={aff.id}
                     onClick={() => handleSelectAffirmation(aff.textRu)}
-                    className={`w-full text-left p-2 rounded-xl text-base transition-colors ${
+                    className={`w-full text-left p-2 rounded-xl text-base transition-colors cursor-pointer ${
                       selectedAffirmation === aff.textRu
-                        ? "bg-purple-100 dark:bg-purple-900/50 ring-2 ring-purple-400"
-                        : "hover:bg-gray-100 dark:hover:bg-gray-800"
+                        ? "bg-brand/20 ring-2 ring-brand"
+                        : "hover:bg-bg-inner"
                     }`}
                   >
                     <span className="mr-2">{aff.emoji}</span>
@@ -379,7 +380,7 @@ export const AnchorRecorder: React.FC<AnchorRecorderProps> = ({
               type="checkbox"
               checked={autoPlayOnUrge}
               onChange={(e) => setAutoPlayOnUrge(e.target.checked)}
-              className="w-4 h-4 text-purple-600 border-gray-300 rounded focus:ring-purple-500"
+              className="w-4 h-4 text-brand bg-bg-inner border-white/5 rounded focus:ring-brand cursor-pointer"
             />
           </div>
 

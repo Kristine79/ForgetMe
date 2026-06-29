@@ -158,11 +158,54 @@ const DEFAULT_REALITY_CHECKS: RealityCheckCard[] = [
       "Self-improvement should be for you, not a performance for them. If they come back, it should be because of mutual growth, not a calculated transformation.",
   },
   {
-    id: "rc-15",
-    cognitiveDistortion:
-      "Every day I don't talk to them feels like I'm losing them all over again.",
-    objectiveReality:
-      "Every day of no contact is a day your brain is actually rewiring and healing. You aren't losing them; you are gaining yourself back.",
+    id: "rc-16",
+    cognitiveDistortion: "If I find out who they are dating, I will finally be able to move on.",
+    objectiveReality: "Information about their dating life only fuels comparison and resets your healing clock. The key to moving on is focusing on your own life, not their new one.",
+  },
+  {
+    id: "rc-17",
+    cognitiveDistortion: "They were the only person who ever truly 'saw' me.",
+    objectiveReality: "You are a multi-faceted person. While they knew a version of you, many people in your life see and appreciate you, and new people will discover even more depths in the future.",
+  },
+  {
+    id: "rc-18",
+    cognitiveDistortion: "I am too old/damaged/broken to start over again.",
+    objectiveReality: "Healing is not a finite resource. You are growing more resilient through this process. Starting over is an opportunity to build a life that aligns better with who you are now.",
+  },
+  {
+    id: "rc-19",
+    cognitiveDistortion: "I have to keep their gifts and photos to honor the 'good times'.",
+    objectiveReality: "If these items trigger pain and obsessive thoughts, they are obstacles to your healing. Honoring the past doesn't mean keeping objects that keep you trapped in grief.",
+  },
+  {
+    id: "rc-20",
+    cognitiveDistortion: "Everyone else's breakup was easier than mine.",
+    objectiveReality: "Grief is a deeply personal and often invisible experience. You cannot compare your internal struggle with someone else's outward appearance. Your pain is valid, but it is not unique.",
+  },
+  {
+    id: "rc-21",
+    cognitiveDistortion: "I will never feel that 'spark' with anyone else.",
+    objectiveReality: "The 'spark' is often a mix of excitement and anxiety. Healthy, long-term love often feels more like peace and security. You will experience many types of connection in the future.",
+  },
+  {
+    id: "rc-22",
+    cognitiveDistortion: "If I had just done one thing differently, we would still be together.",
+    objectiveReality: "Relationships are complex ecosystems. No single action or word is responsible for a breakup. It was a culmination of dynamics that were no longer sustainable.",
+  },
+  {
+    id: "rc-23",
+    cognitiveDistortion: "Being alone means I am unlovable.",
+    objectiveReality: "Being single is a relationship status, not a reflection of your worth. Solitude is a chance to cultivate self-love and strengthen your foundation for future connections.",
+  },
+  {
+    id: "rc-24",
+    cognitiveDistortion: "I have to know what they are thinking about me right now.",
+    objectiveReality: "Their thoughts are private and outside of your control. Obsessing over them keeps you mentally tethered to someone who is no longer part of your daily life.",
+  },
+  {
+    id: "rc-25",
+    cognitiveDistortion: "The silence from them means they never cared at all.",
+    objectiveReality: "Silence is often a boundary, not a lack of care. Both of you need space to heal. Their silence is a sign that the relationship has ended, not that it was meaningless.",
   },
 ];
 

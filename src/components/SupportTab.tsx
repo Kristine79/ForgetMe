@@ -61,9 +61,9 @@ export default function SupportTab() {
   return (
     <div className="max-w-4xl mx-auto space-y-8" id="support-tab-container">
       {/* Header card */}
-      <div className="bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-6 text-white flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden">
+      <div className="bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-6 text-text-main flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden">
         <div className="space-y-2 text-center md:text-left">
-          <div className="flex items-center justify-center md:justify-start gap-2 text-purple-400">
+          <div className="flex items-center justify-center md:justify-start gap-2 text-brand">
             <Users strokeWidth={1.5} className="w-5 h-5" />
             <h1 className="text-xl font-display leading-[1.35]">
               {t("Local Support Circle", "Local Support Circle")}
@@ -75,7 +75,7 @@ export default function SupportTab() {
               "Your Accountability Lifelines",
             )}
           </h2>
-          <p className="text-zinc-400 text-base leading-relaxed max-w-lg leading-relaxed">
+          <p className="text-text-main/50 text-base leading-relaxed max-w-lg">
             {t(
               "When you're about to check an ex's profile, reaching out to a friend is the fastest way to shatter the obsessive loop. Save up to 3 trusted lifelines.",
               "When you're about to check an ex's profile, reaching out to a friend is the fastest way to shatter the obsessive loop. Save up to 3 trusted lifelines.",
@@ -86,14 +86,14 @@ export default function SupportTab() {
         {contacts.length < 3 ? (
           <button
             onClick={() => setShowAddForm(!showAddForm)}
-            className="px-5 py-3 bg-purple-500 hover:bg-purple-500 text-white rounded-2xl text-sm font-bold shadow-lg shadow-purple-500/20 transition-all cursor-pointer shrink-0"
+            className="px-5 py-3 bg-brand hover:bg-brand-dark text-white rounded-2xl text-sm font-bold shadow-lg shadow-brand/20 transition-all cursor-pointer shrink-0"
           >
             {showAddForm
               ? t("Cancel Contact", "Cancel Contact")
               : t("Add Accountability Lifeline", "Add Accountability Lifeline")}
           </button>
         ) : (
-          <div className="bg-purple-500/10 border border-purple-500/20 text-purple-400 text-sm px-4 py-3 rounded-2xl font-medium max-w-[200px] text-center">
+          <div className="bg-brand/10 border border-brand/20 text-brand text-sm px-4 py-3 rounded-2xl font-medium max-w-[200px] text-center">
             {t(
               "✨ Support Circle Full! (3 of 3)",
               "✨ Support Circle Full! (3 of 3)",
@@ -109,10 +109,10 @@ export default function SupportTab() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
-            className="bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5 text-white"
+            className="bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border border-brand/20 p-5 text-text-main"
           >
             <form onSubmit={handleAdd} className="space-y-4">
-              <h3 className="text-base font-semibold text-purple-300">
+              <h3 className="text-base font-semibold text-brand">
                 {t(
                   "Add Trusted Accountability Partner",
                   "Add Trusted Accountability Partner",
@@ -121,7 +121,7 @@ export default function SupportTab() {
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-sm text-zinc-400 font-medium mb-1">
+                  <label className="block text-sm text-text-main/50 font-medium mb-1">
                     {t("Full Name / Tag", "Full Name / Tag")}
                   </label>
                   <input
@@ -133,11 +133,11 @@ export default function SupportTab() {
                       "e.g. Sarah J. (Best Friend)",
                       "e.g. Sarah J. (Best Friend)",
                     )}
-                    className="w-full text-sm px-3 py-2 bg-[#0f0f0f] border border-zinc-800/60 rounded-2xl text-zinc-200 transition-colors focus:outline-none focus:border-purple-500"
+                    className="w-full text-sm px-3 py-2 bg-bg-inner border border-white/5 rounded-2xl text-text-main transition-colors focus:outline-none focus:border-brand"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm text-zinc-400 font-medium mb-1">
+                  <label className="block text-sm text-text-main/50 font-medium mb-1">
                     {t(
                       "Phone Number (direct SMS/Call)",
                       "Phone Number (direct SMS/Call)",
@@ -149,28 +149,28 @@ export default function SupportTab() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="e.g. 555-0192"
-                    className="w-full text-sm px-3 py-2 bg-[#0f0f0f] border border-zinc-800/60 rounded-2xl text-zinc-200 transition-colors focus:outline-none focus:border-purple-500"
+                    className="w-full text-sm px-3 py-2 bg-bg-inner border border-white/5 rounded-2xl text-text-main transition-colors focus:outline-none focus:border-brand"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm text-zinc-400 font-medium mb-1">
+                  <label className="block text-sm text-text-main/50 font-medium mb-1">
                     {t("Relationship", "Relationship")}
                   </label>
                   <select
                     value={relationship}
                     onChange={(e) => setRelationship(e.target.value)}
-                    className="w-full text-sm px-3 py-2 bg-[#0f0f0f] border border-zinc-800/60 rounded-2xl text-zinc-200 transition-colors focus:outline-none focus:border-purple-500"
+                    className="w-full text-sm px-3 py-2 bg-bg-inner border border-white/5 rounded-2xl text-text-main focus:outline-none focus:border-brand"
                   >
-                    <option value="Best Friend">
+                    <option value="Best Friend" className="bg-bg-card">
                       {t("Best Friend", "Best Friend")}
                     </option>
-                    <option value="Sibling">{t("Sibling", "Sibling")}</option>
-                    <option value="Parent">{t("Parent", "Parent")}</option>
-                    <option value="Therapist / Counselor">
+                    <option value="Sibling" className="bg-bg-card">{t("Sibling", "Sibling")}</option>
+                    <option value="Parent" className="bg-bg-card">{t("Parent", "Parent")}</option>
+                    <option value="Therapist / Counselor" className="bg-bg-card">
                       {t("Therapist / Counselor", "Therapist / Counselor")}
                     </option>
-                    <option value="Sponsor">{t("Sponsor", "Sponsor")}</option>
-                    <option value="Close Friend">
+                    <option value="Sponsor" className="bg-bg-card">{t("Sponsor", "Sponsor")}</option>
+                    <option value="Close Friend" className="bg-bg-card">
                       {t("Close Friend", "Close Friend")}
                     </option>
                   </select>
@@ -181,13 +181,13 @@ export default function SupportTab() {
                 <button
                   type="button"
                   onClick={() => setShowAddForm(false)}
-                  className="px-4 py-2 bg-zinc-800/80 hover:bg-zinc-800 rounded-2xl text-sm font-semibold"
+                  className="px-4 py-2 bg-bg-inner/80 hover:bg-bg-inner rounded-2xl text-sm font-semibold"
                 >
                   {t("Cancel", "Cancel")}
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-purple-500 hover:bg-purple-500 rounded-2xl text-sm font-semibold shadow-md"
+                  className="px-4 py-2 bg-brand hover:bg-brand-dark rounded-2xl text-sm font-semibold shadow-md text-white"
                 >
                   {t("Save Partner", "Save Partner")}
                 </button>
@@ -202,27 +202,27 @@ export default function SupportTab() {
         {contacts.map((contact) => (
           <div
             key={contact.id}
-            className="bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5 text-white relative group flex flex-col justify-between shadow-lg hover:shadow-xl transition-shadow min-h-[180px]"
+            className="bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border border-white/5 p-5 text-text-main relative group flex flex-col justify-between shadow-lg hover:shadow-xl transition-shadow min-h-[180px]"
             id={`support-card-${contact.id}`}
           >
             {/* Delete button */}
             <button
               onClick={() => handleDelete(contact.id)}
-              className="absolute top-4 right-4 p-1.5 text-zinc-500 hover:text-red-400 hover:bg-red-500/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+              className="absolute top-4 right-4 p-1.5 text-text-main/30 hover:text-red-400 hover:bg-red-500/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
               title="Delete contact"
             >
               <Trash2 strokeWidth={1.5} className="w-3.5 h-3.5" />
             </button>
 
             <div>
-              <span className="bg-purple-500/10 border border-purple-500/10 px-2.5 py-0.5 rounded-full text-[10px] text-purple-400 font-semibold tracking-wide">
+              <span className="bg-brand/10 border border-brand/10 px-2.5 py-0.5 rounded-full text-[10px] text-brand font-semibold tracking-wide">
                 {t(contact.relationship, contact.relationship)}
               </span>
 
-              <h3 className="text-2xl font-display text-zinc-100 mt-2.5 leading-[1.35]">
+              <h3 className="text-2xl font-display text-text-main mt-2.5 leading-[1.35]">
                 {contact.name}
               </h3>
-              <p className="text-sm font-mono text-zinc-400 mt-0.5">
+              <p className="text-sm font-mono text-text-main/40 mt-0.5">
                 {contact.phone}
               </p>
             </div>
@@ -231,7 +231,7 @@ export default function SupportTab() {
             <div className="flex gap-3 mt-6">
               <a
                 href={`tel:${contact.phone}`}
-                className="flex-1 py-3 bg-purple-500 hover:bg-purple-600 text-white rounded-2xl text-sm font-bold flex items-center justify-center gap-1.5 transition-colors shadow-lg shadow-purple-500/15 min-h-[44px]"
+                className="flex-1 py-3 bg-brand hover:bg-brand-dark text-white rounded-2xl text-sm font-bold flex items-center justify-center gap-1.5 transition-colors shadow-lg shadow-brand/15 min-h-[44px]"
                 id={`call-partner-${contact.id}`}
               >
                 <Phone className="w-4 h-4" />{" "}
@@ -239,7 +239,7 @@ export default function SupportTab() {
               </a>
               <a
                 href={`sms:${contact.phone}`}
-                className="flex-1 py-3 bg-zinc-800 hover:bg-zinc-700/80 text-zinc-200 rounded-2xl text-sm font-bold flex items-center justify-center gap-1.5 border border-zinc-700/60 transition-colors min-h-[44px]"
+                className="flex-1 py-3 bg-bg-inner hover:bg-bg-inner/80 text-text-main rounded-2xl text-sm font-bold flex items-center justify-center gap-1.5 border border-white/5 transition-colors min-h-[44px]"
                 id={`sms-partner-${contact.id}`}
               >
                 <MessageCircle className="w-4 h-4" />{" "}
@@ -250,12 +250,12 @@ export default function SupportTab() {
         ))}
 
         {contacts.length === 0 && !showAddForm && (
-          <div className="col-span-1 md:col-span-3 bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-12 text-center text-zinc-500">
-            <Users strokeWidth={1.5} className="w-12 h-12 mx-auto text-zinc-700 mb-3 animate-pulse" />
-            <h3 className="text-base font-semibold text-zinc-400">
+          <div className="col-span-1 md:col-span-3 bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border border-dashed border-white/10 p-12 text-center text-text-main/30">
+            <Users strokeWidth={1.5} className="w-12 h-12 mx-auto text-text-main/10 mb-3 animate-pulse" />
+            <h3 className="text-base font-semibold text-text-main/40">
               {t("No Lifelines Added Yet", "No Lifelines Added Yet")}
             </h3>
-            <p className="text-sm text-zinc-500 mt-1.5 leading-relaxed max-w-sm mx-auto">
+            <p className="text-sm text-text-main/30 mt-1.5 leading-relaxed max-w-sm mx-auto">
               {t(
                 "Add up to 3 trusted partners. During your next intense urge, you can trigger calls or pre-written text checks instantly.",
                 "Add up to 3 trusted partners. During your next intense urge, you can trigger calls or pre-written text checks instantly.",
@@ -263,7 +263,7 @@ export default function SupportTab() {
             </p>
             <button
               onClick={() => setShowAddForm(true)}
-              className="mt-4 px-4 py-2 bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/20 text-purple-400 rounded-2xl text-sm font-bold"
+              className="mt-4 px-4 py-2 bg-brand/15 hover:bg-brand/25 border border-brand/20 text-brand rounded-2xl text-sm font-bold"
             >
               {t(
                 "Add Your First Support Contact",
@@ -275,10 +275,10 @@ export default function SupportTab() {
       </div>
 
       {/* Safety Notice Card */}
-      <div className="bg-[#1a1a1a] shadow-inner rounded-2xl border-none p-4 flex gap-3 text-sm text-zinc-400">
-        <Shield strokeWidth={1.5} className="w-5 h-5 text-purple-400 shrink-0 mt-0.5" />
+      <div className="bg-bg-card shadow-inner rounded-2xl border border-white/5 p-4 flex gap-3 text-sm text-text-main/40">
+        <Shield strokeWidth={1.5} className="w-5 h-5 text-brand shrink-0 mt-0.5" />
         <div className="space-y-1">
-          <p className="font-semibold text-zinc-400">
+          <p className="font-semibold text-text-main/50">
             {t(
               "Privacy & Support Circle Security",
               "Privacy & Support Circle Security",

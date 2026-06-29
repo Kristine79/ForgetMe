@@ -27,7 +27,7 @@ const Card = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={`rounded-2xl border border-zinc-200 bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-2xl border-none text-zinc-200 ${className || ""}`}
+    className={`rounded-2xl bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] border-none text-text-main ${className || ""}`}
     {...props}
   />
 ));
@@ -38,11 +38,11 @@ const Button = ({ children, variant, size, className, ...props }: any) => {
     "inline-flex items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50";
   const variants: any = {
     ghost:
-      "hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200",
+      "hover:bg-bg-inner text-text-main/70 hover:text-text-main",
     outline:
-      "border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800",
+      "border border-white/5 hover:bg-bg-inner",
     default:
-      "bg-zinc-900 text-white hover:bg-zinc-900/90 dark:bg-zinc-50 dark:text-zinc-900",
+      "bg-brand text-white hover:bg-brand-dark",
   };
   const sizes: any = {
     sm: "h-9 px-3 text-sm",
@@ -81,7 +81,7 @@ const Slider = React.forwardRef<HTMLInputElement, any>(
         step={step}
         value={value?.[0] || 0}
         onChange={(e) => onValueChange?.([Number(e.target.value)])}
-        className={`w-full accent-purple-500 ${className || ""}`}
+        className={`w-full accent-brand ${className || ""}`}
         {...props}
       />
     );
@@ -133,7 +133,7 @@ export const AnchorPlayer: React.FC<AnchorPlayerProps> = ({
   return (
     <Card
       className={`p-3 transition-all ${
-        isPlaying ? "ring-2 ring-purple-500 bg-purple-500/10" : ""
+        isPlaying ? "ring-2 ring-brand bg-brand/10" : ""
       }`}
     >
       <div className="flex items-center gap-3">
@@ -141,38 +141,38 @@ export const AnchorPlayer: React.FC<AnchorPlayerProps> = ({
         <Button
           variant={isPlaying ? "default" : "outline"}
           size="icon"
-          className={`flex-shrink-0 w-10 h-10 rounded-full ${
-            isPlaying ? "bg-purple-500 hover:bg-purple-600 animate-pulse" : ""
+          className={`flex-shrink-0 w-10 h-10 rounded-full cursor-pointer ${
+            isPlaying ? "bg-brand animate-pulse" : "bg-bg-inner"
           }`}
           onClick={handlePlayStop}
         >
           {isPlaying ? (
-            <Square strokeWidth={1.5} className="w-4 h-4" />
+            <Square strokeWidth={1.5} className="w-4 h-4 text-white" />
           ) : (
-            <Play strokeWidth={1.5} className="w-4 h-4 ml-0.5" />
+            <Play strokeWidth={1.5} className="w-4 h-4 ml-0.5 text-brand" />
           )}
         </Button>
 
         {/* Информация */}
         <div
-          className="flex-1 min-w-0"
+          className="flex-1 min-w-0 cursor-pointer"
           onClick={() => setIsExpanded(!isExpanded)}
         >
           <div className="flex items-center gap-2">
             <h4 className="font-medium text-base truncate">{anchor.name}</h4>
             {anchor.autoPlayOnUrge && (
-              <Badge className="bg-purple-500/20 border-none text-purple-400 text-[10px]">
+              <Badge className="bg-brand/20 border-none text-brand text-[10px]">
                 Авто
               </Badge>
             )}
           </div>
           <div className="flex items-center gap-2 mt-0.5">
-            <Badge variant="outline" className="text-[10px]">
+            <Badge variant="outline" className="text-[10px] text-text-main/40 border-white/5">
               {TYPE_ICONS[anchor.type]}
               <span className="ml-1">{TYPE_LABELS[anchor.type]}</span>
             </Badge>
             {anchor.lastUsedAt && (
-              <span className="text-[10px] text-zinc-400">
+              <span className="text-[10px] text-text-main/30">
                 <Clock strokeWidth={1.5} className="w-3 h-3 inline mr-0.5" />
                 {new Date(anchor.lastUsedAt).toLocaleDateString("ru-RU")}
               </span>
@@ -185,22 +185,22 @@ export const AnchorPlayer: React.FC<AnchorPlayerProps> = ({
           <Button
             variant="ghost"
             size="sm"
-            className="h-8 w-8 p-0"
+            className="h-8 w-8 p-0 cursor-pointer"
             onClick={onFavorite}
           >
-            <Heart strokeWidth={1.5} className={`w-4 h-4 ${anchor.isFavorite ? "fill-red-500 text-red-500" : "text-zinc-400"}`}
+            <Heart strokeWidth={1.5} className={`w-4 h-4 ${anchor.isFavorite ? "fill-rose-500 text-rose-500" : "text-text-main/30"}`}
             />
           </Button>
           <Button
             variant="ghost"
             size="sm"
-            className="h-8 w-8 p-0"
+            className="h-8 w-8 p-0 cursor-pointer"
             onClick={() => setIsExpanded(!isExpanded)}
           >
             {isExpanded ? (
-              <ChevronUp strokeWidth={1.5} className="w-4 h-4" />
+              <ChevronUp strokeWidth={1.5} className="w-4 h-4 text-text-main/30" />
             ) : (
-              <ChevronDown strokeWidth={1.5} className="w-4 h-4" />
+              <ChevronDown strokeWidth={1.5} className="w-4 h-4 text-text-main/30" />
             )}
           </Button>
         </div>
@@ -208,23 +208,23 @@ export const AnchorPlayer: React.FC<AnchorPlayerProps> = ({
 
       {/* Расширенная информация */}
       {isExpanded && (
-        <div className="mt-3 pt-3 border-t border-gray-100 dark:border-gray-700 space-y-2">
+        <div className="mt-3 pt-3 border-t border-white/5 space-y-2">
           {/* Громкость */}
           <div className="flex items-center gap-3">
-            <Volume2 strokeWidth={1.5} className="w-4 h-4 text-zinc-400" />
+            <Volume2 strokeWidth={1.5} className="w-4 h-4 text-text-main/30" />
             <Slider
               value={[anchor.volume * 100]}
               max={100}
               step={1}
-              className="flex-1"
+              className="flex-1 cursor-pointer"
             />
-            <span className="text-sm text-zinc-500 w-8 text-right">
+            <span className="text-sm text-text-main/40 w-8 text-right">
               {Math.round(anchor.volume * 100)}%
             </span>
           </div>
 
           {/* Статистика */}
-          <div className="flex gap-4 text-sm text-zinc-500">
+          <div className="flex gap-4 text-sm text-text-main/30">
             <span>Использовано: {anchor.useCount} раз</span>
             <span>Задержка: {anchor.fadeInDuration / 1000}с</span>
           </div>
@@ -233,7 +233,7 @@ export const AnchorPlayer: React.FC<AnchorPlayerProps> = ({
           <Button
             variant="ghost"
             size="sm"
-            className="text-red-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30"
+            className="text-rose-500 hover:text-rose-600 hover:bg-rose-500/10 cursor-pointer"
             onClick={onDelete}
           >
             <Trash2 strokeWidth={1.5} className="w-3 h-3 mr-1" />

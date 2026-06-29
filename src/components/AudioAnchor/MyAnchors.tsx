@@ -22,11 +22,11 @@ const Button = ({
     "inline-flex items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50";
   const variants: any = {
     ghost:
-      "hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200",
+      "hover:bg-bg-inner text-text-main/70 hover:text-text-main",
     outline:
-      "border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800",
+      "border border-white/5 hover:bg-bg-inner",
     default:
-      "bg-zinc-900 text-white hover:bg-zinc-900/90 dark:bg-zinc-50 dark:text-zinc-900",
+      "bg-brand text-white hover:bg-brand-dark",
   };
   const sizes: any = {
     sm: "h-9 px-3 text-sm",
@@ -70,19 +70,19 @@ export const MyAnchors: React.FC<MyAnchorsProps> = ({
     return (
       <div className="text-center py-8">
         <div className="text-4xl mb-3">🎙️</div>
-        <p className="text-zinc-500 dark:text-zinc-400 mb-1">
+        <p className="text-text-main/60 mb-1">
           У тебя пока нет своих аудио-якорей
         </p>
-        <p className="text-sm text-zinc-400 mb-4">
+        <p className="text-sm text-text-main/30 mb-4">
           Создай голосовую аффирмацию или выбери звук
         </p>
         <div className="flex gap-2 justify-center">
-          <Button variant="outline" size="sm" onClick={onAddVoice}>
-            <Mic strokeWidth={1.5} className="w-4 h-4 mr-1" />
+          <Button variant="outline" size="sm" onClick={onAddVoice} className="cursor-pointer">
+            <Mic strokeWidth={1.5} className="w-4 h-4 mr-1 text-brand" />
             Записать голос
           </Button>
-          <Button variant="outline" size="sm" onClick={onAddSound}>
-            <Music className="w-4 h-4 mr-1" />
+          <Button variant="outline" size="sm" onClick={onAddSound} className="cursor-pointer">
+            <Music className="w-4 h-4 mr-1 text-brand" />
             Выбрать звук
           </Button>
         </div>
@@ -93,14 +93,14 @@ export const MyAnchors: React.FC<MyAnchorsProps> = ({
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <h3 className="text-sm font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+        <h3 className="text-sm font-bold uppercase tracking-wider text-text-main/40">
           Мои якоря ({anchors.length})
         </h3>
         <div className="flex gap-1">
           <Button
             variant="ghost"
             size="sm"
-            className="text-sm"
+            className="text-sm cursor-pointer"
             onClick={onAddVoice}
           >
             <Mic strokeWidth={1.5} className="w-3 h-3 mr-1" />
@@ -109,7 +109,7 @@ export const MyAnchors: React.FC<MyAnchorsProps> = ({
           <Button
             variant="ghost"
             size="sm"
-            className="text-sm"
+            className="text-sm cursor-pointer"
             onClick={onAddSound}
           >
             <Music className="w-3 h-3 mr-1" />

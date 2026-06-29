@@ -60,14 +60,14 @@ const CategoryIcon = ({ iconName, className = "w-4 h-4" }: { iconName: string; c
 
 const Button = ({ children, variant, size, className, ...props }: any) => {
   const base =
-    "inline-flex items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50";
+    "inline-flex items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 cursor-pointer";
   const variants: any = {
     ghost:
-      "hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200",
+      "hover:bg-bg-inner text-text-main/70 hover:text-text-main",
     outline:
-      "border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800",
+      "border border-white/5 hover:bg-bg-inner",
     default:
-      "bg-zinc-900 text-white hover:bg-zinc-900/90 dark:bg-zinc-50 dark:text-zinc-900",
+      "bg-brand text-white hover:bg-brand-dark",
   };
   const sizes: any = {
     sm: "h-9 px-3 text-sm",
@@ -86,7 +86,7 @@ const Button = ({ children, variant, size, className, ...props }: any) => {
 const Badge = ({ children, variant, className, ...props }: any) => {
   return (
     <div
-      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-sm font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 ${className || ""}`}
+      className={`inline-flex items-center rounded-full border border-white/5 px-2.5 py-0.5 text-sm font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 ${className || ""}`}
       {...props}
     >
       {children}
@@ -100,7 +100,7 @@ const Textarea = React.forwardRef<
 >(({ className, ...props }, ref) => {
   return (
     <textarea
-      className={`flex min-h-[80px] w-full rounded-md border border-input bg-transparent px-3 py-2 text-base ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 ${className || ""}`}
+      className={`flex min-h-[80px] w-full rounded-md border border-white/5 bg-bg-inner px-3 py-2 text-base ring-offset-background placeholder:text-text-main/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 ${className || ""}`}
       ref={ref}
       {...props}
     />
@@ -206,31 +206,31 @@ export const CardViewer: React.FC<CardViewerProps> = ({
   };
 
   return (
-    <div className="perspective-1000 w-full max-w-sm mx-auto">
+    <div className="w-full max-w-sm mx-auto">
       {/* Карта */}
       <div
         ref={cardRef}
-        className={`relative w-full aspect-[3/4] transition-transform duration-500 transform-style-3d cursor-pointer ${
+        className={`relative w-full min-h-[400px] h-auto transition-all duration-500 transform-style-3d cursor-pointer ${
           isFlipped ? "rotate-y-180" : ""
         }`}
         onClick={handleFlip}
       >
         {/* ========== ЛИЦЕВАЯ СТОРОНА ========== */}
-        <div className="absolute inset-0 backface-hidden rounded-2xl overflow-hidden bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] border-none">
+        <div className={`absolute inset-0 backface-hidden rounded-2xl overflow-hidden bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] border-none flex flex-col ${isFlipped ? "pointer-events-none" : ""}`}>
           {/* Subtle gradient accent */}
           <div
-            className={`absolute inset-0 bg-purple-500/5 ${category?.gradient || " "} opacity-20`}
+            className={`absolute inset-0 bg-brand/5 ${category?.gradient || " "} opacity-20`}
           />
 
           {/* Содержимое */}
-          <div className="relative h-full flex flex-col p-6 text-white">
+          <div className="relative h-full flex flex-col p-6 text-text-main">
             {/* Верхняя панель */}
-            <div className="flex items-center justify-between mb-3">
-              <Badge className="bg-purple-500/10 text-purple-400 border border-purple-500/20 px-3 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase flex items-center gap-1.5">
+            <div className="flex items-center justify-between mb-3 shrink-0">
+              <Badge className="bg-brand/10 text-brand border border-brand/20 px-3 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase flex items-center gap-1.5">
                 <CategoryIcon iconName={category?.icon || ""} />
                 {category?.nameRu}
               </Badge>
-              <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest">
+              <span className="text-[10px] font-bold text-text-main/40 uppercase tracking-widest">
                 {card.contentType === "reframe" && "Мысль"}
                 {card.contentType === "exercise" && "Ситуация"}
                 {card.contentType === "question" && "Вопрос"}
@@ -240,34 +240,34 @@ export const CardViewer: React.FC<CardViewerProps> = ({
             </div>
 
             {/* Эмодзи (Icon in circle style) */}
-            <div className="flex justify-center my-6">
-              <div className="w-20 h-20 bg-purple-500/10 text-purple-400 rounded-3xl flex items-center justify-center border border-purple-500/20 shadow-lg shadow-purple-500/5">
+            <div className="flex justify-center my-6 shrink-0">
+              <div className="w-20 h-20 bg-brand/10 text-brand rounded-3xl flex items-center justify-center border border-brand/20 shadow-lg shadow-brand/5">
                  <CategoryIcon iconName={category?.icon || ""} className="w-10 h-10" />
               </div>
             </div>
 
             {/* Заголовок */}
-            <h3 className="text-2xl font-bold text-center mb-3 px-2 text-zinc-100">
+            <h3 className="text-2xl font-bold text-center mb-3 px-2 text-text-main shrink-0">
               {card.front.title}
             </h3>
 
             {/* Контент */}
-            <div className="flex-1 flex items-center justify-center overflow-y-auto">
-              <p className="text-lg leading-relaxed text-center text-zinc-400 italic whitespace-pre-line px-2">
+            <div className="flex-1 flex items-center justify-center">
+              <p className="text-lg leading-relaxed text-center text-text-main/50 italic whitespace-pre-line px-2">
                 "{card.front.content}"
               </p>
             </div>
 
             {/* Автор (для цитат) */}
             {isBuiltIn && (card as BuiltInCard).author && (
-              <p className="text-sm text-center text-zinc-500 mt-2">
+              <p className="text-sm text-center text-text-main/40 mt-2 shrink-0">
                 — {(card as BuiltInCard).author}
               </p>
             )}
 
             {/* Подсказка переворота */}
-            <div className="text-center mt-3">
-              <div className="inline-flex items-center gap-1.5 text-[11px] font-bold text-purple-400 uppercase tracking-wider animate-pulse">
+            <div className="text-center mt-3 shrink-0">
+              <div className="inline-flex items-center gap-1.5 text-[11px] font-bold text-brand uppercase tracking-wider animate-pulse">
                 <RotateCw strokeWidth={1.5} className="w-3.5 h-3.5" />
                 <span>{t("Tap to flip", "Нажми, чтобы перевернуть")}</span>
               </div>
@@ -276,43 +276,43 @@ export const CardViewer: React.FC<CardViewerProps> = ({
         </div>
 
         {/* ========== ОБОРОТНАЯ СТОРОНА ========== */}
-        <div className="absolute inset-0 backface-hidden rotate-y-180 rounded-2xl overflow-hidden bg-[#0f0f0f] border border-purple-900/40 shadow-[0_0_20px_rgba(99,102,241,0.05)]">
+        <div className={`absolute inset-0 backface-hidden rotate-y-180 rounded-2xl overflow-hidden bg-bg-card border border-brand/20 shadow-[0_0_20px_rgba(99,102,241,0.05)] flex flex-col ${!isFlipped ? "pointer-events-none" : ""}`}>
           {/* Содержимое */}
-          <div className="relative h-full flex flex-col p-6 text-white">
+          <div className="relative h-full flex flex-col p-6 text-text-main">
             {/* Верхняя панель */}
-            <div className="flex items-center justify-between mb-3">
-              <Badge className="bg-purple-500/20 text-purple-400 border-none text-[10px] font-bold tracking-wider uppercase flex items-center gap-1.5 px-3 py-1">
+            <div className="flex items-center justify-between mb-3 shrink-0">
+              <Badge className="bg-brand/10 text-brand border border-brand/20 text-[10px] font-bold tracking-wider uppercase flex items-center gap-1.5 px-3 py-1">
                 <backInfo.icon className="w-3.5 h-3.5" />
                 {backInfo.title}
               </Badge>
-              <span className="text-[10px] font-bold text-purple-500/50 uppercase tracking-widest">
+              <span className="text-[10px] font-bold text-brand/40 uppercase tracking-widest">
                 Решение
               </span>
             </div>
 
             {/* Эмодзи (Icon) */}
-            <div className="flex justify-center my-4">
-              <div className="w-16 h-16 bg-purple-500/5 text-purple-300 rounded-2xl flex items-center justify-center">
+            <div className="flex justify-center my-4 shrink-0">
+              <div className="w-16 h-16 bg-brand/5 text-brand rounded-2xl flex items-center justify-center border border-brand/10">
                  <backInfo.icon className="w-8 h-8" strokeWidth={1.5} />
               </div>
             </div>
 
             {/* Заголовок */}
-            <h3 className="text-2xl font-bold tracking-tight text-center mb-3 text-purple-300">
+            <h3 className="text-2xl font-bold tracking-tight text-center mb-3 text-brand shrink-0">
               {card.back.title}
             </h3>
 
             {/* Контент */}
-            <div className="flex-1 overflow-y-auto">
-              <p className="text-base leading-relaxed text-center text-zinc-300 whitespace-pre-line px-2">
+            <div className="flex-1 flex flex-col">
+              <p className="text-base leading-relaxed text-center text-text-main/70 whitespace-pre-line px-2 flex-grow">
                 {card.back.content}
               </p>
 
               {/* Поле ввода for question and quote */}
               {showResponseInput && (
-                <div className="mt-3" onClick={(e) => e.stopPropagation()}>
+                <div className="mt-3 shrink-0" onClick={(e) => e.stopPropagation()}>
                   <Textarea
-                    className="w-full bg-[#1a1a1a] border border-zinc-800 rounded-xl p-3 text-zinc-200 placeholder-zinc-600 text-base resize-none focus:outline-none focus:border-purple-500 transition-colors"
+                    className="w-full bg-bg-inner border border-white/5 rounded-xl p-3 text-text-main placeholder:text-text-main/20 text-base resize-none focus:outline-none focus:border-brand transition-colors"
                     placeholder="Напиши свой ответ здесь..."
                     rows={3}
                     value={userResponse}
@@ -321,7 +321,7 @@ export const CardViewer: React.FC<CardViewerProps> = ({
                   {userResponse.trim() && (
                     <Button
                       size="sm"
-                      className="w-full mt-2 bg-purple-500 hover:bg-purple-600 text-white rounded-xl font-bold uppercase tracking-wider text-[10px]"
+                      className="w-full mt-2 bg-brand hover:bg-brand-dark text-white rounded-xl font-bold uppercase tracking-wider text-[10px]"
                       onClick={handleSaveResponse}
                     >
                       <PenLine strokeWidth={1.5} className="w-3 h-3 mr-1" />
@@ -334,13 +334,13 @@ export const CardViewer: React.FC<CardViewerProps> = ({
               {/* Кнопка действия for exercise and mantra */}
               {!showResponseInput && (
                 <div
-                  className="flex justify-center mt-3"
+                  className="flex justify-center mt-3 shrink-0"
                   onClick={(e) => e.stopPropagation()}
                 >
                   <Button
                     size="sm"
                     variant="outline"
-                    className="border-purple-500/30 text-purple-400 hover:bg-purple-500/10 rounded-xl font-bold uppercase tracking-wider text-[10px] flex items-center gap-1.5"
+                    className="border-brand/30 text-brand hover:bg-brand/10 rounded-xl font-bold uppercase tracking-wider text-[10px] flex items-center gap-1.5"
                   >
                     <backInfo.icon className="w-3 h-3" />
                     {backInfo.actionLabel}
@@ -350,8 +350,8 @@ export const CardViewer: React.FC<CardViewerProps> = ({
             </div>
 
             {/* Подсказка */}
-            <div className="text-center mt-2">
-              <div className="inline-flex items-center gap-1 text-[10px] text-zinc-500 font-bold uppercase tracking-widest">
+            <div className="text-center mt-2 shrink-0">
+              <div className="inline-flex items-center gap-1 text-[10px] text-text-main/30 font-bold uppercase tracking-widest">
                 <RotateCw strokeWidth={1.5} className="w-3 h-3" />
                 <span>Нажми, чтобы вернуться</span>
               </div>
@@ -361,9 +361,9 @@ export const CardViewer: React.FC<CardViewerProps> = ({
       </div>
 
       {/* Кнопки управления */}
-      <div className="flex items-center justify-between mt-3 px-2 text-zinc-400">
+      <div className="flex items-center justify-between mt-3 px-2 text-text-main/40">
         <Button variant="ghost" size="sm" onClick={onPrev} disabled={!hasPrev}>
-          <ChevronLeft className="w-5 h-5" />
+          <ChevronLeft className="w-5 h-5 text-brand" />
         </Button>
 
         <div className="flex gap-1">
@@ -380,25 +380,25 @@ export const CardViewer: React.FC<CardViewerProps> = ({
           </Button>
           <Button variant="ghost" size="sm" onClick={handleCopy}>
             {showCopied ? (
-              <Check strokeWidth={1.5} className="w-5 h-5 text-purple-500" />
+              <Check strokeWidth={1.5} className="w-5 h-5 text-brand" />
             ) : (
               <Copy className="w-5 h-5" />
             )}
           </Button>
           <Button variant="ghost" size="sm" onClick={handleShare}>
-            <Share2 className="w-5 h-5" />
+            <Share2 className="w-5 h-5 text-brand" />
           </Button>
         </div>
 
         <Button variant="ghost" size="sm" onClick={onNext} disabled={!hasNext}>
-          <ChevronRight strokeWidth={1.5} className="w-5 h-5" />
+          <ChevronRight strokeWidth={1.5} className="w-5 h-5 text-brand" />
         </Button>
       </div>
 
       {/* Счётчик (если есть навигация) */}
       {hasNext || hasPrev ? (
         <div className="text-center mt-2">
-          <span className="text-sm text-zinc-400">
+          <span className="text-sm text-text-main/30">
             Листай карты или нажми на карту, чтобы перевернуть
           </span>
         </div>

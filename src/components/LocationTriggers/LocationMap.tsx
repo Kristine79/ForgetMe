@@ -20,7 +20,7 @@ const UICard = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={`rounded-2xl border border-zinc-200 bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-2xl border-none text-zinc-200 ${className || ""}`}
+    className={`bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-2xl border border-white/5 text-text-main ${className || ""}`}
     {...props}
   />
 ));
@@ -108,16 +108,15 @@ export const LocationMap: React.FC<LocationMapProps> = ({
 
     const scale = 0.0005;
 
-    // Фон
+    // Фон - темный градиент в стиле приложения
     const bgGradient = ctx.createLinearGradient(0, 0, width, height);
-    bgGradient.addColorStop(0, "#e0f2fe");
-    bgGradient.addColorStop(0.5, "#f0fdf4");
-    bgGradient.addColorStop(1, "#fef3c7");
+    bgGradient.addColorStop(0, "#0f0f0f");
+    bgGradient.addColorStop(1, "#1a1a1a");
     ctx.fillStyle = bgGradient;
     ctx.fillRect(0, 0, width, height);
 
     // Сетка
-    ctx.strokeStyle = "rgba(0,0,0,0.05)";
+    ctx.strokeStyle = "rgba(255,255,255,0.03)";
     ctx.lineWidth = 0.5;
     const gridSize = 40;
     for (let x = 0; x < width; x += gridSize) {
@@ -140,7 +139,7 @@ export const LocationMap: React.FC<LocationMapProps> = ({
         const pos = coordToPixel(zone.center, center, scale, width, height);
         const radiusInPixels = Math.max(15, zone.radius * scale * 10);
 
-        // Радиус зоны
+        // Радиус зоны - красный/бренд градиент
         const zoneGradient = ctx.createRadialGradient(
           pos.x,
           pos.y,
@@ -149,8 +148,8 @@ export const LocationMap: React.FC<LocationMapProps> = ({
           pos.y,
           radiusInPixels,
         );
-        zoneGradient.addColorStop(0, "rgba(239, 68, 68, 0.2)");
-        zoneGradient.addColorStop(0.7, "rgba(239, 68, 68, 0.1)");
+        zoneGradient.addColorStop(0, "rgba(239, 68, 68, 0.15)");
+        zoneGradient.addColorStop(0.7, "rgba(239, 68, 68, 0.05)");
         zoneGradient.addColorStop(1, "rgba(239, 68, 68, 0)");
         ctx.fillStyle = zoneGradient;
         ctx.beginPath();
@@ -158,7 +157,7 @@ export const LocationMap: React.FC<LocationMapProps> = ({
         ctx.fill();
 
         // Граница зоны
-        ctx.strokeStyle = "rgba(239, 68, 68, 0.5)";
+        ctx.strokeStyle = "rgba(239, 68, 68, 0.3)";
         ctx.lineWidth = 1;
         ctx.setLineDash([5, 5]);
         ctx.beginPath();
@@ -182,7 +181,7 @@ export const LocationMap: React.FC<LocationMapProps> = ({
     if (currentLocation) {
       const pos = coordToPixel(currentLocation, center, scale, width, height);
 
-      // Пульсирующий круг
+      // Пульсирующий круг (бренд цвет)
       const pulseGradient = ctx.createRadialGradient(
         pos.x,
         pos.y,
@@ -191,15 +190,15 @@ export const LocationMap: React.FC<LocationMapProps> = ({
         pos.y,
         20,
       );
-      pulseGradient.addColorStop(0, "rgba(59, 130, 246, 0.5)");
-      pulseGradient.addColorStop(1, "rgba(59, 130, 246, 0)");
+      pulseGradient.addColorStop(0, "rgba(124, 58, 237, 0.4)");
+      pulseGradient.addColorStop(1, "rgba(124, 58, 237, 0)");
       ctx.fillStyle = pulseGradient;
       ctx.beginPath();
       ctx.arc(pos.x, pos.y, 20, 0, Math.PI * 2);
       ctx.fill();
 
       // Точка
-      ctx.fillStyle = "#3b82f6";
+      ctx.fillStyle = "#7c3aed";
       ctx.beginPath();
       ctx.arc(pos.x, pos.y, 6, 0, Math.PI * 2);
       ctx.fill();
@@ -211,7 +210,7 @@ export const LocationMap: React.FC<LocationMapProps> = ({
     // Предложенные зоны
     suggestions.forEach((coord, i) => {
       const pos = coordToPixel(coord, center, scale, width, height);
-      ctx.fillStyle = "rgba(168, 85, 247, 0.6)";
+      ctx.fillStyle = "rgba(168, 85, 247, 0.4)";
       ctx.beginPath();
       ctx.arc(pos.x, pos.y, 8, 0, Math.PI * 2);
       ctx.fill();
@@ -263,28 +262,28 @@ export const LocationMap: React.FC<LocationMapProps> = ({
 
           {/* Подсказка */}
           {onAddZone && (
-            <div className="absolute bottom-2 left-2 bg-white/80 dark:bg-gray-800/80 backdrop-blur rounded-full px-3 py-1 text-sm flex items-center gap-1">
-              <Plus strokeWidth={1.5} className="w-3 h-3" />
-              <span>Нажми на карту, чтобы добавить зону</span>
+            <div className="absolute bottom-2 left-2 bg-bg-card/80 backdrop-blur rounded-full px-3 py-1 text-[10px] uppercase font-bold tracking-wider flex items-center gap-2 border border-white/5">
+              <Plus strokeWidth={1.5} className="w-3 h-3 text-brand" />
+              <span className="text-text-main/60">Нажми на карту, чтобы добавить зону</span>
             </div>
           )}
 
           {/* Легенда */}
-          <div className="absolute top-2 right-2 space-y-1">
+          <div className="absolute top-2 right-2 space-y-1.5">
             {zones
               .filter((z) => z.isActive)
               .slice(0, 3)
               .map((zone) => (
                 <Badge
                   key={zone.id}
-                  className="bg-white/80 dark:bg-gray-800/80 backdrop-blur cursor-pointer text-sm"
+                  className="bg-bg-card/80 backdrop-blur cursor-pointer text-[10px] uppercase font-bold tracking-wider border-white/5 py-1"
                   onClick={() => onSelectZone?.(zone)}
                 >
                   {ZONE_TYPE_ICONS[zone.type]} {zone.name}
                 </Badge>
               ))}
             {currentLocation && (
-              <Badge className="bg-purple-100/80 dark:bg-purple-900/50 backdrop-blur text-sm">
+              <Badge className="bg-brand/10 border-brand/20 backdrop-blur text-[10px] uppercase font-bold tracking-wider text-brand py-1">
                 <Navigation className="w-3 h-3 mr-1" /> Вы здесь
               </Badge>
             )}
@@ -292,12 +291,16 @@ export const LocationMap: React.FC<LocationMapProps> = ({
         </div>
 
         {/* Инфо */}
-        <div className="p-3 border-t">
-          <div className="flex items-center justify-between text-sm text-zinc-500">
-            <span>
-              📍 {zones.filter((z) => z.isActive).length} активных зон
+        <div className="p-3 border-t border-white/5">
+          <div className="flex items-center justify-between text-[10px] uppercase font-bold tracking-widest text-text-main/30">
+            <span className="flex items-center gap-1.5">
+              <MapPin strokeWidth={1.5} className="w-3 h-3 text-brand" />
+              {zones.filter((z) => z.isActive).length} активных зон
             </span>
-            {currentLocation && <span>🟢 Местоположение определено</span>}
+            {currentLocation && <span className="flex items-center gap-1.5">
+              <div className="w-1.5 h-1.5 rounded-full bg-brand animate-pulse" />
+              Местоположение определено
+            </span>}
           </div>
         </div>
       </UICard>

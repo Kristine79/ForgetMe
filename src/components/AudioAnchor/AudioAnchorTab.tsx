@@ -76,10 +76,10 @@ export const AudioAnchorTab: React.FC = () => {
     <div className="space-y-4 pb-24">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-3xl md:text-4xl font-display text-zinc-200 leading-[1.35]">
+          <h2 className="text-3xl md:text-4xl font-display text-text-main leading-[1.35]">
             🎧 {t("Audio Anchor", "Аудио-якорь")}
           </h2>
-          <p className="text-base text-zinc-500 dark:text-zinc-400">
+          <p className="text-base text-text-main/50">
             {t(
               "Sounds and affirmations for quick calming",
               "Звуки и аффирмации для быстрого успокоения",
@@ -89,14 +89,14 @@ export const AudioAnchorTab: React.FC = () => {
         <div className="flex gap-2">
           <button
             onClick={() => setShowRecorder(true)}
-            className="flex items-center px-3 py-1.5 border border-zinc-200 dark:border-zinc-700 bg-[#1a1a1a] shadow-md text-zinc-200 rounded-xl text-sm font-bold uppercase tracking-wider hover:bg-zinc-800 transition-colors"
+            className="flex items-center px-3 py-1.5 border border-white/5 bg-bg-card shadow-md text-text-main rounded-xl text-sm font-bold uppercase tracking-wider hover:bg-bg-inner transition-colors cursor-pointer"
           >
             <Mic strokeWidth={1.5} className="w-4 h-4 mr-1" />
             {t("Record", "Записать")}
           </button>
           <button
             onClick={() => setShowBinaural(true)}
-            className="flex items-center px-3 py-1.5 border border-zinc-200 dark:border-zinc-700 bg-[#1a1a1a] shadow-md text-zinc-200 rounded-xl text-sm font-bold uppercase tracking-wider hover:bg-zinc-800 transition-colors"
+            className="flex items-center px-3 py-1.5 border border-white/5 bg-bg-card shadow-md text-text-main rounded-xl text-sm font-bold uppercase tracking-wider hover:bg-bg-inner transition-colors cursor-pointer"
           >
             <Radio className="w-4 h-4 mr-1" />
             {t("Beats", "Ритмы")}
@@ -105,32 +105,32 @@ export const AudioAnchorTab: React.FC = () => {
       </div>
 
       {playingAnchor && (
-        <div className="p-4 bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] border-none rounded-3xl">
+        <div className="p-4 bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] border-none rounded-3xl">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center animate-pulse">
-                <Volume2 strokeWidth={1.5} className="w-5 h-5 text-purple-400" />
+              <div className="w-10 h-10 rounded-full bg-brand/20 flex items-center justify-center animate-pulse">
+                <Volume2 strokeWidth={1.5} className="w-5 h-5 text-brand" />
               </div>
               <div>
-                <p className="font-medium text-base text-zinc-200">
+                <p className="font-medium text-base text-text-main">
                   {playingAnchor.name}
                 </p>
-                <p className="text-sm text-purple-400 font-medium">
+                <p className="text-sm text-brand font-medium">
                   {t("Playing now", "Сейчас играет")}
                 </p>
               </div>
             </div>
             <button
               onClick={handleStop}
-              className="p-2 bg-[#0f0f0f] rounded-2xl hover:bg-zinc-800 transition-colors shadow-inner"
+              className="p-2 bg-bg-inner rounded-2xl hover:bg-bg-inner/80 transition-colors shadow-inner cursor-pointer"
             >
-              <Square strokeWidth={1.5} className="w-4 h-4 text-zinc-400" />
+              <Square strokeWidth={1.5} className="w-4 h-4 text-text-main/30" />
             </button>
           </div>
         </div>
       )}
 
-      <div className="flex border-b border-zinc-200 dark:border-zinc-800 mt-6">
+      <div className="flex border-b border-white/5 mt-6">
         {[
           { id: "library", icon: Library, label: t("Library", "Библиотека") },
           {
@@ -143,10 +143,10 @@ export const AudioAnchorTab: React.FC = () => {
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
-            className={`flex-1 flex items-center justify-center gap-2 py-3 text-sm font-bold uppercase tracking-wider border-b-2 transition-colors ${
+            className={`flex-1 flex items-center justify-center gap-2 py-3 text-sm font-bold uppercase tracking-wider border-b-2 transition-colors cursor-pointer ${
               activeTab === tab.id
-                ? "border-purple-500 text-purple-600 dark:text-purple-400"
-                : "border-transparent text-zinc-500 hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-200"
+                ? "border-brand text-brand"
+                : "border-transparent text-text-main/40 hover:text-text-main"
             }`}
           >
             <tab.icon className="w-4 h-4" />
@@ -193,12 +193,12 @@ export const AudioAnchorTab: React.FC = () => {
         {activeTab === "favorites" && (
           <div className="space-y-3">
             {favorites?.length === 0 ? (
-              <div className="text-center py-10 bg-[#1a1a1a] border border-dashed border-zinc-800 shadow-inner rounded-2xl">
+              <div className="text-center py-10 bg-bg-card border border-dashed border-white/5 shadow-inner rounded-2xl">
                 <div className="text-4xl mb-3">💜</div>
-                <p className="text-zinc-700 dark:text-zinc-400 font-medium">
+                <p className="text-text-main/60 font-medium">
                   {t("No favorite anchors", "Нет избранных якорей")}
                 </p>
-                <p className="text-sm text-zinc-500 mt-1.5 leading-relaxed">
+                <p className="text-sm text-text-main/30 mt-1.5 leading-relaxed">
                   {t(
                     "Tap the heart icon to add favorites",
                     "Нажми на сердечко, чтобы добавить в избранное",

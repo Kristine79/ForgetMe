@@ -21,14 +21,14 @@ import type {
 
 const Button = ({ children, variant, size, className, ...props }: any) => {
   const base =
-    "inline-flex items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50";
+    "inline-flex items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 cursor-pointer";
   const variants: any = {
     ghost:
-      "hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200",
+      "hover:bg-bg-inner text-text-main/70 hover:text-text-main",
     outline:
-      "border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800",
+      "border border-white/5 hover:bg-bg-inner",
     default:
-      "bg-zinc-900 text-white hover:bg-zinc-900/90 dark:bg-zinc-50 dark:text-zinc-900",
+      "bg-brand text-white hover:bg-brand-dark",
   };
   const sizes: any = {
     sm: "h-9 px-3 text-sm",
@@ -47,7 +47,7 @@ const Button = ({ children, variant, size, className, ...props }: any) => {
 const Badge = ({ children, variant, className, ...props }: any) => {
   return (
     <div
-      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-sm font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 ${className || ""}`}
+      className={`inline-flex items-center rounded-full border border-white/5 px-2.5 py-0.5 text-sm font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 ${className || ""}`}
       {...props}
     >
       {children}
@@ -61,7 +61,7 @@ const Card = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={`rounded-2xl border border-zinc-200 bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-2xl border-none text-zinc-200 ${className || ""}`}
+    className={`bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-2xl border border-white/5 text-text-main ${className || ""}`}
     {...props}
   />
 ));
@@ -125,33 +125,33 @@ export const LetterPreview: React.FC<LetterPreviewProps> = ({
 
       {/* Заголовок */}
       <div className="text-center">
-        <div className="text-4xl mb-3">✉️</div>
-        <h2 className="text-2xl font-bold text-zinc-200">Предпросмотр письма</h2>
-        <p className="text-base text-zinc-500 dark:text-zinc-400 mt-1">
+        <div className="text-4xl mb-3 filter drop-shadow-lg">✉️</div>
+        <h2 className="text-2xl font-bold text-text-main tracking-tight">Предпросмотр письма</h2>
+        <p className="text-sm text-text-main/40 mt-1 uppercase font-bold tracking-wider">
           Так оно будет выглядеть, когда придёт
         </p>
       </div>
 
       {/* Конверт */}
-      <Card className="relative overflow-hidden border-2 border-purple-200 dark:border-purple-700 shadow-xl">
+      <Card className="relative overflow-hidden border border-brand/20 shadow-2xl">
         {/* Фон конверта */}
-        <div className="absolute inset-0 bg-[#1a1a1a]  dark:/50 dark:/30 dark:/20" />
+        <div className="absolute inset-0 bg-bg-card" />
 
         {/* Декоративная линия */}
-        <div className="absolute top-0 left-0 right-0 h-1 bg-purple-500/10   " />
+        <div className="absolute top-0 left-0 right-0 h-1 bg-brand/20" />
 
         {/* Марка */}
         <div className="absolute top-4 right-4">
-          <div className="w-14 h-16 bg-white dark:bg-gray-800 rounded-sm border-2 border-dashed border-purple-300 dark:border-purple-600 flex flex-col items-center justify-center shadow-sm">
-            <span className="text-3xl">{MOOD_ICONS[letter.mood]}</span>
-            <span className="text-[8px] text-zinc-400 mt-0.5">NCS</span>
+          <div className="w-14 h-16 bg-bg-inner rounded-sm border-2 border-dashed border-brand/20 flex flex-col items-center justify-center shadow-sm">
+            <span className="text-3xl filter drop-shadow-sm">{MOOD_ICONS[letter.mood]}</span>
+            <span className="text-[8px] text-text-main/20 mt-1 font-bold">NCS</span>
           </div>
         </div>
 
         {/* Штамп */}
-        <div className="absolute top-4 left-4 opacity-20 rotate-12">
-          <div className="border-2 border-red-400 rounded-full px-3 py-1">
-            <span className="text-sm text-red-400 font-mono">
+        <div className="absolute top-4 left-4 opacity-10 rotate-12">
+          <div className="border-2 border-brand rounded-full px-3 py-1">
+            <span className="text-sm text-brand font-mono font-bold">
               {new Date().toLocaleDateString("ru-RU")}
             </span>
           </div>
@@ -160,47 +160,47 @@ export const LetterPreview: React.FC<LetterPreviewProps> = ({
         {/* Содержимое письма */}
         <div className="relative p-6 pt-8">
           {/* Мета-информация */}
-          <div className="flex flex-wrap gap-2 mb-4">
-            <Badge className="bg-purple-100 dark:bg-purple-900/50 text-purple-400 dark:text-purple-300">
+          <div className="flex flex-wrap gap-2 mb-6">
+            <Badge className="bg-brand/10 text-brand border-brand/20 text-[10px] uppercase font-bold tracking-wider">
               {MOOD_ICONS[letter.mood]} {MOOD_LABELS[letter.mood]}
             </Badge>
-            <Badge variant="outline" className="flex items-center gap-1">
-              <Clock strokeWidth={1.5} className="w-3 h-3" />
+            <Badge variant="outline" className="flex items-center gap-1 text-[10px] uppercase font-bold tracking-wider text-text-main/40 border-white/5 bg-bg-inner/50">
+              <Clock strokeWidth={1.5} className="w-3 h-3 text-brand" />
               {DELIVERY_LABELS[letter.deliveryInDays]}
             </Badge>
           </div>
 
           {/* Заголовок письма */}
-          <h3 className="text-2xl font-bold text-zinc-800 dark:text-zinc-100 mb-3">
+          <h3 className="text-2xl font-bold text-text-main mb-4 tracking-tight">
             {letter.title}
           </h3>
 
           {/* Линия-разделитель */}
-          <div className="w-16 h-0.5 bg-purple-500/10   mb-4" />
+          <div className="w-16 h-0.5 bg-brand/20 mb-6" />
 
           {/* Текст письма */}
-          <div className="prose dark:prose-invert max-w-none">
-            <p className="text-zinc-700 dark:text-zinc-200 whitespace-pre-wrap leading-relaxed text-base">
+          <div className="prose prose-invert max-w-none">
+            <p className="text-text-main/70 whitespace-pre-wrap leading-relaxed text-base italic border-l-2 border-brand/10 pl-4">
               {letter.content}
             </p>
           </div>
 
           {/* Информация о доставке */}
-          <div className="mt-6 pt-4 border-t border-dashed border-gray-200 dark:border-gray-700">
-            <div className="flex items-start gap-3 text-base text-zinc-500 dark:text-zinc-400">
-              <Calendar strokeWidth={1.5} className="w-4 h-4 mt-0.5 flex-shrink-0" />
+          <div className="mt-8 pt-6 border-t border-dashed border-white/5">
+            <div className="flex items-start gap-3 text-text-main/40">
+              <Calendar strokeWidth={1.5} className="w-5 h-5 mt-0.5 flex-shrink-0 text-brand" />
               <div>
-                <p>
+                <p className="text-sm uppercase font-bold tracking-wider">
                   Будет доставлено:{" "}
-                  <strong>
+                  <span className="text-text-main/80">
                     {deliveryDate.toLocaleDateString("ru-RU", {
                       day: "numeric",
                       month: "long",
                       year: "numeric",
                     })}
-                  </strong>
+                  </span>
                 </p>
-                <p className="text-sm mt-0.5">
+                <p className="text-xs mt-1">
                   Через {letter.deliveryInDays}{" "}
                   {letter.deliveryInDays === 1
                     ? "день"
@@ -215,12 +215,12 @@ export const LetterPreview: React.FC<LetterPreviewProps> = ({
       </Card>
 
       {/* Информация о хранении */}
-      <div className="bg-purple-50 dark:bg-purple-950/30 rounded-xl p-3 border border-purple-200 dark:border-purple-800">
-        <div className="flex items-start gap-2">
-          <Sparkles strokeWidth={1.5} className="w-4 h-4 text-purple-500 mt-0.5 flex-shrink-0" />
-          <div className="text-sm text-purple-700 dark:text-purple-300">
-            <p className="font-medium mb-0.5">Как это работает:</p>
-            <ul className="space-y-0.5 list-disc list-inside">
+      <div className="bg-brand/5 rounded-2xl p-4 border border-brand/10">
+        <div className="flex items-start gap-3">
+          <Sparkles strokeWidth={1.5} className="w-5 h-5 text-brand mt-0.5 flex-shrink-0" />
+          <div className="text-sm text-text-main/60">
+            <p className="font-bold text-text-main/80 mb-1 uppercase text-xs tracking-wider">Как это работает:</p>
+            <ul className="space-y-1 list-disc list-inside text-xs leading-relaxed">
               <li>Письмо сохранится локально на твоём устройстве</li>
               <li>В указанный день ты получишь уведомление</li>
               <li>Никто, кроме тебя, не увидит это письмо</li>
@@ -232,12 +232,12 @@ export const LetterPreview: React.FC<LetterPreviewProps> = ({
 
       {/* Кнопки */}
       <div className="flex gap-3">
-        <Button variant="outline" className="flex-1" onClick={onEdit}>
-          <Edit3 className="w-4 h-4 mr-2" />
-          Редактировать
+        <Button variant="outline" className="flex-1 rounded-2xl font-bold uppercase tracking-widest text-xs" onClick={onEdit}>
+          <Edit3 className="w-4 h-4 mr-2 text-brand" />
+          Изменить
         </Button>
         <Button
-          className="flex-1 bg-purple-500/10   hover: hover: text-white"
+          className="flex-1 rounded-2xl font-bold uppercase tracking-widest text-xs bg-brand text-white shadow-lg shadow-brand/20"
           onClick={onSend}
           disabled={isSending}
         >
@@ -249,7 +249,7 @@ export const LetterPreview: React.FC<LetterPreviewProps> = ({
           ) : (
             <>
               <Send strokeWidth={1.5} className="w-4 h-4 mr-2" />
-              Отправить в будущее
+              В будущее
             </>
           )}
         </Button>

@@ -3,9 +3,9 @@ import type { BuiltInCard, CategoryInfo } from "../types/cardDeck";
 export const CATEGORIES: CategoryInfo[] = [
   {
     id: "acute_urge",
-    nameRu: "Острая тяга",
+    nameRu: "Риск срыва",
     emoji: "🔥",
-    description: "Когда прямо сейчас хочется проверить профиль",
+    description: "Когда прямо сейчас есть риск сорваться",
     gradient: " ",
     icon: "Flame",
   },
@@ -69,7 +69,7 @@ export const CATEGORIES: CategoryInfo[] = [
     id: "nostalgia",
     nameRu: "Ностальгия",
     emoji: "📷",
-    description: "Тёплые воспоминания, которые тянут назад",
+    description: "Тёплые воспоминания, ведущие к срыву",
     gradient: " ",
     icon: "Camera",
   },
@@ -111,7 +111,7 @@ export const BUILT_IN_CARDS: BuiltInCard[] = [
     tags: ["заземление", "5-4-3-2-1"],
     front: {
       emoji: "😰",
-      title: "Рука тянется проверить",
+      title: "Риск сорваться и проверить",
       content:
         'Прямо сейчас ты хочешь открыть профиль. Сердце бьётся быстрее. Мысли: "А вдруг там что-то важное?"',
     },
@@ -127,16 +127,16 @@ export const BUILT_IN_CARDS: BuiltInCard[] = [
     category: "acute_urge",
     contentType: "reframe",
     difficulty: 1,
-    tags: ["сёрфинг тяги", "волна"],
+    tags: ["предотвращение срыва", "волна"],
     front: {
       emoji: "🌊",
       title: "Это накрывает",
       content:
-        "Тяга кажется невыносимой. Как будто если не проверишь сейчас — случится что-то плохое.",
+        "Риск срыва кажется невыносимым. Как будто если не проверишь сейчас — случится что-то плохое.",
     },
     back: {
       emoji: "🏄",
-      title: "Тяга — это волна",
+      title: "Срыв — это волна",
       content:
         "Она поднимается, достигает пика и спадает.\n\nСредняя продолжительность — 15 минут.\n\nТы уже переживал(а) волны и посильнее.\nЭта тоже пройдёт.\n\nПросто подыши и наблюдай.",
     },

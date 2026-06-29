@@ -302,7 +302,7 @@ export default function SettingsTab() {
 
   return (
     <div
-      className="grid grid-cols-1 lg:grid-cols-12 gap-8 max-w-6xl mx-auto text-white pb-12"
+      className="grid grid-cols-1 lg:grid-cols-12 gap-8 max-w-6xl mx-auto text-text-main pb-12"
       id="settings-tab-container"
     >
       {/* LEFT PANEL: PROTECTION & TRIGGER DIRECTORY (lg:col-span-6) */}
@@ -312,34 +312,34 @@ export default function SettingsTab() {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Globe className="w-5 h-5 text-brand" />
-              <h2 className="text-lg font-display text-zinc-200 leading-[1.35]">
+              <h2 className="text-lg font-display text-text-main leading-[1.35]">
                 {t("Language Settings")}
               </h2>
             </div>
-            <div className="flex bg-zinc-800 rounded-xl p-0.5 text-sm">
+            <div className="flex bg-bg-inner rounded-xl p-0.5 text-sm">
               <button
                 onClick={() => setLanguage("en")}
-                className={`px-3 py-1.5 rounded-md font-semibold transition-colors ${
+                className={`px-3 py-1.5 rounded-md font-semibold transition-colors cursor-pointer ${
                   language.startsWith("en")
                     ? "bg-brand text-white"
-                    : "text-zinc-400 hover:text-white"
+                    : "text-text-main/40 hover:text-text-main"
                 }`}
               >
                 English
               </button>
               <button
                 onClick={() => setLanguage("ru")}
-                className={`px-3 py-1.5 rounded-md font-semibold transition-colors ${
+                className={`px-3 py-1.5 rounded-md font-semibold transition-colors cursor-pointer ${
                   language.startsWith("ru")
                     ? "bg-brand text-white"
-                    : "text-zinc-400 hover:text-white"
+                    : "text-text-main/40 hover:text-text-main"
                 }`}
               >
                 Русский
               </button>
             </div>
           </div>
-          <p className="text-sm text-zinc-400 leading-relaxed">
+          <p className="text-sm text-text-main/50 leading-relaxed">
             {t("Choose your preferred language for the application.")}
           </p>
         </div>
@@ -348,7 +348,7 @@ export default function SettingsTab() {
         <div className="bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5 shadow-xl space-y-4">
           <div className="flex items-center gap-2">
             <Palette className="w-5 h-5 text-brand" />
-            <h2 className="text-lg font-display text-zinc-200 leading-[1.35]">
+            <h2 className="text-lg font-display text-text-main leading-[1.35]">
               {t("Color Theme")}
             </h2>
           </div>
@@ -359,15 +359,16 @@ export default function SettingsTab() {
                 { id: "forest", name: t("Forest"), color: "bg-[#0a1a10]" },
                 { id: "sunset", name: t("Sunset"), color: "bg-[#1a0a10]" },
                 { id: "lavender", name: t("Lavender"), color: "bg-[#120a1a]" },
+                { id: "blueberry", name: t("Blueberry Twilight", "Черничные сумерки"), color: "bg-[#1a1625]" },
               ] as const
             ).map((theme) => (
               <button
                 key={theme.id}
                 onClick={() => db.setTheme(theme.id)}
-                className={`group flex flex-col items-center gap-2 p-3 rounded-2xl border transition-all ${
+                className={`group flex flex-col items-center gap-2 p-3 rounded-2xl border transition-all cursor-pointer ${
                   currentTheme === theme.id
                     ? "bg-brand/10 border-brand"
-                    : "bg-zinc-800/50 border-zinc-700/50 hover:border-zinc-500"
+                    : "bg-bg-inner border-white/5 hover:border-text-main/20"
                 }`}
               >
                 <div
@@ -375,7 +376,7 @@ export default function SettingsTab() {
                 />
                 <span
                   className={`text-[10px] font-bold uppercase tracking-wider ${
-                    currentTheme === theme.id ? "text-brand" : "text-zinc-500"
+                    currentTheme === theme.id ? "text-brand" : "text-text-main/30"
                   }`}
                 >
                   {theme.name}
@@ -383,7 +384,7 @@ export default function SettingsTab() {
               </button>
             ))}
           </div>
-          <p className="text-xs text-zinc-500 leading-relaxed">
+          <p className="text-xs text-text-main/40 leading-relaxed">
             {t("Switch between different soothing UI color palettes designed for emotional recovery.")}
           </p>
         </div>
@@ -392,11 +393,11 @@ export default function SettingsTab() {
         <div className="bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5 shadow-xl relative overflow-hidden">
           <div className="flex items-center gap-2 mb-3">
             <Clock strokeWidth={1.5} className="w-5 h-5 text-brand" />
-            <h2 className="text-lg font-display text-zinc-200 leading-[1.35]">
+            <h2 className="text-lg font-display text-text-main leading-[1.35]">
               {t("Trigger link Freeze Mode", "Trigger link Freeze Mode")}
             </h2>
           </div>
-          <p className="text-sm text-zinc-400 mb-4 leading-relaxed">
+          <p className="text-sm text-text-main/50 mb-4 leading-relaxed">
             {t(
               "Going through a severe relapse craving? Freeze Saved ex-partner profiles. During active Protection Mode, clicking saved triggers inside the app is completely deactivated to protect your boundaries.",
               "Going through a severe relapse craving? Freeze Saved ex-partner profiles. During active Protection Mode, clicking saved triggers inside the app is completely deactivated to protect your boundaries.",
@@ -412,37 +413,37 @@ export default function SettingsTab() {
               <p className="text-sm text-rose-400 font-bold uppercase tracking-wider">
                 {t("Freeze Lock Active")}
               </p>
-              <p className="text-4xl font-black font-mono text-white tracking-widest my-2">
+              <p className="text-4xl font-black font-mono text-text-main tracking-widest my-2">
                 {countdownStr || "00:00:00"}
               </p>
               <button
                 onClick={clearProtection}
-                className="mt-2.5 px-3 py-1 bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/20 rounded-xl text-[10px] font-semibold text-rose-300 transition-colors"
+                className="mt-2.5 px-3 py-1 bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/20 rounded-xl text-[10px] font-semibold text-rose-300 transition-colors cursor-pointer"
               >
                 {t("Request early deactivate (requires cooling check)")}
               </button>
             </div>
           ) : (
             <div className="space-y-3">
-              <p className="text-sm text-zinc-500 font-semibold">
+              <p className="text-sm text-text-main/40 font-semibold">
                 {t("Freeze durations:")}
               </p>
               <div className="grid grid-cols-3 gap-2">
                 <button
                   onClick={() => triggerProtection(1)}
-                  className="py-2.5 bg-zinc-800 hover:bg-zinc-700/80 border border-zinc-700/40 rounded-2xl text-sm font-bold transition-all hover:border-purple-500/30"
+                  className="py-2.5 bg-bg-inner hover:bg-bg-inner/80 border border-white/5 rounded-2xl text-sm font-bold transition-all hover:border-brand/30 cursor-pointer"
                 >
                   {t("❄️ 1 Hour Freeze")}
                 </button>
                 <button
                   onClick={() => triggerProtection(3)}
-                  className="py-2.5 bg-zinc-800 hover:bg-zinc-700/80 border border-zinc-700/40 rounded-2xl text-sm font-bold transition-all hover:border-purple-500/30"
+                  className="py-2.5 bg-bg-inner hover:bg-bg-inner/80 border border-white/5 rounded-2xl text-sm font-bold transition-all hover:border-brand/30 cursor-pointer"
                 >
                   {t("❄️ 3 Hour Freeze")}
                 </button>
                 <button
                   onClick={() => triggerProtection(24)}
-                  className="py-2.5 bg-zinc-800 hover:bg-zinc-700/80 border border-zinc-700/40 rounded-2xl text-sm font-bold transition-all hover:border-purple-500/30"
+                  className="py-2.5 bg-bg-inner hover:bg-bg-inner/80 border border-white/5 rounded-2xl text-sm font-bold transition-all hover:border-brand/30 cursor-pointer"
                 >
                   {t("❄️ 24 Hour Freeze")}
                 </button>
@@ -455,11 +456,11 @@ export default function SettingsTab() {
         <div className="bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5 shadow-xl">
           <div className="flex items-center gap-2 mb-3">
             <ShieldAlert className="w-5 h-5 text-brand" />
-            <h2 className="text-lg font-display text-zinc-200 leading-[1.35]">
+            <h2 className="text-lg font-display text-text-main leading-[1.35]">
               {t("Saved ex-partner Trigger profiles")}
             </h2>
           </div>
-          <p className="text-sm text-zinc-400 mb-4 leading-relaxed">
+          <p className="text-sm text-text-main/50 mb-4 leading-relaxed">
             {t(
               "Input profiles you obsessively search (e.g., Ex's Instagram). Clicking these inside our app triggers an honest 15-second delay screen with reflection prompts to help you reconsider.",
             )}
@@ -475,7 +476,7 @@ export default function SettingsTab() {
               value={newTrigName}
               onChange={(e) => setNewTrigName(e.target.value)}
               placeholder={t("Display Name (e.g. Ex's TikTok)")}
-              className="text-sm px-3 py-2 bg-[#0f0f0f] border border-zinc-800/60 rounded-2xl text-zinc-200 transition-colors"
+              className="text-sm px-3 py-2 bg-bg-inner border border-white/5 rounded-2xl text-text-main transition-colors focus:outline-none focus:border-brand"
             />
             <div className="flex gap-2">
               <input
@@ -484,11 +485,11 @@ export default function SettingsTab() {
                 value={newTrigUrl}
                 onChange={(e) => setNewTrigUrl(e.target.value)}
                 placeholder={t("URL (e.g. instagram.com/ex)")}
-                className="flex-1 text-sm px-3 py-2 bg-[#0f0f0f] border border-zinc-800/60 rounded-2xl text-zinc-200 transition-colors"
+                className="flex-1 text-sm px-3 py-2 bg-bg-inner border border-white/5 rounded-2xl text-text-main transition-colors focus:outline-none focus:border-brand"
               />
               <button
                 type="submit"
-                className="px-3 bg-purple-500 hover:bg-purple-600 rounded-xl font-bold text-sm"
+                className="px-3 bg-brand hover:bg-brand-dark rounded-xl font-bold text-sm text-white cursor-pointer"
               >
                 {t("Add")}
               </button>
@@ -500,23 +501,23 @@ export default function SettingsTab() {
             {triggers.map((triggerItem) => (
               <div
                 key={triggerItem.id}
-                className="flex items-center justify-between p-2.5 bg-zinc-800/80 border border-zinc-800 rounded-2xl"
+                className="flex items-center justify-between p-2.5 bg-bg-inner border border-white/5 rounded-2xl"
               >
                 <div>
-                  <p className="text-sm font-bold tracking-tight text-zinc-100">
+                  <p className="text-sm font-bold tracking-tight text-text-main">
                     {triggerItem.name}
                   </p>
-                  <p className="text-[10px] text-zinc-500 truncate max-w-[200px]">
+                  <p className="text-[10px] text-text-main/40 truncate max-w-[200px]">
                     {triggerItem.url}
                   </p>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <span className="text-[9px] bg-purple-500/10 text-purple-400 border border-purple-500/10 px-1.5 py-0.5 rounded font-bold font-mono">
+                  <span className="text-[9px] bg-brand/10 text-brand border border-brand/10 px-1.5 py-0.5 rounded font-bold font-mono">
                     15s Delay
                   </span>
                   <button
                     onClick={() => handleDeleteTrigger(triggerItem.id)}
-                    className="p-1 text-zinc-500 hover:text-red-400"
+                    className="p-1 text-text-main/30 hover:text-red-400 cursor-pointer"
                     title="Delete trigger"
                   >
                     <Trash2 strokeWidth={1.5} className="w-3.5 h-3.5" />
@@ -532,27 +533,27 @@ export default function SettingsTab() {
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2">
               <Smartphone className="w-5 h-5 text-brand" />
-              <h2 className="text-lg font-display text-zinc-200 leading-[1.35]">
+              <h2 className="text-lg font-display text-text-main leading-[1.35]">
                 {t("System restriction Guide")}
               </h2>
             </div>
-            <div className="flex bg-zinc-800 rounded-xl p-0.5 text-sm">
+            <div className="flex bg-bg-inner rounded-xl p-0.5 text-sm">
               <button
                 onClick={() => setOsWizard("ios")}
-                className={`px-2 py-1 rounded-md font-semibold transition-colors ${
+                className={`px-2 py-1 rounded-md font-semibold transition-colors cursor-pointer ${
                   osWizard === "ios"
                     ? "bg-brand text-white"
-                    : "text-zinc-400 hover:text-white"
+                    : "text-text-main/40 hover:text-text-main"
                 }`}
               >
                 iOS
               </button>
               <button
                 onClick={() => setOsWizard("android")}
-                className={`px-2 py-1 rounded-md font-semibold transition-colors ${
+                className={`px-2 py-1 rounded-md font-semibold transition-colors cursor-pointer ${
                   osWizard === "android"
                     ? "bg-brand text-white"
-                    : "text-zinc-400 hover:text-white"
+                    : "text-text-main/40 hover:text-text-main"
                 }`}
               >
                 Android
@@ -560,25 +561,25 @@ export default function SettingsTab() {
             </div>
           </div>
 
-          <p className="text-sm text-zinc-400 mb-4 leading-relaxed">
+          <p className="text-sm text-text-main/50 mb-4 leading-relaxed">
             {t(
               "PWAs cannot block external native apps at the OS level due to sandbox safety. To enforce real, unbreakable block barriers on your device, use your phone's built-in parental features:",
             )}
           </p>
 
-          <div className="bg-zinc-800/80 border border-zinc-800 rounded-2xl p-4 text-sm space-y-3">
+          <div className="bg-bg-inner border border-white/5 rounded-2xl p-4 text-sm space-y-3">
             {osWizard === "ios" ? (
-              <ol className="list-decimal pl-4 space-y-2 text-zinc-400">
+              <ol className="list-decimal pl-4 space-y-2 text-text-main/40">
                 <li>
                   {t("Go to", "Go to")}{" "}
-                  <span className="font-semibold text-white">
+                  <span className="font-semibold text-text-main">
                     {t("Settings → Screen Time", "Settings → Screen Time")}
                   </span>
                   .
                 </li>
                 <li>
                   {t("Tap", "Tap")}{" "}
-                  <span className="font-semibold text-white">
+                  <span className="font-semibold text-text-main">
                     {t(
                       "Content & Privacy Restrictions",
                       "Content & Privacy Restrictions",
@@ -588,25 +589,25 @@ export default function SettingsTab() {
                 </li>
                 <li>
                   {t("Tap", "Tap")}{" "}
-                  <span className="font-semibold text-white">
+                  <span className="font-semibold text-text-main">
                     {t(
                       "Store, Web, Siri & Game Center",
                       "Store, Web, Siri & Game Center",
                     )}
                   </span>{" "}
                   →{" "}
-                  <span className="font-semibold text-white">
+                  <span className="font-semibold text-text-main">
                     {t("Web Content", "Web Content")}
                   </span>
                   .
                 </li>
                 <li>
                   {t("Change to", "Change to")}{" "}
-                  <span className="font-semibold text-white">
+                  <span className="font-semibold text-text-main">
                     {t("Limit Adult Websites", "Limit Adult Websites")}
                   </span>{" "}
                   {t("or", "or")}{" "}
-                  <span className="font-semibold text-white">
+                  <span className="font-semibold text-text-main">
                     {t("Allowed Websites Only", "Allowed Websites Only")}
                   </span>
                   .
@@ -620,13 +621,13 @@ export default function SettingsTab() {
                     ", add your ex's exact profile URL paths (e.g. ",
                     ", add your ex's exact profile URL paths (e.g. ",
                   )}
-                  <code className="bg-zinc-900 px-1 py-0.5 rounded text-[10px] text-purple-300">
+                  <code className="bg-bg-card px-1 py-0.5 rounded text-[10px] text-brand">
                     instagram.com/their_username
                   </code>
                   ).
                 </li>
                 <li>
-                  <span className="text-purple-400 font-semibold">
+                  <span className="text-brand font-semibold">
                     {t("Protip:", "Protip:")}
                   </span>{" "}
                   {t(
@@ -636,17 +637,17 @@ export default function SettingsTab() {
                 </li>
               </ol>
             ) : (
-              <ol className="list-decimal pl-4 space-y-2 text-zinc-400">
+              <ol className="list-decimal pl-4 space-y-2 text-text-main/40">
                 <li>
                   {t("Open your phone's", "Open your phone's")}{" "}
-                  <span className="font-semibold text-white">
+                  <span className="font-semibold text-text-main">
                     {t("Settings", "Settings")}
                   </span>{" "}
                   {t("app.", "app.")}
                 </li>
                 <li>
                   {t("Tap", "Tap")}{" "}
-                  <span className="font-semibold text-white">
+                  <span className="font-semibold text-text-main">
                     {t(
                       "Digital Wellbeing & Parental Controls",
                       "Digital Wellbeing & Parental Controls",
@@ -656,7 +657,7 @@ export default function SettingsTab() {
                 </li>
                 <li>
                   {t("Select", "Select")}{" "}
-                  <span className="font-semibold text-white">
+                  <span className="font-semibold text-text-main">
                     {t("App Timers", "App Timers")}
                   </span>
                   .
@@ -666,7 +667,7 @@ export default function SettingsTab() {
                     "Find social media apps (Instagram, TikTok, Facebook) and set a strict",
                     "Find social media apps (Instagram, TikTok, Facebook) and set a strict",
                   )}{" "}
-                  <span className="font-semibold text-white">
+                  <span className="font-semibold text-text-main">
                     {t("1 Minute Daily Limit", "1 Minute Daily Limit")}
                   </span>
                   .
@@ -676,7 +677,7 @@ export default function SettingsTab() {
                     "Alternatively, utilize Google's",
                     "Alternatively, utilize Google's",
                   )}{" "}
-                  <span className="font-semibold text-white">
+                  <span className="font-semibold text-text-main">
                     {t("Focus Mode", "Focus Mode")}
                   </span>{" "}
                   {t(
@@ -702,11 +703,11 @@ export default function SettingsTab() {
         <div className="bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5 shadow-xl space-y-4">
           <div className="flex items-center gap-2">
             <FileText className="w-5 h-5 text-brand" />
-            <h2 className="text-lg font-display text-zinc-200 leading-[1.35]">
+            <h2 className="text-lg font-display text-text-main leading-[1.35]">
               {t("Anti-Relapse Strategy guide")}
             </h2>
           </div>
-          <p className="text-sm text-zinc-400 leading-relaxed">
+          <p className="text-sm text-text-main/50 leading-relaxed">
             {t(
               "Document your specific vulnerable circumstances and construct a concrete, offline backup action plan.",
             )}
@@ -714,7 +715,7 @@ export default function SettingsTab() {
 
           <form onSubmit={handleCreatePlan} className="space-y-3">
             <div>
-              <label className="block text-[11px] text-zinc-500 font-bold mb-1 uppercase tracking-wider">
+              <label className="block text-[11px] text-text-main/30 font-bold mb-1 uppercase tracking-wider">
                 {t("1. My Core Breakup Vulnerabilities")}
               </label>
               <textarea
@@ -725,12 +726,12 @@ export default function SettingsTab() {
                 placeholder={t(
                   "List times/situations where you slip (one per line)\ne.g., Late nights alone\ne.g., Seeing mutual friends post",
                 )}
-                className="w-full text-sm p-2.5 bg-[#0f0f0f] border border-zinc-800/60 rounded-2xl text-zinc-200 transition-colors"
+                className="w-full text-sm p-2.5 bg-bg-inner border border-white/5 rounded-2xl text-text-main transition-colors focus:outline-none focus:border-brand"
               />
             </div>
 
             <div>
-              <label className="block text-[11px] text-zinc-500 font-bold mb-1 uppercase tracking-wider">
+              <label className="block text-[11px] text-text-main/30 font-bold mb-1 uppercase tracking-wider">
                 {t("2. Action Steps To Intercept Spiral")}
               </label>
               <textarea
@@ -741,12 +742,12 @@ export default function SettingsTab() {
                 placeholder={t(
                   "Steps you promise to perform instead (one per line)\ne.g., Put phone on kitchen counter\ne.g., Call brother instantly",
                 )}
-                className="w-full text-sm p-2.5 bg-[#0f0f0f] border border-zinc-800/60 rounded-2xl text-zinc-200 transition-colors"
+                className="w-full text-sm p-2.5 bg-bg-inner border border-white/5 rounded-2xl text-text-main transition-colors focus:outline-none focus:border-brand"
               />
             </div>
 
             <div>
-              <label className="block text-[11px] text-zinc-500 font-bold mb-1 uppercase tracking-wider">
+              <label className="block text-[11px] text-text-main/30 font-bold mb-1 uppercase tracking-wider">
                 {t("3. Letter to my Vulnerable Self")}
               </label>
               <textarea
@@ -757,13 +758,13 @@ export default function SettingsTab() {
                 placeholder={t(
                   "Remind yourself why you chose No Contact. This will look like a guiding compass when cravings are high.",
                 )}
-                className="w-full text-sm p-2.5 bg-[#0f0f0f] border border-zinc-800/60 rounded-2xl text-zinc-200 transition-colors"
+                className="w-full text-sm p-2.5 bg-bg-inner border border-white/5 rounded-2xl text-text-main transition-colors focus:outline-none focus:border-brand"
               />
             </div>
 
             <button
               type="submit"
-              className="w-full py-2 bg-brand hover:bg-brand-dark rounded-2xl font-bold text-sm"
+              className="w-full py-2 bg-brand hover:bg-brand-dark rounded-2xl font-bold text-sm text-white cursor-pointer"
             >
               {t("Compile & Save Strategy Guidebook 📝")}
             </button>
@@ -771,23 +772,23 @@ export default function SettingsTab() {
 
           {/* Compiled Plan Archives */}
           {savedPlans.length > 0 && (
-            <div className="space-y-4 pt-2 border-t border-zinc-800 max-h-[300px] overflow-y-auto">
-              <h4 className="text-sm font-bold text-zinc-400 uppercase tracking-widest">
+            <div className="space-y-4 pt-2 border-t border-white/5 max-h-[300px] overflow-y-auto">
+              <h4 className="text-sm font-bold text-text-main/40 uppercase tracking-widest">
                 {t("Active Breakup Guides")}
               </h4>
               {savedPlans.map((plan) => (
                 <div
                   key={plan.id}
-                  className="bg-zinc-800/80 border border-zinc-800 p-4 rounded-2xl space-y-3 relative group text-sm"
+                  className="bg-bg-inner border border-white/5 p-4 rounded-2xl space-y-3 relative group text-sm"
                 >
                   <button
                     onClick={() => handleDeletePlan(plan.id)}
-                    className="absolute top-3 right-3 text-zinc-500 hover:text-red-400 cursor-pointer"
+                    className="absolute top-3 right-3 text-text-main/30 hover:text-red-400 cursor-pointer"
                   >
                     <Trash2 strokeWidth={1.5} className="w-3.5 h-3.5" />
                   </button>
 
-                  <div className="text-[10px] text-zinc-500 font-mono">
+                  <div className="text-[10px] text-text-main/30 font-mono">
                     Compiled: {new Date(plan.createdAt).toLocaleDateString()}
                   </div>
 
@@ -795,7 +796,7 @@ export default function SettingsTab() {
                     <span className="font-semibold text-rose-400 block mb-0.5">
                       {t("⚠️ Vulnerable States:")}
                     </span>
-                    <ul className="list-disc pl-4 space-y-0.5 text-zinc-400">
+                    <ul className="list-disc pl-4 space-y-0.5 text-text-main/50">
                       {plan.vulnerabilities.map((v, i) => (
                         <li key={i}>{v}</li>
                       ))}
@@ -806,7 +807,7 @@ export default function SettingsTab() {
                     <span className="font-semibold text-brand block mb-0.5">
                       {t("🛡️ Emergency Steps:")}
                     </span>
-                    <ul className="list-decimal pl-4 space-y-0.5 text-zinc-400">
+                    <ul className="list-decimal pl-4 space-y-0.5 text-text-main/50">
                       {plan.blockerSteps.map((s, i) => (
                         <li key={i}>{s}</li>
                       ))}
@@ -814,7 +815,7 @@ export default function SettingsTab() {
                   </div>
 
                   {plan.letterToSelf && (
-                    <div className="bg-zinc-900/40 p-2.5 rounded-xl border border-zinc-800 italic text-zinc-400">
+                    <div className="bg-bg-card p-2.5 rounded-xl border border-white/5 italic text-text-main/50">
                       "{plan.letterToSelf}"
                     </div>
                   )}
@@ -863,7 +864,7 @@ export default function SettingsTab() {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Lock strokeWidth={1.5} className="w-5 h-5 text-brand" />
-              <h2 className="text-lg font-display text-zinc-200 leading-[1.35]">
+              <h2 className="text-lg font-display text-text-main leading-[1.35]">
                 {t("Local PIN Lock")}
               </h2>
             </div>
@@ -886,7 +887,7 @@ export default function SettingsTab() {
             </button>
           </div>
 
-          <p className="text-sm text-zinc-400 leading-relaxed">
+          <p className="text-sm text-text-main/50 leading-relaxed">
             {t(
               "Configure a visual 4-digit numeric lock when launching the application. Perfect for keeping family or friends from opening your journal and triggers if they pick up your phone.",
             )}
@@ -899,7 +900,7 @@ export default function SettingsTab() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -5 }}
                 onSubmit={handleSavePin}
-                className="p-4 bg-zinc-800/80 border border-zinc-800 rounded-2xl space-y-3"
+                className="p-4 bg-bg-inner border border-white/5 rounded-2xl space-y-3"
               >
                 <h3 className="text-sm font-bold text-brand uppercase tracking-widest">
                   {t("Set 4-Digit PIN")}
@@ -907,7 +908,7 @@ export default function SettingsTab() {
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[10px] text-zinc-400 font-semibold mb-1">
+                    <label className="block text-[10px] text-text-main/40 font-semibold mb-1">
                       {t("Enter passcode (4 numbers)")}
                     </label>
                     <input
@@ -917,11 +918,11 @@ export default function SettingsTab() {
                       value={newPin}
                       onChange={(e) => setNewPin(e.target.value)}
                       placeholder="****"
-                      className="w-full text-center tracking-widest font-bold text-base px-3 py-1.5 bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] border-none rounded-xl text-white focus:outline-none"
+                      className="w-full text-center tracking-widest font-bold text-base px-3 py-1.5 bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] border border-white/5 rounded-xl text-text-main focus:outline-none focus:border-brand"
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] text-zinc-400 font-semibold mb-1">
+                    <label className="block text-[10px] text-text-main/40 font-semibold mb-1">
                       {t("Re-enter passcode")}
                     </label>
                     <input
@@ -931,7 +932,7 @@ export default function SettingsTab() {
                       value={confirmPin}
                       onChange={(e) => setConfirmPin(e.target.value)}
                       placeholder="****"
-                      className="w-full text-center tracking-widest font-bold text-base px-3 py-1.5 bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] border-none rounded-xl text-white focus:outline-none"
+                      className="w-full text-center tracking-widest font-bold text-base px-3 py-1.5 bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] border border-white/5 rounded-xl text-text-main focus:outline-none focus:border-brand"
                     />
                   </div>
                 </div>
@@ -947,13 +948,13 @@ export default function SettingsTab() {
                       setShowPinSetup(false);
                       setPinError("");
                     }}
-                    className="px-3 py-1 bg-zinc-800 hover:bg-zinc-700/80 rounded text-sm"
+                    className="px-3 py-1 bg-bg-card hover:bg-bg-inner rounded text-sm text-text-main/50 cursor-pointer"
                   >
                     {t("Cancel")}
                   </button>
                   <button
                     type="submit"
-                    className="px-3 py-1 bg-brand hover:bg-brand-dark rounded text-sm font-bold"
+                    className="px-3 py-1 bg-brand hover:bg-brand-dark rounded text-sm font-bold text-white cursor-pointer"
                   >
                     {t("Save Passcode")}
                   </button>
@@ -967,11 +968,11 @@ export default function SettingsTab() {
         <div className="bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5 shadow-xl space-y-4">
           <div className="flex items-center gap-2">
             <Database className="w-5 h-5 text-brand" />
-            <h2 className="text-lg font-display text-zinc-200 leading-[1.35]">
+            <h2 className="text-lg font-display text-text-main leading-[1.35]">
               {t("Backup & Privacy Controls")}
             </h2>
           </div>
-          <p className="text-sm text-zinc-400 leading-relaxed">
+          <p className="text-sm text-text-main/50 leading-relaxed">
             {t(
               "Everything stays offline in your browser's IndexedDB. Export your records as a secure JSON backup, restore files, or completely wipe everything with one tap.",
             )}
@@ -981,14 +982,14 @@ export default function SettingsTab() {
             {/* Export */}
             <button
               onClick={handleExport}
-              className="py-3 bg-zinc-800 hover:bg-zinc-700/80 border border-zinc-700/40 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              className="py-3 bg-bg-inner hover:bg-bg-inner/80 border border-white/5 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer text-text-main"
             >
               <Download strokeWidth={1.5} className="w-4 h-4 text-brand" />{" "}
               {t("Export Backup (JSON)")}
             </button>
 
             {/* Import */}
-            <label className="py-3 bg-zinc-800 hover:bg-zinc-700/80 border border-zinc-700/40 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer text-center relative">
+            <label className="py-3 bg-bg-inner hover:bg-bg-inner/80 border border-white/5 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer text-center relative text-text-main">
               <Upload strokeWidth={1.5} className="w-4 h-4 text-brand" />{" "}
               {t("Import Backup (JSON)")}
               <input
@@ -1000,7 +1001,7 @@ export default function SettingsTab() {
             </label>
           </div>
 
-          <div className="pt-2 border-t border-zinc-800">
+          <div className="pt-2 border-t border-white/5">
             <button
               onClick={handleWipeData}
               className={`w-full py-3 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer ${

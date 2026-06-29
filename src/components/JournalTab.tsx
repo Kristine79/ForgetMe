@@ -105,13 +105,13 @@ export default function JournalTab() {
     >
       {/* Left Column: Create Entry Form */}
       <div className="lg:col-span-5 space-y-6">
-        <div className="bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5 text-white">
+        <div className="bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5 text-text-main">
           <div className="flex items-center gap-2 mb-4">
-            <h2 className="text-2xl font-display text-white leading-[1.35]">
+            <h2 className="text-2xl font-display text-text-main leading-[1.35]">
               {t("Let It Out & Let It Go", "Выговориться и отпустить")}
             </h2>
           </div>
-          <p className="text-sm text-zinc-400 mb-4">
+          <p className="text-sm text-text-main/50 mb-4">
             {t(
               "Your ex is not your counselor. Put your words, anger, and longing here where it is safe, secure, and stays on your phone.",
               "Ваш бывший — не ваш психолог. Оставьте свои слова, гнев и тоску здесь, где это безопасно и остается только на вашем телефоне.",
@@ -121,7 +121,7 @@ export default function JournalTab() {
           <form onSubmit={handleSave} className="space-y-4">
             {/* Emotion Selector */}
             <div>
-              <label className="block text-sm text-zinc-400 font-medium mb-2.5">
+              <label className="block text-sm text-text-main/60 font-medium mb-2.5">
                 {t(
                   "What are you feeling right now?",
                   "Что вы чувствуете прямо сейчас?",
@@ -135,8 +135,8 @@ export default function JournalTab() {
                     onClick={() => setEmotion(emo.label)}
                     className={`px-3 py-1.5 rounded-xl text-sm border transition-all duration-300 flex items-center gap-1.5 ${
                       emotion === emo.label
-                        ? "bg-purple-500 text-white border-purple-500 shadow-[0_0_15px_rgba(168,85,247,0.4)] scale-105 font-bold"
-                        : "bg-zinc-900 border-zinc-800 text-zinc-400 hover:border-zinc-700 hover:bg-zinc-800"
+                        ? "bg-brand text-white border-brand shadow-[0_0_15px_rgba(var(--accent-primary-rgb),0.4)] scale-105 font-bold"
+                        : "bg-bg-inner border-bg-inner/50 text-text-main/40 hover:border-brand/50 hover:bg-bg-inner/80"
                     }`}
                   >
                     <span>{emo.emoji}</span>
@@ -154,9 +154,9 @@ export default function JournalTab() {
                   initial={{ opacity: 0, height: 0 }}
                   animate={{ opacity: 1, height: "auto" }}
                   exit={{ opacity: 0, height: 0 }}
-                  className="bg-purple-500/5 border-l-2 border-purple-500 p-3 rounded-r-xl overflow-hidden"
+                  className="bg-brand/5 border-l-2 border-brand p-3 rounded-r-xl overflow-hidden"
                 >
-                  <p className="text-xs text-purple-300 italic">
+                  <p className="text-xs text-brand/80 italic">
                     {currentEmotion.prompt}
                   </p>
                 </motion.div>
@@ -165,7 +165,7 @@ export default function JournalTab() {
 
             {/* Trigger Input */}
             <div>
-              <label className="block text-sm text-zinc-400 font-medium mb-1">
+              <label className="block text-sm text-text-main/60 font-medium mb-1">
                 {t(
                   "What just triggered this urge or emotional wave?",
                   "What just triggered this urge or emotional wave?",
@@ -180,13 +180,13 @@ export default function JournalTab() {
                   "e.g. Saw their car, Friday evening silence, saw an old souvenir",
                   "e.g. Saw their car, Friday evening silence, saw an old souvenir",
                 )}
-                className="w-full text-sm px-3 py-2 bg-[#0f0f0f] border border-zinc-800/60 rounded-2xl text-zinc-200 transition-colors focus:outline-none focus:border-purple-500"
+                className="w-full text-sm px-3 py-2 bg-bg-inner border border-white/5 rounded-2xl text-text-main transition-colors focus:outline-none focus:border-brand"
               />
             </div>
 
             {/* What you actually needed */}
             <div>
-              <label className="block text-sm text-zinc-400 font-medium mb-1.5 flex items-center gap-1">
+              <label className="block text-sm text-text-main/60 font-medium mb-1.5 flex items-center gap-1">
                 {t(
                   "What core need does checking them fulfill?",
                   "What core need does checking them fulfill?",
@@ -195,10 +195,10 @@ export default function JournalTab() {
               <select
                 value={whatNeeded}
                 onChange={(e) => setWhatNeeded(e.target.value)}
-                className="w-full text-sm px-3 py-2 bg-zinc-800 border border-zinc-800 rounded-xl text-white focus:outline-none focus:border-purple-500"
+                className="w-full text-sm px-3 py-2 bg-bg-inner border border-white/5 rounded-xl text-text-main focus:outline-none focus:border-brand"
               >
                 {needsList.map((need) => (
-                  <option key={need} value={need}>
+                  <option key={need} value={need} className="bg-bg-card">
                     {t(need, need)}
                   </option>
                 ))}
@@ -207,7 +207,7 @@ export default function JournalTab() {
 
             {/* The Raw Journal */}
             <div>
-              <label className="block text-sm text-zinc-400 font-medium mb-1">
+              <label className="block text-sm text-text-main/60 font-medium mb-1">
                 {t(
                   "Write a letter to them (or yourself) that you will NEVER send:",
                   "Write a letter to them (or yourself) that you will NEVER send:",
@@ -221,14 +221,14 @@ export default function JournalTab() {
                   "Get all the raw, angry, heartbroken, or nostalgic thoughts out. Don't edit yourself. This stays local.",
                   "Get all the raw, angry, heartbroken, or nostalgic thoughts out. Don't edit yourself. This stays local.",
                 )}
-                className="w-full text-sm p-3 bg-[#0f0f0f] border border-zinc-800/60 rounded-2xl text-zinc-200 transition-colors focus:outline-none focus:border-purple-500"
+                className="w-full text-sm p-3 bg-bg-inner border border-white/5 rounded-2xl text-text-main transition-colors focus:outline-none focus:border-brand"
                 rows={6}
               />
             </div>
 
             <button
               type="submit"
-              className="w-full py-2.5 bg-purple-500 hover:bg-purple-600 active:bg-purple-700 rounded-2xl text-sm font-semibold shadow-lg shadow-purple-500/10 transition-colors cursor-pointer"
+              className="w-full py-2.5 bg-brand hover:bg-brand-dark active:scale-[0.98] rounded-2xl text-sm font-semibold text-white shadow-lg shadow-brand/20 transition-all cursor-pointer"
             >
               {t(
                 "Save Entry to Journal",
@@ -241,10 +241,10 @@ export default function JournalTab() {
 
       {/* Right Column: Past Entries List */}
       <div className="lg:col-span-7 space-y-4">
-        <div className="bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5 text-white">
+        <div className="bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5 text-text-main">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
             <div className="flex items-center gap-2">
-              <h2 className="text-2xl font-display text-white leading-[1.35]">
+              <h2 className="text-2xl font-display text-text-main leading-[1.35]">
                 {t("Local Archives ({{count}})", {
                   count: filteredEntries.length,
                   defaultValue: `Local Archives (${filteredEntries.length})`,
@@ -258,19 +258,19 @@ export default function JournalTab() {
               placeholder={t("Search journals...", "Search journals...")}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="text-sm px-2.5 py-1.5 bg-zinc-800 border border-zinc-700/60 rounded-xl text-white max-w-[200px]"
+              className="text-sm px-2.5 py-1.5 bg-bg-inner border border-white/5 rounded-xl text-text-main max-w-[200px]"
             />
           </div>
 
           {/* Filters Bar */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-2 border-b border-zinc-800 mb-4 max-w-full">
-            <Filter className="w-3.5 h-3.5 text-zinc-500 shrink-0" />
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-2 border-b border-white/5 mb-4 max-w-full">
+            <Filter className="w-3.5 h-3.5 text-text-main/30 shrink-0" />
             <button
               onClick={() => setSelectedEmotionFilter("All")}
               className={`px-3 py-1 rounded-lg text-xs whitespace-nowrap ${
                 selectedEmotionFilter === "All"
-                  ? "bg-purple-500 text-white font-semibold"
-                  : "bg-zinc-800 text-zinc-400 hover:text-white"
+                  ? "bg-brand text-white font-semibold"
+                  : "bg-bg-inner text-text-main/50 hover:text-text-main"
               }`}
             >
               {t("All Emotions", "All Emotions")}
@@ -281,8 +281,8 @@ export default function JournalTab() {
                 onClick={() => setSelectedEmotionFilter(emo.label)}
                 className={`px-3 py-1 rounded-lg text-xs whitespace-nowrap ${
                   selectedEmotionFilter === emo.label
-                    ? "bg-purple-500 text-white font-semibold"
-                    : "bg-zinc-800 text-zinc-400 hover:text-white"
+                    ? "bg-brand text-white font-semibold"
+                    : "bg-bg-inner text-text-main/50 hover:text-text-main"
                 }`}
               >
                 {emo.label}
@@ -292,7 +292,7 @@ export default function JournalTab() {
 
           {/* Journal Entries List */}
           {filteredEntries.length === 0 ? (
-            <div className="text-center py-16 text-zinc-500">
+            <div className="text-center py-16 text-text-main/30">
               <p className="text-sm font-bold uppercase tracking-wider">
                 {t(
                   "No archived journal entries found",
@@ -316,18 +316,18 @@ export default function JournalTab() {
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
-                    className="p-4 bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-2xl border-none relative group transition-colors"
+                    className="p-4 bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-2xl border border-white/5 relative group transition-colors hover:border-brand/30"
                   >
                     <button
                       onClick={() => handleDelete(entry.id)}
-                      className="absolute top-4 right-4 p-1.5 text-zinc-500 hover:text-red-400 hover:bg-red-500/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+                      className="absolute top-4 right-4 p-1.5 text-text-main/30 hover:text-red-400 hover:bg-red-500/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
                       title="Delete entry"
                     >
                       <Trash2 strokeWidth={1.5} className="w-3.5 h-3.5" />
                     </button>
 
-                    <div className="flex flex-wrap items-center gap-2 mb-2 text-[10px] text-zinc-500">
-                      <span className="bg-purple-500/10 text-purple-400 font-semibold px-2 py-0.5 rounded-full border border-purple-500/10 flex items-center gap-1">
+                    <div className="flex flex-wrap items-center gap-2 mb-2 text-[10px] text-text-main/40">
+                      <span className="bg-brand/10 text-brand font-semibold px-2 py-0.5 rounded-full border border-brand/20 flex items-center gap-1">
                         <span>{emotionsList.find(e => e.label === entry.emotion || e.id === entry.emotion)?.emoji}</span>
                         {t(entry.emotion, entry.emotion)}
                       </span>
@@ -347,19 +347,19 @@ export default function JournalTab() {
                     </div>
 
                     <div className="space-y-2">
-                      <p className="text-sm text-zinc-400 font-medium">
-                        <span className="text-purple-400 font-semibold">
+                      <p className="text-sm text-text-main/70 font-medium">
+                        <span className="text-brand font-semibold">
                           {t("Trigger:", "Триггер:")}
                         </span>{" "}
                         {t(entry.trigger, entry.trigger)}
                       </p>
-                      <p className="text-sm text-zinc-400 font-medium">
-                        <span className="text-purple-400/70 font-semibold">
+                      <p className="text-sm text-text-main/70 font-medium">
+                        <span className="text-brand/60 font-semibold">
                           {t("Hidden Need:", "Скрытая потребность:")}
                         </span>{" "}
                         {t(entry.whatNeeded, entry.whatNeeded)}
                       </p>
-                      <div className="text-sm text-zinc-200 bg-[#0f0f0f] p-3 rounded-2xl border-none shadow-inner whitespace-pre-wrap leading-relaxed mt-2.5">
+                      <div className="text-sm text-text-main bg-bg-inner p-3 rounded-2xl border border-white/5 shadow-inner whitespace-pre-wrap leading-relaxed mt-2.5">
                         {entry.notes}
                       </div>
                     </div>

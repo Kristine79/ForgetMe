@@ -131,57 +131,57 @@ export default function InsightsTab() {
     <div className="space-y-6 max-w-6xl mx-auto" id="insights-tab-container">
       {/* Overview Cards Row */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] border-none rounded-2xl p-4 text-white">
-          <p className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider font-sans">
+        <div className="bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] border-none rounded-2xl p-4 text-text-main">
+          <p className="text-[10px] uppercase font-bold text-text-main/50 tracking-wider font-sans">
             {t("Total Urges Resisted", "Total Urges Resisted")}
           </p>
-          <p className="text-4xl font-black text-purple-400 mt-1 font-sans">
+          <p className="text-4xl font-black text-brand mt-1 font-sans">
             {urges.length}
           </p>
-          <span className="text-[10px] text-zinc-500 font-mono">
+          <span className="text-[10px] text-text-main/20 font-mono">
             {t("100% saved on-device", "100% saved on-device")}
           </span>
         </div>
-        <div className="bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] border-none rounded-2xl p-4 text-white">
-          <p className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider font-sans">
+        <div className="bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] border-none rounded-2xl p-4 text-text-main">
+          <p className="text-[10px] uppercase font-bold text-text-main/50 tracking-wider font-sans">
             {t("Avg Urge Intensity", "Avg Urge Intensity")}
           </p>
-          <p className="text-4xl font-black text-purple-400 mt-1 font-sans">
+          <p className="text-4xl font-black text-brand mt-1 font-sans">
             {urges.length > 0
               ? (
                   urges.reduce((sum, u) => sum + u.intensity, 0) / urges.length
                 ).toFixed(1)
               : "0.0"}
-            <span className="text-sm font-bold uppercase tracking-wider text-zinc-400">
+            <span className="text-sm font-bold uppercase tracking-wider text-text-main/40">
               /10
             </span>
           </p>
-          <span className="text-[10px] text-zinc-500 font-mono">
+          <span className="text-[10px] text-text-main/20 font-mono">
             {t("Real-time distress metric", "Real-time distress metric")}
           </span>
         </div>
-        <div className="bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] border-none rounded-2xl p-4 text-white">
-          <p className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider font-sans">
+        <div className="bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] border-none rounded-2xl p-4 text-text-main">
+          <p className="text-[10px] uppercase font-bold text-text-main/50 tracking-wider font-sans">
             {t("Highest Trigger Window", "Highest Trigger Window")}
           </p>
-          <p className="text-2xl font-display text-rose-400 mt-2.5">
+          <p className="text-2xl font-display text-red-400 mt-2.5">
             {t("Late Night", "Late Night")}
           </p>
-          <span className="text-[10px] text-zinc-500 font-mono">
+          <span className="text-[10px] text-text-main/20 font-mono">
             {t("Typically 9 PM - 2 AM", "Typically 9 PM - 2 AM")}
           </span>
         </div>
-        <div className="bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] border-none rounded-2xl p-4 text-white">
-          <p className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider font-sans">
+        <div className="bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] border-none rounded-2xl p-4 text-text-main">
+          <p className="text-[10px] uppercase font-bold text-text-main/50 tracking-wider font-sans">
             {t("Top Healing Action", "Top Healing Action")}
           </p>
-          <p className="text-xl font-display text-purple-400 truncate mt-3">
+          <p className="text-xl font-display text-brand truncate mt-3">
             {t(
               topHelped[0]?.name || "Guided Breath",
               topHelped[0]?.name || "Guided Breath",
             )}
           </p>
-          <span className="text-[10px] text-zinc-500 font-mono">
+          <span className="text-[10px] text-text-main/20 font-mono">
             {t("Most effective redirection", "Most effective redirection")}
           </span>
         </div>
@@ -190,10 +190,10 @@ export default function InsightsTab() {
       {/* Main Charts Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Trend line chart */}
-        <div className="bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5 text-white flex flex-col justify-between h-[320px]">
+        <div className="bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5 text-text-main flex flex-col justify-between h-[320px]">
           <div className="flex items-center gap-2 mb-3">
-            <TrendingUp className="w-4 h-4 text-purple-400" />
-            <h3 className="text-lg font-display text-zinc-200 leading-[1.35]">
+            <TrendingUp className="w-4 h-4 text-brand" />
+            <h3 className="text-lg font-display text-text-main leading-[1.35]">
               {t(
                 "Urge Frequency Trend (Last 3 Weeks)",
                 "Urge Frequency Trend (Last 3 Weeks)",
@@ -202,7 +202,7 @@ export default function InsightsTab() {
           </div>
           <div className="flex-1 min-h-0">
             {urges.length === 0 ? (
-              <div className="h-full flex items-center justify-center text-zinc-600 text-sm">
+              <div className="h-full flex items-center justify-center text-text-main/20 text-sm">
                 {t(
                   "No data logged to draw timeline.",
                   "No data logged to draw timeline.",
@@ -213,39 +213,37 @@ export default function InsightsTab() {
                 <AreaChart data={trendData}>
                   <defs>
                     <linearGradient id="trendGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.3} />
-                      <stop offset="95%" stopColor="#3b82f6" stopOpacity={0} />
+                      <stop offset="5%" stopColor="var(--brand)" stopOpacity={0.3} />
+                      <stop offset="95%" stopColor="var(--brand)" stopOpacity={0} />
                     </linearGradient>
                   </defs>
                   <XAxis
                     dataKey="date"
-                    stroke="#475569"
+                    stroke="var(--text-main)"
+                    opacity={0.2}
                     fontSize={10}
                     tickLine={false}
                   />
                   <YAxis
-                    stroke="#475569"
+                    stroke="var(--text-main)"
+                    opacity={0.2}
                     fontSize={10}
                     tickLine={false}
                     allowDecimals={false}
                   />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: "#0f172a",
-                      borderColor: "#1e293b",
-                      borderRadius: "8px",
+                      backgroundColor: "var(--bg-card)",
+                      borderColor: "rgba(255,255,255,0.05)",
+                      borderRadius: "12px",
+                      color: "var(--text-main)"
                     }}
-                    labelStyle={{
-                      color: "#94a3b8",
-                      fontSize: "11px",
-                      fontWeight: "bold",
-                    }}
-                    itemStyle={{ color: "#60a5fa", fontSize: "11px" }}
+                    itemStyle={{ color: "var(--brand)", fontSize: "11px" }}
                   />
                   <Area
                     type="monotone"
                     dataKey={t("Urge Frequency", "Urge Frequency")}
-                    stroke="#3b82f6"
+                    stroke="var(--brand)"
                     strokeWidth={2}
                     fillOpacity={1}
                     fill="url(#trendGrad)"
@@ -257,10 +255,10 @@ export default function InsightsTab() {
         </div>
 
         {/* Time of day bar chart */}
-        <div className="bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5 text-white flex flex-col justify-between h-[320px]">
+        <div className="bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5 text-text-main flex flex-col justify-between h-[320px]">
           <div className="flex items-center gap-2 mb-3">
-            <Clock strokeWidth={1.5} className="w-4 h-4 text-purple-400" />
-            <h3 className="text-lg font-display text-zinc-200 leading-[1.35]">
+            <Clock strokeWidth={1.5} className="w-4 h-4 text-brand" />
+            <h3 className="text-lg font-display text-text-main leading-[1.35]">
               {t(
                 "Hourly Vulnerability Distribution",
                 "Hourly Vulnerability Distribution",
@@ -269,7 +267,7 @@ export default function InsightsTab() {
           </div>
           <div className="flex-1 min-h-0">
             {urges.length === 0 ? (
-              <div className="h-full flex items-center justify-center text-zinc-600 text-sm">
+              <div className="h-full flex items-center justify-center text-text-main/20 text-sm">
                 {t(
                   "No data logged to draw heatmap.",
                   "No data logged to draw heatmap.",
@@ -280,28 +278,26 @@ export default function InsightsTab() {
                 <BarChart data={timeData}>
                   <XAxis
                     dataKey="hour"
-                    stroke="#475569"
+                    stroke="var(--text-main)"
+                    opacity={0.2}
                     fontSize={8}
                     tickLine={false}
                   />
                   <YAxis
-                    stroke="#475569"
+                    stroke="var(--text-main)"
+                    opacity={0.2}
                     fontSize={10}
                     tickLine={false}
                     allowDecimals={false}
                   />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: "#0f172a",
-                      borderColor: "#1e293b",
-                      borderRadius: "8px",
+                      backgroundColor: "var(--bg-card)",
+                      borderColor: "rgba(255,255,255,0.05)",
+                      borderRadius: "12px",
+                      color: "var(--text-main)"
                     }}
-                    labelStyle={{
-                      color: "#94a3b8",
-                      fontSize: "11px",
-                      fontWeight: "bold",
-                    }}
-                    itemStyle={{ color: "#818cf8", fontSize: "11px" }}
+                    itemStyle={{ color: "var(--brand)", fontSize: "11px" }}
                   />
                   <Bar dataKey={t("Urges Logged", "Urges Logged")}>
                     {timeData.map((entry, idx) => (
@@ -310,8 +306,9 @@ export default function InsightsTab() {
                         fill={
                           entry.isVulnerable
                             ? "url(#vulnGrad)"
-                            : "rgba(129, 140, 248, 0.4)"
+                            : "var(--brand)"
                         }
+                        fillOpacity={entry.isVulnerable ? 1 : 0.4}
                       />
                     ))}
                   </Bar>
@@ -335,15 +332,15 @@ export default function InsightsTab() {
       {/* Breakdowns Row */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Trigger distribution */}
-        <div className="bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5 text-white">
+        <div className="bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5 text-text-main">
           <div className="flex items-center gap-2 mb-4">
-            <AlertTriangle strokeWidth={1.5} className="w-4 h-4 text-purple-400" />
-            <h3 className="text-lg font-display text-zinc-200 leading-[1.35]">
+            <AlertTriangle strokeWidth={1.5} className="w-4 h-4 text-brand" />
+            <h3 className="text-lg font-display text-text-main leading-[1.35]">
               {t("Top Breakup Triggers", "Top Breakup Triggers")}
             </h3>
           </div>
           {urges.length === 0 ? (
-            <p className="text-sm text-zinc-500 text-center py-10">
+            <p className="text-sm text-text-main/20 text-center py-10">
               {t(
                 "No trigger distribution data yet.",
                 "No trigger distribution data yet.",
@@ -359,11 +356,11 @@ export default function InsightsTab() {
                     : "0";
                 return (
                   <div key={triggerItem.name} className="space-y-1">
-                    <div className="flex justify-between text-sm text-zinc-400">
-                      <span className="font-semibold">
+                    <div className="flex justify-between text-sm text-text-main/40">
+                      <span className="font-semibold text-text-main">
                         {t(triggerItem.name, triggerItem.name)}
                       </span>
-                      <span className="text-zinc-500">
+                      <span className="text-text-main/20">
                         {triggerItem.value}{" "}
                         {triggerItem.value === 1
                           ? t("time", "time")
@@ -371,7 +368,7 @@ export default function InsightsTab() {
                         ({percentage}%)
                       </span>
                     </div>
-                    <div className="w-full bg-zinc-800 h-2 rounded-full overflow-hidden">
+                    <div className="w-full bg-bg-inner h-2 rounded-full overflow-hidden">
                       <div
                         className="h-full rounded-full transition-all duration-500"
                         style={{
@@ -388,10 +385,10 @@ export default function InsightsTab() {
         </div>
 
         {/* Remedy success breakdown */}
-        <div className="bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5 text-white">
+        <div className="bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5 text-text-main">
           <div className="flex items-center gap-2 mb-4">
-            <Lightbulb className="w-4 h-4 text-purple-400" />
-            <h3 className="text-lg font-display text-zinc-200 leading-[1.35]">
+            <Lightbulb className="w-4 h-4 text-brand" />
+            <h3 className="text-lg font-display text-text-main leading-[1.35]">
               {t(
                 "What Broke Your Spirals Best?",
                 "What Broke Your Spirals Best?",
@@ -399,7 +396,7 @@ export default function InsightsTab() {
             </h3>
           </div>
           {urges.length === 0 ? (
-            <p className="text-sm text-zinc-500 text-center py-10">
+            <p className="text-sm text-text-main/20 text-center py-10">
               {t(
                 "No healing action records yet.",
                 "No healing action records yet.",
@@ -415,11 +412,11 @@ export default function InsightsTab() {
                     : "0";
                 return (
                   <div key={helpedItem.name} className="space-y-1">
-                    <div className="flex justify-between text-sm text-zinc-400">
-                      <span className="font-semibold text-purple-300">
+                    <div className="flex justify-between text-sm text-text-main/40">
+                      <span className="font-semibold text-brand/80">
                         {t(helpedItem.name, helpedItem.name)}
                       </span>
-                      <span className="text-zinc-500">
+                      <span className="text-text-main/20">
                         {helpedItem.value}{" "}
                         {helpedItem.value === 1
                           ? t("success", "success")
@@ -427,12 +424,12 @@ export default function InsightsTab() {
                         ({percentage}%)
                       </span>
                     </div>
-                    <div className="w-full bg-zinc-800 h-2 rounded-full overflow-hidden">
+                    <div className="w-full bg-bg-inner h-2 rounded-full overflow-hidden">
                       <div
                         className="h-full rounded-full transition-all duration-500"
                         style={{
                           width: `${percentage}%`,
-                          backgroundColor: "#10b981",
+                          backgroundColor: "var(--brand)",
                           opacity: 1 - index * 0.15,
                         }}
                       />

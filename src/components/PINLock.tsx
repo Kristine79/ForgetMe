@@ -157,11 +157,22 @@ export default function PINLock({ storedHash, onUnlock }: PINLockProps) {
         </p>
       )}
 
-      <div className="mt-auto text-center text-sm text-zinc-600">
-        {t(
-          "ForgetMe 🛡️ • Privacy First Local Mode",
-          "ForgetMe 🛡️ • Privacy First Local Mode",
-        )}
+      <div className="mt-auto text-center text-sm text-zinc-600 flex items-center justify-center gap-1.5">
+        <span className="flex items-center">
+          <span className="font-sans font-medium">Forget</span>
+          <motion.span
+            animate={{ opacity: [1, 0.4, 1], scale: [1, 1.1, 1] }}
+            transition={{
+              duration: 3.5,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+            className="text-purple-400 font-display lowercase ml-0.5"
+          >
+            me
+          </motion.span>
+        </span>
+        <span>🛡️ • {t("Privacy First Local Mode", "Приватный локальный режим")}</span>
       </div>
     </div>
   );

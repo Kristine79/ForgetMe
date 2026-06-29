@@ -58,9 +58,9 @@ const Button = ({ children, variant, size, className, ...props }: any) => {
   const base =
     "inline-flex items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 cursor-pointer";
   const variants: any = {
-    ghost: "hover:bg-zinc-800 text-zinc-200",
-    outline: "border border-zinc-700 hover:bg-zinc-800 text-zinc-200",
-    default: "bg-purple-500 text-white hover:bg-purple-400",
+    ghost: "hover:bg-bg-inner text-text-main/70 hover:text-text-main",
+    outline: "border border-white/5 hover:bg-bg-inner text-text-main",
+    default: "bg-brand text-white hover:bg-brand-dark",
   };
   const sizes: any = {
     sm: "h-9 px-3 text-sm",
@@ -79,7 +79,7 @@ const Button = ({ children, variant, size, className, ...props }: any) => {
 const Badge = ({ children, variant, className, ...props }: any) => {
   return (
     <div
-      className={`inline-flex items-center rounded-full border border-zinc-700 px-2.5 py-0.5 text-sm font-bold tracking-tight text-zinc-100 ${className || ""}`}
+      className={`inline-flex items-center rounded-full border border-white/5 px-2.5 py-0.5 text-sm font-bold tracking-tight text-text-main ${className || ""}`}
       {...props}
     >
       {children}
@@ -170,12 +170,12 @@ export const CardDeckTab: React.FC = () => {
   return (
     <div className="space-y-6 pb-24">
       {/* Хедер */}
-      <div className="bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5">
+      <div className="bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5">
         <div>
-          <h2 className="text-2xl font-bold text-zinc-100">
+          <h2 className="text-2xl font-bold text-text-main">
             Карты осознанности
           </h2>
-          <p className="text-base text-zinc-400 mt-1">
+          <p className="text-base text-text-main/50 mt-1">
             Мудрость и упражнения на каждый случай
           </p>
         </div>
@@ -185,13 +185,13 @@ export const CardDeckTab: React.FC = () => {
           onClick={() => setShowCreateCard(true)}
           className="mt-4 w-full sm:w-auto"
         >
-          <Plus strokeWidth={1.5} className="w-4 h-4 mr-1" />
+          <Plus strokeWidth={1.5} className="w-4 h-4 mr-1 text-brand" />
           Создать
         </Button>
       </div>
 
       {/* Tabs list (custom simplified version) */}
-      <div className="flex p-1 bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-2xl border-none p-1.5 shadow-inner overflow-x-auto no-scrollbar">
+      <div className="flex p-1 bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-2xl border-none p-1.5 shadow-inner overflow-x-auto no-scrollbar">
         {[
           { id: "daily", icon: Sparkles, label: "Дня" },
           { id: "context", icon: Shuffle, label: "Контекст" },
@@ -204,10 +204,10 @@ export const CardDeckTab: React.FC = () => {
               setActiveTab(tab.id);
               setCurrentCardIndex(0);
             }}
-            className={`flex items-center whitespace-nowrap px-4 py-2 text-sm font-bold uppercase tracking-wider rounded-xl transition-colors flex-1 justify-center ${
+            className={`flex items-center whitespace-nowrap px-4 py-2 text-sm font-bold uppercase tracking-wider rounded-xl transition-colors flex-1 justify-center cursor-pointer ${
               activeTab === tab.id
-                ? "bg-zinc-800 text-purple-400 shadow-sm"
-                : "text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/50"
+                ? "bg-bg-inner text-brand shadow-sm"
+                : "text-text-main/40 hover:text-text-main hover:bg-bg-inner/50"
             }`}
           >
             <tab.icon className="w-4 h-4 mr-2" />
@@ -231,12 +231,12 @@ export const CardDeckTab: React.FC = () => {
                 }
               />
             ) : (
-              <div className="animate-pulse bg-zinc-800 h-96 rounded-2xl"></div>
+              <div className="animate-pulse bg-bg-card h-96 rounded-2xl"></div>
             )}
 
             {deckState?.cardOfTheDay && (
               <div className="mt-8">
-                <h3 className="text-2xl font-bold tracking-tight text-zinc-200 mb-4 px-2">
+                <h3 className="text-2xl font-bold tracking-tight text-text-main mb-4 px-2">
                   Категории
                 </h3>
                 <div className="grid grid-cols-2 gap-3">
@@ -245,25 +245,25 @@ export const CardDeckTab: React.FC = () => {
                       .map((cat) => (
                         <div
                           key={cat.id}
-                          className={`p-4 rounded-2xl cursor-pointer hover:shadow-lg transition-all bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] border-none relative overflow-hidden group`}
+                          className={`p-4 rounded-2xl cursor-pointer hover:shadow-lg transition-all bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] border-none relative overflow-hidden group`}
                           onClick={() => {
                             setSelectedCategory(cat.id);
                             setCurrentCardIndex(0);
                             setActiveTab("categories");
                           }}
                         >
-                          <div className={`absolute inset-0 bg-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity`} />
+                          <div className={`absolute inset-0 bg-brand/10 opacity-0 group-hover:opacity-100 transition-opacity`} />
                           <div className="relative z-10">
-                            <div className="mx-auto bg-purple-500/10 text-purple-400 p-3 rounded-full w-12 h-12 flex items-center justify-center mb-3 border border-purple-500/20 group-hover:bg-purple-500/20 transition-colors">
+                            <div className="mx-auto bg-brand/10 text-brand p-3 rounded-full w-12 h-12 flex items-center justify-center mb-3 border border-brand/20 group-hover:bg-brand/20 transition-colors">
                               <CategoryIcon iconName={cat.icon || ""} className="w-6 h-6" />
                             </div>
-                            <h3 className="font-bold text-sm text-zinc-100 text-center">{cat.nameRu}</h3>
+                            <h3 className="font-bold text-sm text-text-main text-center">{cat.nameRu}</h3>
                           </div>
                         </div>
                       ))}
                   <button
                     onClick={() => setActiveTab("categories")}
-                    className="col-span-2 p-3 text-center text-sm font-bold uppercase tracking-wider text-zinc-400 bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-2xl border-none hover:bg-zinc-800 transition-colors"
+                    className="col-span-2 p-3 text-center text-sm font-bold uppercase tracking-wider text-text-main/40 bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-2xl border-none hover:bg-bg-inner transition-colors cursor-pointer"
                   >
                     Посмотреть все категории →
                   </button>
@@ -282,7 +282,7 @@ export const CardDeckTab: React.FC = () => {
                     {currentCardIndex + 1} / {currentCards.length}
                   </Badge>
                   <Button variant="ghost" size="sm" onClick={handleRandomCard}>
-                    <Shuffle className="w-4 h-4 mr-2" /> Случайно
+                    <Shuffle className="w-4 h-4 mr-2 text-brand" /> Случайно
                   </Button>
                 </div>
                 <CardViewer
@@ -296,7 +296,7 @@ export const CardDeckTab: React.FC = () => {
                 />
               </div>
             ) : (
-              <div className="text-center py-12 text-zinc-400">
+              <div className="text-center py-12 text-text-main/40">
                 <Shuffle className="w-8 h-8 mx-auto mb-3 opacity-50" />
                 <p>Нет подходящих карт для текущего контекста.</p>
               </div>
@@ -310,7 +310,7 @@ export const CardDeckTab: React.FC = () => {
               <div className="flex justify-between items-center px-2">
                 <button
                   onClick={() => setSelectedCategory(null)}
-                  className="text-base text-purple-400 hover:text-purple-300 font-medium"
+                  className="text-base text-brand hover:text-brand-dark font-medium cursor-pointer"
                 >
                   ← Назад к категориям
                 </button>
@@ -329,7 +329,7 @@ export const CardDeckTab: React.FC = () => {
                   onFavoriteToggle={handleFavoriteToggle}
                 />
               ) : (
-                <div className="text-center py-12 text-zinc-500">
+                <div className="text-center py-12 text-text-main/30">
                   В этой категории пока нет карт.
                 </div>
               )}
@@ -339,21 +339,21 @@ export const CardDeckTab: React.FC = () => {
               {CATEGORIES.map((cat) => (
                 <div
                   key={cat.id}
-                  className={`p-4 rounded-2xl cursor-pointer hover:shadow-lg hover:scale-[1.02] active:scale-95 transition-all bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] border-none relative overflow-hidden group`}
+                  className={`p-4 rounded-2xl cursor-pointer hover:shadow-lg hover:scale-[1.02] active:scale-95 transition-all bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] border-none relative overflow-hidden group`}
                   onClick={() => {
                     setSelectedCategory(cat.id);
                     setCurrentCardIndex(0);
                   }}
                 >
-                  <div className="absolute inset-0 bg-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <div className="absolute inset-0 bg-brand/10 opacity-0 group-hover:opacity-100 transition-opacity" />
                   <div className="relative z-10">
-                    <div className="bg-purple-500/10 text-purple-400 p-3.5 rounded-full w-14 h-14 flex items-center justify-center mb-4 border border-purple-500/20 group-hover:bg-purple-500/20 transition-colors">
+                    <div className="bg-brand/10 text-brand p-3.5 rounded-full w-14 h-14 flex items-center justify-center mb-4 border border-brand/20 group-hover:bg-brand/20 transition-colors">
                       <CategoryIcon iconName={cat.icon || ""} className="w-7 h-7" />
                     </div>
-                    <h3 className="font-bold text-lg leading-tight text-zinc-100">
+                    <h3 className="font-bold text-lg leading-tight text-text-main">
                       {cat.nameRu}
                     </h3>
-                    <p className="text-sm text-zinc-500 mt-2 line-clamp-2 leading-relaxed">
+                    <p className="text-sm text-text-main/40 mt-2 line-clamp-2 leading-relaxed">
                       {cat.description}
                     </p>
                   </div>
@@ -383,16 +383,16 @@ export const CardDeckTab: React.FC = () => {
                 />
               </div>
             ) : (
-              <div className="text-center py-16 bg-[#1a1a1a] shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-2xl border-none">
+              <div className="text-center py-16 bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-2xl border-none">
                 <div className="flex justify-center mb-4">
-                  <div className="w-16 h-16 bg-purple-500/10 text-purple-400 rounded-full flex items-center justify-center">
+                  <div className="w-16 h-16 bg-brand/10 text-brand rounded-full flex items-center justify-center">
                     <Heart strokeWidth={1.5} className="w-8 h-8" />
                   </div>
                 </div>
-                <p className="text-zinc-400 font-medium">
+                <p className="text-text-main/60 font-medium">
                   Пока нет избранных карт
                 </p>
-                <p className="text-base text-zinc-500 mt-2 max-w-xs mx-auto">
+                <p className="text-base text-text-main/30 mt-2 max-w-xs mx-auto">
                   Нажимай на сердечко на понравившихся картах, чтобы сохранить
                   их здесь
                 </p>
