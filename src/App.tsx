@@ -43,6 +43,7 @@ import { AchievementNotification } from "./components/AchievementNotification";
 import { HomeTab } from "./components/HomeTab";
 import { RecoveryTab } from "./components/RecoveryTab";
 import { FAQTab } from "./components/FAQTab";
+import { Logo } from "./components/Logo";
 import { db, subscribe } from "./utils/db";
 import { PinSettings, TriggerDomain, ProtectionModeState } from "./types";
 import { motion, AnimatePresence } from "motion/react";
@@ -365,20 +366,7 @@ export default function App() {
             tabIndex={0}
             aria-label="Go to Home"
           >
-            <div className="text-xl font-bold tracking-tight text-text-main flex items-center select-none">
-              <span className="font-sans font-medium">Forget</span>
-              <motion.span
-                animate={{ opacity: [1, 0.4, 1], scale: [1, 1.1, 1] }}
-                transition={{
-                  duration: 3.5,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-                className="text-brand font-display lowercase"
-              >
-                me
-              </motion.span>
-            </div>
+            <Logo size="md" />
           </div>
         </header>
 
@@ -402,20 +390,7 @@ export default function App() {
               >
                 <div className="flex-1 overflow-y-auto pb-32">
                   <div className="px-6 py-8 border-b border-zinc-800/10 mb-2">
-                    <div className="text-2xl font-bold tracking-tight text-text-main flex items-center select-none">
-                      <span className="font-sans font-medium">Forget</span>
-                      <motion.span
-                        animate={{ opacity: [1, 0.4, 1], scale: [1, 1.1, 1] }}
-                        transition={{
-                          duration: 3.5,
-                          repeat: Infinity,
-                          ease: "easeInOut",
-                        }}
-                        className="text-brand font-display lowercase"
-                      >
-                        me
-                      </motion.span>
-                    </div>
+                    <Logo size="lg" />
                   </div>
                   {MENU_GROUPS.map((group, idx) => (
                     <div key={idx} className="mb-4 px-4">

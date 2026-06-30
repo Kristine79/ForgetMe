@@ -6,7 +6,7 @@ import type {
   GardenMilestone,
   PlantSpecies,
 } from "../../types/garden";
-import { Leaf, Award, BookHeart } from "lucide-react";
+import { Leaf } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { PLANT_SPECIES_INFO } from "../../data/gardenPlants";
 
@@ -41,7 +41,6 @@ export default function GardenTab() {
       <div className="grid grid-cols-2 gap-3">
         <div className="bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-2xl border-none p-4">
           <div className="flex items-center gap-2 mb-1">
-            <Award className="w-4 h-4 text-brand" />
             <h3 className="font-semibold text-brand text-base">
               {t("Interventions", "Interventions")}
             </h3>
@@ -53,9 +52,8 @@ export default function GardenTab() {
 
         <div className="bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-2xl border-none p-4">
           <div className="flex items-center gap-2 mb-1">
-            <BookHeart className="w-4 h-4 text-brand" />
             <h3 className="font-semibold text-brand text-base">
-              {t("Journal Entries", "Journal Entries")}
+              {t("Journal", "Journal")}
             </h3>
           </div>
           <p className="text-3xl font-bold text-text-main">
@@ -104,7 +102,7 @@ export default function GardenTab() {
                     <div className="text-3xl grayscale">🔒</div>
                     <div className="text-[10px] mt-1 text-text-main/40">
                       {PLANT_SPECIES_INFO[species].unlockRequirement}{" "}
-                      {t("days", "дн.")}
+                      {t("days", "дней")}
                     </div>
                   </div>
                 ))}

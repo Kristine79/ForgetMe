@@ -30,14 +30,78 @@ export default function JournalTab() {
     useState<string>("All");
 
   const emotionsList = [
-    { id: "Loneliness", label: t("Loneliness", "Одиночество"), emoji: "🧘", prompt: t("What part of your old routine do you miss most right now?", "По какой части вашей старой рутины вы сейчас скучаете больше всего?") },
-    { id: "Grief", label: t("Grief", "Горе"), emoji: "🥀", prompt: t("Allow yourself to name one thing that feels like a loss today.", "Назовите одну вещь, которая сегодня ощущается как невосполнимая потеря.") },
-    { id: "Anger", label: t("Anger", "Гнев"), emoji: "🔥", prompt: t("What boundary of yours was crossed? Write it without filtering.", "Какая ваша граница была нарушена? Пишите без цензуры.") },
-    { id: "Anxiety", label: t("Anxiety", "Тревога"), emoji: "🌪️", prompt: t("What is the 'worst case' your mind is painting? Let's look at it.", "Какой «худший сценарий» рисует ваш разум? Давайте взглянем на него.") },
-    { id: "Nostalgia", label: t("Nostalgia", "Ностальгия"), emoji: "🕰️", prompt: t("Is this a memory of reality, or a memory of a feeling? Describe the difference.", "Это воспоминание о реальности или воспоминание о чувстве? Опишите разницу.") },
-    { id: "FOMO", label: t("FOMO", "Страх упущенного"), emoji: "📱", prompt: t("What do you think you are missing out on? Is it real or imagined?", "Что, по-вашему, вы упускаете? Это реально или это воображение?") },
-    { id: "Hopeful", label: t("Hopeful", "Надежда"), emoji: "🌱", prompt: t("What is one small thing you can do for yourself today?", "Что вы можете сделать для себя сегодня, даже самое маленькое?") },
-    { id: "Regret", label: t("Regret", "Сожаление"), emoji: "⏮️", prompt: t("If you could give your past self one piece of kind advice, what would it be?", "Если бы вы могли дать себе в прошлом один добрый совет, что бы это было?") },
+    {
+      id: "Loneliness",
+      label: t("Loneliness", "Одиночество"),
+      emoji: "🧘",
+      prompt: t(
+        "What part of your old routine do you miss most right now?",
+        "По какой части вашей старой рутины вы сейчас скучаете больше всего?",
+      ),
+    },
+    {
+      id: "Grief",
+      label: t("Grief", "Горе"),
+      emoji: "🥀",
+      prompt: t(
+        "Allow yourself to name one thing that feels like a loss today.",
+        "Назовите одну вещь, которая сегодня ощущается как невосполнимая потеря.",
+      ),
+    },
+    {
+      id: "Anger",
+      label: t("Anger", "Гнев"),
+      emoji: "🔥",
+      prompt: t(
+        "What boundary of yours was crossed? Write it without filtering.",
+        "Какая ваша граница была нарушена? Пишите без цензуры.",
+      ),
+    },
+    {
+      id: "Anxiety",
+      label: t("Anxiety", "Тревога"),
+      emoji: "🌪️",
+      prompt: t(
+        "What is the 'worst case' your mind is painting? Let's look at it.",
+        "Какой «худший сценарий» рисует ваш разум? Давайте взглянем на него.",
+      ),
+    },
+    {
+      id: "Nostalgia",
+      label: t("Nostalgia", "Ностальгия"),
+      emoji: "🕰️",
+      prompt: t(
+        "Is this a memory of reality, or a memory of a feeling? Describe the difference.",
+        "Это воспоминание о реальности или воспоминание о чувстве? Опишите разницу.",
+      ),
+    },
+    {
+      id: "FOMO",
+      label: t("FOMO", "Страх упущенного"),
+      emoji: "📱",
+      prompt: t(
+        "What do you think you are missing out on? Is it real or imagined?",
+        "Что, по-вашему, вы упускаете? Это реально или это воображение?",
+      ),
+    },
+    {
+      id: "Hopeful",
+      label: t("Hopeful", "Надежда"),
+      emoji: "🌱",
+      prompt: t(
+        "What is one small thing you can do for yourself today?",
+        "Что вы можете сделать для себя сегодня, даже самое маленькое?",
+      ),
+    },
+    {
+      id: "Regret",
+      label: t("Regret", "Сожаление"),
+      emoji: "⏮️",
+      prompt: t(
+        "If you could give your past self one piece of kind advice, what would it be?",
+        "Если бы вы могли дать себе в прошлом один добрый совет, что бы это было?",
+      ),
+    },
   ];
 
   const needsList = [
@@ -96,7 +160,9 @@ export default function JournalTab() {
     return matchesSearch && matchesEmotion;
   });
 
-  const currentEmotion = emotionsList.find(e => e.label === emotion || e.id === emotion);
+  const currentEmotion = emotionsList.find(
+    (e) => e.label === emotion || e.id === emotion,
+  );
 
   return (
     <div
@@ -118,10 +184,10 @@ export default function JournalTab() {
             )}
           </p>
 
-          <form onSubmit={handleSave} className="space-y-4">
+          <form onSubmit={handleSave} className="space-y-6">
             {/* Emotion Selector */}
             <div>
-              <label className="block text-sm text-text-main/60 font-medium mb-2.5">
+              <label className="block text-sm text-text-main/60 font-medium mb-3">
                 {t(
                   "What are you feeling right now?",
                   "Что вы чувствуете прямо сейчас?",
@@ -165,10 +231,10 @@ export default function JournalTab() {
 
             {/* Trigger Input */}
             <div>
-              <label className="block text-sm text-text-main/60 font-medium mb-1">
+              <label className="block text-sm text-text-main/60 font-medium mb-3">
                 {t(
                   "What just triggered this urge or emotional wave?",
-                  "What just triggered this urge or emotional wave?",
+                  "Что только что вызвало этот срыв или эмоциональную волну?",
                 )}
               </label>
               <input
@@ -178,24 +244,24 @@ export default function JournalTab() {
                 onChange={(e) => setTrigger(e.target.value)}
                 placeholder={t(
                   "e.g. Saw their car, Friday evening silence, saw an old souvenir",
-                  "e.g. Saw their car, Friday evening silence, saw an old souvenir",
+                  "напр. Увидел их машину, пятничная тишина, старый сувенир",
                 )}
-                className="w-full text-sm px-3 py-2 bg-bg-inner border border-white/5 rounded-2xl text-text-main transition-colors focus:outline-none focus:border-brand"
+                className="w-full text-sm px-4 py-3 bg-bg-inner border border-white/5 rounded-2xl text-text-main transition-colors focus:outline-none focus:border-brand"
               />
             </div>
 
             {/* What you actually needed */}
             <div>
-              <label className="block text-sm text-text-main/60 font-medium mb-1.5 flex items-center gap-1">
+              <label className="block text-sm text-text-main/60 font-medium mb-3 flex items-center gap-1">
                 {t(
                   "What core need does checking them fulfill?",
-                  "What core need does checking them fulfill?",
+                  "Какую базовую потребность удовлетворяет их проверка?",
                 )}
               </label>
               <select
                 value={whatNeeded}
                 onChange={(e) => setWhatNeeded(e.target.value)}
-                className="w-full text-sm px-3 py-2 bg-bg-inner border border-white/5 rounded-xl text-text-main focus:outline-none focus:border-brand"
+                className="w-full text-sm px-4 py-3 bg-bg-inner border border-white/5 rounded-2xl text-text-main focus:outline-none focus:border-brand"
               >
                 {needsList.map((need) => (
                   <option key={need} value={need} className="bg-bg-card">
@@ -207,10 +273,10 @@ export default function JournalTab() {
 
             {/* The Raw Journal */}
             <div>
-              <label className="block text-sm text-text-main/60 font-medium mb-1">
+              <label className="block text-sm text-text-main/60 font-medium mb-3">
                 {t(
                   "Write a letter to them (or yourself) that you will NEVER send:",
-                  "Write a letter to them (or yourself) that you will NEVER send:",
+                  "Напишите письмо им (или себе), которое вы НИКОГДА не отправите:",
                 )}
               </label>
               <textarea
@@ -219,21 +285,18 @@ export default function JournalTab() {
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder={t(
                   "Get all the raw, angry, heartbroken, or nostalgic thoughts out. Don't edit yourself. This stays local.",
-                  "Get all the raw, angry, heartbroken, or nostalgic thoughts out. Don't edit yourself. This stays local.",
+                  "Выплесните все сырые, злые, разбитые или ностальгические мысли. Не редактируйте себя. Это останется здесь.",
                 )}
-                className="w-full text-sm p-3 bg-bg-inner border border-white/5 rounded-2xl text-text-main transition-colors focus:outline-none focus:border-brand"
+                className="w-full text-sm p-4 bg-bg-inner border border-white/5 rounded-2xl text-text-main transition-colors focus:outline-none focus:border-brand"
                 rows={6}
               />
             </div>
 
             <button
               type="submit"
-              className="w-full py-2.5 bg-brand hover:bg-brand-dark active:scale-[0.98] rounded-2xl text-sm font-semibold text-white shadow-lg shadow-brand/20 transition-all cursor-pointer"
+              className="w-full py-3.5 mt-2 bg-brand hover:bg-brand-dark active:scale-[0.98] rounded-2xl text-sm font-semibold text-white shadow-lg shadow-brand/20 transition-all cursor-pointer"
             >
-              {t(
-                "Save Entry to Journal",
-                "Сохранить запись в дневник",
-              )}
+              {t("Save Entry to Journal", "Сохранить запись в дневник")}
             </button>
           </form>
         </div>
@@ -328,7 +391,15 @@ export default function JournalTab() {
 
                     <div className="flex flex-wrap items-center gap-2 mb-2 text-[10px] text-text-main/40">
                       <span className="bg-brand/10 text-brand font-semibold px-2 py-0.5 rounded-full border border-brand/20 flex items-center gap-1">
-                        <span>{emotionsList.find(e => e.label === entry.emotion || e.id === entry.emotion)?.emoji}</span>
+                        <span>
+                          {
+                            emotionsList.find(
+                              (e) =>
+                                e.label === entry.emotion ||
+                                e.id === entry.emotion,
+                            )?.emoji
+                          }
+                        </span>
                         {t(entry.emotion, entry.emotion)}
                       </span>
                       <span>•</span>

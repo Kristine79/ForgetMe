@@ -120,7 +120,7 @@ export const LocationHistory: React.FC<LocationHistoryProps> = ({
     if (seconds < 60) return "Только что";
     if (seconds < 3600) return `${Math.floor(seconds / 60)} мин. назад`;
     if (seconds < 86400) return `${Math.floor(seconds / 3600)} ч. назад`;
-    if (seconds < 604800) return `${Math.floor(seconds / 86400)} дн. назад`;
+    if (seconds < 604800) return `${Math.floor(seconds / 86400)} дней назад`;
     return new Date(timestamp).toLocaleDateString("ru-RU");
   };
 

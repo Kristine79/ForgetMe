@@ -37,7 +37,7 @@ export interface GardenState {
 }
 
 export type GardenAction =
-  | "urge_surfed" // Успешно преодолена тяга
+  | "urge_surfed" // Успешно предотвращен срыв
   | "journal_written" // Написана запись в дневнике
   | "reality_check_done" // Пройдена карточка реальности
   | "protection_activated" // Включён режим защиты

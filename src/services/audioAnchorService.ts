@@ -87,6 +87,15 @@ export const audioAnchorService = {
       white_noise: "white",
       pink_noise: "pink",
       brown_noise: "brown",
+      rain_light: "pink",
+      rain_heavy: "brown",
+      ocean_waves: "brown",
+      forest: "pink",
+      campfire: "brown",
+      wind_chimes: "pink",
+      tibetan_bowl: "white",
+      heartbeat: "brown",
+      deep_breathing: "pink",
     };
 
     if (soundId in noiseMap) {

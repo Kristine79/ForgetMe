@@ -17,6 +17,9 @@ import {
   CheckCircle2,
   RefreshCw,
   Palette,
+  User,
+  LogOut,
+  LogIn,
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { db, subscribe } from "../utils/db";
@@ -29,6 +32,8 @@ import {
 } from "../types";
 import { useTranslation } from "react-i18next";
 import { Globe } from "lucide-react";
+import { auth } from "../lib/firebase";
+import { GoogleAuthProvider, signInWithPopup, signOut } from "firebase/auth";
 
 export default function SettingsTab() {
   const { t, i18n } = useTranslation();
@@ -74,6 +79,9 @@ export default function SettingsTab() {
 
   const [wipeConfirm, setWipeConfirm] = useState<boolean>(false);
 
+  // Auth state
+  const [currentUser, setCurrentUser] = useState<any>(auth.currentUser);
+
   // Load state on mount
   useEffect(() => {
     setTriggers(db.getTriggers());
@@ -90,12 +98,17 @@ export default function SettingsTab() {
     const subPlan = subscribe("plans", () => setSavedPlans(db.getPlans()));
     const subTheme = subscribe("theme", () => setCurrentTheme(db.getTheme()));
 
+    const unsubAuth = auth.onAuthStateChanged((user) => {
+      setCurrentUser(user);
+    });
+
     return () => {
       subTrig();
       subProt();
       subPin();
       subPlan();
       subTheme();
+      unsubAuth();
     };
   }, []);
 
@@ -300,6 +313,25 @@ export default function SettingsTab() {
     setWipeConfirm(false);
   };
 
+  const handleLogin = async () => {
+    try {
+      const provider = new GoogleAuthProvider();
+      await signInWithPopup(auth, provider);
+    } catch (error) {
+      console.error("Login failed", error);
+    }
+  };
+
+  const handleLogout = async () => {
+    try {
+      await signOut(auth);
+    } catch (error) {
+      console.error("Logout failed", error);
+    }
+  };
+
+  const isAnonymous = currentUser?.isAnonymous;
+
   return (
     <div
       className="grid grid-cols-1 lg:grid-cols-12 gap-8 max-w-6xl mx-auto text-text-main pb-12"
@@ -307,6 +339,74 @@ export default function SettingsTab() {
     >
       {/* LEFT PANEL: PROTECTION & TRIGGER DIRECTORY (lg:col-span-6) */}
       <div className="lg:col-span-6 space-y-8">
+        {/* Account Sync Selection */}
+        <div className="bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5 shadow-xl space-y-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <User className="w-5 h-5 text-brand" />
+              <h2 className="text-lg font-display text-text-main leading-[1.35]">
+                {t("Account & Cloud Sync", "Аккаунт и синхронизация")}
+              </h2>
+            </div>
+          </div>
+
+          {currentUser && !isAnonymous ? (
+            <div className="space-y-4">
+              <div className="flex items-center gap-3 p-3 bg-bg-inner rounded-2xl border border-white/5">
+                {currentUser.photoURL ? (
+                  <img
+                    src={currentUser.photoURL}
+                    alt="Profile"
+                    className="w-10 h-10 rounded-full bg-brand/20 border border-brand/20"
+                    referrerPolicy="no-referrer"
+                  />
+                ) : (
+                  <div className="w-10 h-10 rounded-full bg-brand/20 border border-brand/20 flex items-center justify-center">
+                    <User className="w-5 h-5 text-brand" />
+                  </div>
+                )}
+                <div className="flex-1 min-w-0">
+                  <p className="text-sm font-bold text-text-main truncate">
+                    {currentUser.displayName || "User"}
+                  </p>
+                  <p className="text-xs text-text-main/50 truncate">
+                    {currentUser.email}
+                  </p>
+                </div>
+              </div>
+              <p className="text-xs text-brand leading-relaxed">
+                {t(
+                  "Your data is safely synced to the cloud.",
+                  "Ваши данные надежно синхронизируются с облаком.",
+                )}
+              </p>
+              <button
+                onClick={handleLogout}
+                className="w-full py-2.5 bg-bg-inner hover:bg-bg-inner/80 border border-white/5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer text-text-main hover:border-brand/30"
+              >
+                <LogOut strokeWidth={1.5} className="w-4 h-4" />
+                {t("Log out", "Выйти")}
+              </button>
+            </div>
+          ) : (
+            <div className="space-y-4">
+              <p className="text-sm text-text-main/50 leading-relaxed">
+                {t(
+                  "Log in to safely sync your progress, journals, and triggers across devices.",
+                  "Войдите, чтобы безопасно синхронизировать ваш прогресс, дневники и триггеры на всех устройствах.",
+                )}
+              </p>
+              <button
+                onClick={handleLogin}
+                className="w-full py-3 bg-brand hover:bg-brand-dark border-none rounded-2xl text-sm font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer text-white shadow-lg shadow-brand/20"
+              >
+                <LogIn strokeWidth={1.5} className="w-4 h-4" />
+                {t("Log in with Google", "Войти через Google")}
+              </button>
+            </div>
+          )}
+        </div>
+
         {/* Language Selection */}
         <div className="bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5 shadow-xl space-y-4">
           <div className="flex items-center justify-between">
@@ -355,11 +455,19 @@ export default function SettingsTab() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {(
               [
-                { id: "deep-ocean", name: t("Deep Ocean"), color: "bg-[#0a111a]" },
+                {
+                  id: "deep-ocean",
+                  name: t("Deep Ocean"),
+                  color: "bg-[#0a111a]",
+                },
                 { id: "forest", name: t("Forest"), color: "bg-[#0a1a10]" },
                 { id: "sunset", name: t("Sunset"), color: "bg-[#1a0a10]" },
                 { id: "lavender", name: t("Lavender"), color: "bg-[#120a1a]" },
-                { id: "blueberry", name: t("Blueberry Twilight", "Черничные сумерки"), color: "bg-[#1a1625]" },
+                {
+                  id: "blueberry",
+                  name: t("Blueberry Twilight", "Черничные сумерки"),
+                  color: "bg-[#1a1625]",
+                },
               ] as const
             ).map((theme) => (
               <button
@@ -376,7 +484,9 @@ export default function SettingsTab() {
                 />
                 <span
                   className={`text-[10px] font-bold uppercase tracking-wider ${
-                    currentTheme === theme.id ? "text-brand" : "text-text-main/30"
+                    currentTheme === theme.id
+                      ? "text-brand"
+                      : "text-text-main/30"
                   }`}
                 >
                   {theme.name}
@@ -385,7 +495,9 @@ export default function SettingsTab() {
             ))}
           </div>
           <p className="text-xs text-text-main/40 leading-relaxed">
-            {t("Switch between different soothing UI color palettes designed for emotional recovery.")}
+            {t(
+              "Switch between different soothing UI color palettes designed for emotional recovery.",
+            )}
           </p>
         </div>
 
@@ -824,7 +936,10 @@ export default function SettingsTab() {
                   {plan.aiAdvice ? (
                     <div className="bg-brand/5 border border-brand/10 p-3 rounded-xl text-brand space-y-1">
                       <p className="font-bold flex items-center gap-1">
-                        <Sparkles strokeWidth={1.5} className="w-3.5 h-3.5 text-brand animate-pulse" />{" "}
+                        <Sparkles
+                          strokeWidth={1.5}
+                          className="w-3.5 h-3.5 text-brand animate-pulse"
+                        />{" "}
                         {t("✨ Custom AI Advice Checklist:")}
                       </p>
                       <p className="text-[11px] leading-relaxed whitespace-pre-wrap">
@@ -844,7 +959,10 @@ export default function SettingsTab() {
                         </>
                       ) : (
                         <>
-                          <Sparkles strokeWidth={1.5} className="w-3.5 h-3.5 text-brand" />{" "}
+                          <Sparkles
+                            strokeWidth={1.5}
+                            className="w-3.5 h-3.5 text-brand"
+                          />{" "}
                           Enhance steps with server AI Advice
                         </>
                       )}

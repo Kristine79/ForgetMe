@@ -20,6 +20,7 @@ import {
 import { useVoiceRecorder } from "../../hooks/useVoiceRecorder";
 import { DEFAULT_AFFIRMATIONS } from "../../data/soundscapes";
 import type { AudioAnchor, VoiceRecording } from "../../types/audioAnchor";
+import { LucideEmoji } from "../LucideEmoji";
 
 // Inline UI components
 const Card = React.forwardRef<
@@ -45,12 +46,9 @@ const Button = ({
   const base =
     "inline-flex items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50";
   const variants: any = {
-    ghost:
-      "hover:bg-bg-inner text-text-main/70 hover:text-text-main",
-    outline:
-      "border border-white/5 hover:bg-bg-inner",
-    default:
-      "bg-brand text-white hover:bg-brand-dark",
+    ghost: "hover:bg-bg-inner text-text-main/70 hover:text-text-main",
+    outline: "border border-white/5 hover:bg-bg-inner",
+    default: "bg-brand text-white hover:bg-brand-dark",
   };
   const sizes: any = {
     sm: "h-9 px-3 text-sm",
@@ -234,6 +232,18 @@ export const AnchorRecorder: React.FC<AnchorRecorderProps> = ({
         </div>
 
         <div className="space-y-4">
+          {/* Why it's important help section */}
+          <div className="bg-brand/5 border border-brand/10 rounded-2xl p-4">
+            <h4 className="text-sm font-bold text-brand uppercase tracking-wider mb-1.5 flex items-center gap-2">
+              Почему это важно?
+            </h4>
+            <p className="text-sm text-text-main/70 leading-relaxed">
+              Твой собственный голос — самый мощный инструмент для твоего мозга.
+              Слыша свои слова, ты быстрее возвращаешься в состояние
+              осознанности и безопасности, чем при прослушивании чужих записей.
+            </p>
+          </div>
+
           {/* Статус записи */}
           {recorderError && (
             <div className="p-3 bg-red-50 dark:bg-red-950/30 rounded-xl text-base text-red-600 dark:text-red-400">
@@ -352,14 +362,19 @@ export const AnchorRecorder: React.FC<AnchorRecorderProps> = ({
                   <button
                     key={aff.id}
                     onClick={() => handleSelectAffirmation(aff.textRu)}
-                    className={`w-full text-left p-2 rounded-xl text-base transition-colors cursor-pointer ${
+                    className={`flex items-center gap-2 w-full text-left p-2 rounded-xl text-base transition-colors cursor-pointer ${
                       selectedAffirmation === aff.textRu
                         ? "bg-brand/20 ring-2 ring-brand"
                         : "hover:bg-bg-inner"
                     }`}
                   >
-                    <span className="mr-2">{aff.emoji}</span>
-                    {aff.textRu}
+                    <div className="flex-shrink-0 p-1.5 bg-brand/10 rounded-lg">
+                      <LucideEmoji
+                        emoji={aff.emoji}
+                        className="w-4 h-4 text-brand"
+                      />
+                    </div>
+                    <span>{aff.textRu}</span>
                   </button>
                 ))}
               </div>

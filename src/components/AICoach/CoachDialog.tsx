@@ -22,7 +22,7 @@ export const CoachDialog: React.FC<CoachDialogProps> = ({ open, onClose }) => {
   useEffect(() => {
     if (open && messages.length === 0) {
       const initialText = i18n.language === "ru" 
-        ? "Привет. Я здесь, чтобы поддержать тебя. Чувствовать сильную тягу, боль или растерянность в этом процессе — абсолютно нормально. Что у тебя на уме прямо сейчас? Можешь написать или просто нажать на микрофон и выговориться."
+        ? "Привет. Я здесь, чтобы поддержать тебя. Чувствовать вероятность срыва, боль или растерянность в этом процессе — абсолютно нормально. Что у тебя на уме прямо сейчас? Можешь написать или просто нажать на микрофон и выговориться."
         : "Hello. I'm here to support you. It's totally normal to feel strong urges, pain, or confusion during this process. What's on your mind right now? You can write or just tap the microphone and speak out.";
       
       const initialButtons = i18n.language === "ru"

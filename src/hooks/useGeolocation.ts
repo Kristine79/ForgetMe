@@ -39,14 +39,9 @@ export const useGeolocation = (
   const intervalIdRef = useRef<number | null>(null);
 
   useEffect(() => {
-    if ("permissions" in navigator) {
-      navigator.permissions.query({ name: "geolocation" }).then((result) => {
-        setPermissionState(result.state);
-        result.addEventListener("change", () => {
-          setPermissionState(result.state);
-        });
-      });
-    }
+    // Check permission state only when requested or if supported without prompt
+    // Removed permissions.query to prevent aggressive browser prompts on mount
+    setPermissionState("prompt");
   }, []);
 
   const requestPermission = useCallback(async (): Promise<boolean> => {

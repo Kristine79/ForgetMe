@@ -31,7 +31,13 @@ import { CATEGORIES } from "../../data/cardDecks";
 import { cardDeckService } from "../../services/cardDeckService";
 import type { Card, BuiltInCard, CustomCard } from "../../types/cardDeck";
 
-const CategoryIcon = ({ iconName, className = "w-4 h-4" }: { iconName: string; className?: string }) => {
+const CategoryIcon = ({
+  iconName,
+  className = "w-4 h-4",
+}: {
+  iconName: string;
+  className?: string;
+}) => {
   const icons: Record<string, any> = {
     Flame: Sparkles,
     Sunrise,
@@ -62,12 +68,9 @@ const Button = ({ children, variant, size, className, ...props }: any) => {
   const base =
     "inline-flex items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 cursor-pointer";
   const variants: any = {
-    ghost:
-      "hover:bg-bg-inner text-text-main/70 hover:text-text-main",
-    outline:
-      "border border-white/5 hover:bg-bg-inner",
-    default:
-      "bg-brand text-white hover:bg-brand-dark",
+    ghost: "hover:bg-bg-inner text-text-main/70 hover:text-text-main",
+    outline: "border border-white/5 hover:bg-bg-inner",
+    default: "bg-brand text-white hover:bg-brand-dark",
   };
   const sizes: any = {
     sm: "h-9 px-3 text-sm",
@@ -134,7 +137,11 @@ const BACK_TITLES: Record<
     icon: HelpCircle,
     actionLabel: "Сохранить ответ",
   },
-  mantra: { title: "Повторение", icon: RotateCw, actionLabel: "Повторить 3 раза" },
+  mantra: {
+    title: "Повторение",
+    icon: RotateCw,
+    actionLabel: "Повторить 3 раза",
+  },
   quote: {
     title: "Как это про тебя?",
     icon: Quote,
@@ -205,18 +212,33 @@ export const CardViewer: React.FC<CardViewerProps> = ({
     handleFlip(); // Перевернуть обратно
   };
 
+  const handleDragEnd = (event: any, info: any) => {
+    const swipeThreshold = 50;
+    if (info.offset.x < -swipeThreshold && hasNext) {
+      onNext?.();
+    } else if (info.offset.x > swipeThreshold && hasPrev) {
+      onPrev?.();
+    }
+  };
+
   return (
     <div className="w-full max-w-sm mx-auto">
       {/* Карта */}
-      <div
+      <motion.div
         ref={cardRef}
-        className={`relative w-full min-h-[400px] h-auto transition-all duration-500 transform-style-3d cursor-pointer ${
+        drag="x"
+        dragConstraints={{ left: 0, right: 0 }}
+        onDragEnd={handleDragEnd}
+        onPointerDownCapture={(e) => e.stopPropagation()}
+        className={`relative w-full h-[450px] md:h-[500px] transition-all duration-500 transform-style-3d cursor-pointer ${
           isFlipped ? "rotate-y-180" : ""
         }`}
         onClick={handleFlip}
       >
         {/* ========== ЛИЦЕВАЯ СТОРОНА ========== */}
-        <div className={`absolute inset-0 backface-hidden rounded-2xl overflow-hidden bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] border-none flex flex-col ${isFlipped ? "pointer-events-none" : ""}`}>
+        <div
+          className={`absolute inset-0 backface-hidden rounded-3xl overflow-hidden bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] border-none flex flex-col ${isFlipped ? "pointer-events-none" : ""}`}
+        >
           {/* Subtle gradient accent */}
           <div
             className={`absolute inset-0 bg-brand/5 ${category?.gradient || " "} opacity-20`}
@@ -240,27 +262,30 @@ export const CardViewer: React.FC<CardViewerProps> = ({
             </div>
 
             {/* Эмодзи (Icon in circle style) */}
-            <div className="flex justify-center my-6 shrink-0">
-              <div className="w-20 h-20 bg-brand/10 text-brand rounded-3xl flex items-center justify-center border border-brand/20 shadow-lg shadow-brand/5">
-                 <CategoryIcon iconName={category?.icon || ""} className="w-10 h-10" />
+            <div className="flex justify-center my-4 shrink-0">
+              <div className="w-16 h-16 bg-brand/10 text-brand rounded-3xl flex items-center justify-center border border-brand/20 shadow-lg shadow-brand/5">
+                <CategoryIcon
+                  iconName={category?.icon || ""}
+                  className="w-8 h-8"
+                />
               </div>
             </div>
 
             {/* Заголовок */}
-            <h3 className="text-2xl font-bold text-center mb-3 px-2 text-text-main shrink-0">
+            <h3 className="text-2xl md:text-3xl font-bold text-center mb-3 px-2 text-text-main shrink-0">
               {card.front.title}
             </h3>
 
             {/* Контент */}
-            <div className="flex-1 flex items-center justify-center">
-              <p className="text-lg leading-relaxed text-center text-text-main/50 italic whitespace-pre-line px-2">
+            <div className="flex-1 overflow-y-auto min-h-0 flex items-center justify-center mb-2 scrollbar-hide">
+              <p className="text-lg leading-relaxed text-center text-text-main/60 italic whitespace-pre-line px-2">
                 "{card.front.content}"
               </p>
             </div>
 
             {/* Автор (для цитат) */}
             {isBuiltIn && (card as BuiltInCard).author && (
-              <p className="text-sm text-center text-text-main/40 mt-2 shrink-0">
+              <p className="text-sm text-center text-text-main/40 mt-1 shrink-0">
                 — {(card as BuiltInCard).author}
               </p>
             )}
@@ -276,7 +301,9 @@ export const CardViewer: React.FC<CardViewerProps> = ({
         </div>
 
         {/* ========== ОБОРОТНАЯ СТОРОНА ========== */}
-        <div className={`absolute inset-0 backface-hidden rotate-y-180 rounded-2xl overflow-hidden bg-bg-card border border-brand/20 shadow-[0_0_20px_rgba(99,102,241,0.05)] flex flex-col ${!isFlipped ? "pointer-events-none" : ""}`}>
+        <div
+          className={`absolute inset-0 backface-hidden rotate-y-180 rounded-3xl overflow-hidden bg-bg-card border border-brand/20 shadow-[0_0_20px_rgba(99,102,241,0.05)] flex flex-col ${!isFlipped ? "pointer-events-none" : ""}`}
+        >
           {/* Содержимое */}
           <div className="relative h-full flex flex-col p-6 text-text-main">
             {/* Верхняя панель */}
@@ -291,30 +318,33 @@ export const CardViewer: React.FC<CardViewerProps> = ({
             </div>
 
             {/* Эмодзи (Icon) */}
-            <div className="flex justify-center my-4 shrink-0">
-              <div className="w-16 h-16 bg-brand/5 text-brand rounded-2xl flex items-center justify-center border border-brand/10">
-                 <backInfo.icon className="w-8 h-8" strokeWidth={1.5} />
+            <div className="flex justify-center my-3 shrink-0">
+              <div className="w-14 h-14 bg-brand/5 text-brand rounded-2xl flex items-center justify-center border border-brand/10">
+                <backInfo.icon className="w-7 h-7" strokeWidth={1.5} />
               </div>
             </div>
 
             {/* Заголовок */}
-            <h3 className="text-2xl font-bold tracking-tight text-center mb-3 text-brand shrink-0">
+            <h3 className="text-xl md:text-2xl font-bold tracking-tight text-center mb-3 text-brand shrink-0">
               {card.back.title}
             </h3>
 
             {/* Контент */}
-            <div className="flex-1 flex flex-col">
-              <p className="text-base leading-relaxed text-center text-text-main/70 whitespace-pre-line px-2 flex-grow">
+            <div className="flex-1 flex flex-col overflow-y-auto min-h-0 scrollbar-hide">
+              <p className="text-base leading-relaxed text-center text-text-main/80 whitespace-pre-line px-2 flex-grow flex items-center justify-center">
                 {card.back.content}
               </p>
 
               {/* Поле ввода for question and quote */}
               {showResponseInput && (
-                <div className="mt-3 shrink-0" onClick={(e) => e.stopPropagation()}>
+                <div
+                  className="mt-4 shrink-0"
+                  onClick={(e) => e.stopPropagation()}
+                >
                   <Textarea
                     className="w-full bg-bg-inner border border-white/5 rounded-xl p-3 text-text-main placeholder:text-text-main/20 text-base resize-none focus:outline-none focus:border-brand transition-colors"
                     placeholder="Напиши свой ответ здесь..."
-                    rows={3}
+                    rows={2}
                     value={userResponse}
                     onChange={(e) => setUserResponse(e.target.value)}
                   />
@@ -358,7 +388,7 @@ export const CardViewer: React.FC<CardViewerProps> = ({
             </div>
           </div>
         </div>
-      </div>
+      </motion.div>
 
       {/* Кнопки управления */}
       <div className="flex items-center justify-between mt-3 px-2 text-text-main/40">
@@ -376,7 +406,10 @@ export const CardViewer: React.FC<CardViewerProps> = ({
             }}
             className={isFavorite ? "text-red-500 hover:text-red-600" : ""}
           >
-            <Heart strokeWidth={1.5} className={`w-5 h-5 ${isFavorite ? "fill-current" : ""}`} />
+            <Heart
+              strokeWidth={1.5}
+              className={`w-5 h-5 ${isFavorite ? "fill-current" : ""}`}
+            />
           </Button>
           <Button variant="ghost" size="sm" onClick={handleCopy}>
             {showCopied ? (

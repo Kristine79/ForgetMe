@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { Shield, BookOpen, Brain, AudioLines, Flame, Trophy } from "lucide-react";
+import { Shield, BookOpen, Brain, AudioLines, Trophy } from "lucide-react";
 import { motion } from "motion/react";
+import { Logo } from "./Logo";
 import { CardOfTheDay } from "./CardDeck/CardOfTheDay";
 import { cardDeckService } from "../services/cardDeckService";
 import type { Card } from "../types/cardDeck";
@@ -48,25 +49,11 @@ export const HomeTab: React.FC<HomeTabProps> = ({
           </div>
           <h2 className="text-3xl md:text-4xl font-display text-text-main mb-3 leading-[1.35] flex items-center justify-center gap-2">
             {t("Welcome to", "Добро пожаловать в")} 
-            <span className="flex items-center">
-              <span className="font-sans font-medium">Forget</span>
-              <motion.span
-                animate={{ opacity: [1, 0.4, 1], scale: [1, 1.1, 1] }}
-                transition={{
-                  duration: 3.5,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-                className="text-brand font-display lowercase ml-1"
-              >
-                me
-              </motion.span>
-            </span>
+            <Logo size="lg" className="inline-flex" />
           </h2>
           <div className="flex items-center justify-center gap-2 mt-2">
             <div className="bg-orange-500/10 border border-orange-500/20 px-3 py-1 rounded-full flex items-center gap-1.5">
-              <Flame className="w-4 h-4 text-orange-500 fill-orange-500" />
-              <span className="text-orange-400 font-bold text-sm">{currentStreak} {t("day streak", "дн. стрик")}</span>
+              <span className="text-orange-400 font-bold text-sm">{currentStreak} {t("day streak", "дней подряд")}</span>
             </div>
             <button 
               onClick={() => onNavigate("achievements")}
@@ -158,7 +145,6 @@ export const HomeTab: React.FC<HomeTabProps> = ({
         </h2>
         <div className="inline-flex items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] border-none text-sm font-bold uppercase tracking-wider">
           <div className="flex items-center gap-1.5 text-brand">
-            <Flame strokeWidth={1.5} className="w-3.5 h-3.5" />
             <span>{currentStreak} {t("days", "дней")}</span>
           </div>
           <span className="text-zinc-400">

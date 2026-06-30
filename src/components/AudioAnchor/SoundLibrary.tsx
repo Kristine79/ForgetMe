@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { BUILT_IN_SOUNDS } from "../../data/soundscapes";
 import type { SoundType, SoundCategory } from "../../types/audioAnchor";
+import { LucideEmoji } from "../LucideEmoji";
 
 // Inline UI components
 const Card = React.forwardRef<
@@ -39,12 +40,9 @@ const Button = ({ children, variant, size, className, ...props }: any) => {
   const base =
     "inline-flex items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50";
   const variants: any = {
-    ghost:
-      "hover:bg-bg-inner text-text-main/70 hover:text-text-main",
-    outline:
-      "border border-white/5 hover:bg-bg-inner",
-    default:
-      "bg-brand text-white hover:bg-brand-dark",
+    ghost: "hover:bg-bg-inner text-text-main/70 hover:text-text-main",
+    outline: "border border-white/5 hover:bg-bg-inner",
+    default: "bg-brand text-white hover:bg-brand-dark",
   };
   const sizes: any = {
     sm: "h-9 px-3 text-sm",
@@ -148,17 +146,6 @@ export const SoundLibrary: React.FC<SoundLibraryProps> = ({
 
   return (
     <div className="space-y-4">
-      {/* Поиск */}
-      <div className="relative">
-        <Search strokeWidth={1.5} className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-main/30" />
-        <Input
-          className="pl-9"
-          placeholder="Поиск звуков..."
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-        />
-      </div>
-
       {/* Категории */}
       <div className="flex gap-1 overflow-x-auto pb-1">
         <Button
@@ -215,23 +202,34 @@ export const SoundLibrary: React.FC<SoundLibraryProps> = ({
                   {isPlaying ? (
                     <Square strokeWidth={1.5} className="w-4 h-4 text-white" />
                   ) : (
-                    <Play strokeWidth={1.5} className="w-4 h-4 ml-0.5 text-brand" />
+                    <Play
+                      strokeWidth={1.5}
+                      className="w-4 h-4 ml-0.5 text-brand"
+                    />
                   )}
                 </Button>
 
                 {/* Информация */}
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
-                    <span className="text-xl">{sound.emoji}</span>
+                    <div className="p-2 rounded-xl bg-brand/10">
+                      <LucideEmoji
+                        emoji={sound.emoji}
+                        className="w-5 h-5 text-brand"
+                      />
+                    </div>
                     <h4 className="font-medium text-base truncate">
                       {sound.nameRu}
                     </h4>
                   </div>
-                  <p className="text-sm text-text-main/50 truncate mt-0.5">
+                  <p className="text-sm text-text-main/50 truncate mt-1">
                     {sound.descriptionRu}
                   </p>
                   <div className="flex items-center gap-2 mt-1">
-                    <Badge variant="outline" className="text-[10px] text-text-main/30 border-white/5">
+                    <Badge
+                      variant="outline"
+                      className="text-[10px] text-text-main/30 border-white/5"
+                    >
                       {sound.isLoopable ? "🔁 Зациклен" : "⏱️ Одиночный"}
                     </Badge>
                   </div>
@@ -239,7 +237,10 @@ export const SoundLibrary: React.FC<SoundLibraryProps> = ({
 
                 {/* Громкость */}
                 <div className="flex items-center gap-1 flex-shrink-0">
-                  <Volume2 strokeWidth={1.5} className="w-3 h-3 text-text-main/30" />
+                  <Volume2
+                    strokeWidth={1.5}
+                    className="w-3 h-3 text-text-main/30"
+                  />
                   <input
                     type="range"
                     min="0"

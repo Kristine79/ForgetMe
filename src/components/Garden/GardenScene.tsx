@@ -161,7 +161,7 @@ export const GardenScene: React.FC<GardenSceneProps> = ({
           <p className="text-base text-zinc-500 dark:text-zinc-400 mt-1">
             {t(
               "Overcome your first urge or write a journal entry to plant your first seed.",
-              "Преодолей первую тягу или напиши запись в дневнике, чтобы посадить первое семя.",
+              "Предотврати первый срыв или напиши запись в дневнике, чтобы посадить первое семя.",
             )}
           </p>
         </div>

@@ -18,6 +18,7 @@ import { MyAnchors } from "./MyAnchors";
 import type { AudioAnchor } from "../../types/audioAnchor";
 import { subscribe } from "../../utils/db";
 import { useTranslation } from "react-i18next";
+import { motion } from "motion/react";
 
 export const AudioAnchorTab: React.FC = () => {
   const { t } = useTranslation();
@@ -74,31 +75,29 @@ export const AudioAnchorTab: React.FC = () => {
 
   return (
     <div className="space-y-4 pb-24">
-      <div className="flex items-center justify-between">
+      <div className="space-y-4">
         <div>
           <h2 className="text-3xl md:text-4xl font-display text-text-main leading-[1.35]">
-            🎧 {t("Audio Anchor", "Аудио-якорь")}
+            {t("Audio Anchor", "Аудио-якорь")}
           </h2>
-          <p className="text-base text-text-main/50">
+          <p className="text-base text-text-main/50 mb-4">
             {t(
               "Sounds and affirmations for quick calming",
               "Звуки и аффирмации для быстрого успокоения",
             )}
           </p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex gap-3">
           <button
             onClick={() => setShowRecorder(true)}
-            className="flex items-center px-3 py-1.5 border border-white/5 bg-bg-card shadow-md text-text-main rounded-xl text-sm font-bold uppercase tracking-wider hover:bg-bg-inner transition-colors cursor-pointer"
+            className="flex-1 flex items-center justify-center py-3 border border-white/5 bg-bg-card shadow-md text-text-main rounded-2xl text-sm font-bold uppercase tracking-wider hover:bg-bg-inner transition-all active:scale-95 cursor-pointer"
           >
-            <Mic strokeWidth={1.5} className="w-4 h-4 mr-1" />
             {t("Record", "Записать")}
           </button>
           <button
             onClick={() => setShowBinaural(true)}
-            className="flex items-center px-3 py-1.5 border border-white/5 bg-bg-card shadow-md text-text-main rounded-xl text-sm font-bold uppercase tracking-wider hover:bg-bg-inner transition-colors cursor-pointer"
+            className="flex-1 flex items-center justify-center py-3 border border-white/5 bg-bg-card shadow-md text-text-main rounded-2xl text-sm font-bold uppercase tracking-wider hover:bg-bg-inner transition-all active:scale-95 cursor-pointer"
           >
-            <Radio className="w-4 h-4 mr-1" />
             {t("Beats", "Ритмы")}
           </button>
         </div>
@@ -130,27 +129,34 @@ export const AudioAnchorTab: React.FC = () => {
         </div>
       )}
 
-      <div className="flex border-b border-white/5 mt-6">
+      {/* Tabs */}
+      <div className="flex border-b border-white/5 mt-8 px-2 overflow-x-auto no-scrollbar">
         {[
           { id: "library", icon: Library, label: t("Library", "Библиотека") },
           {
             id: "my_anchors",
             icon: Sparkles,
-            label: t("My Anchors", "Мои якоря"),
+            label: t("Anchors", "Якоря"),
           },
           { id: "favorites", icon: Heart, label: t("Favorites", "Избранное") },
         ].map((tab) => (
           <button
             key={tab.id}
-            onClick={() => setActiveTab(tab.id)}
-            className={`flex-1 flex items-center justify-center gap-2 py-3 text-sm font-bold uppercase tracking-wider border-b-2 transition-colors cursor-pointer ${
+            onClick={() => setActiveTab(tab.id as any)}
+            className={`flex items-center gap-2 px-6 py-4 text-base font-medium transition-all relative whitespace-nowrap cursor-pointer ${
               activeTab === tab.id
-                ? "border-brand text-brand"
-                : "border-transparent text-text-main/40 hover:text-text-main"
+                ? "text-brand"
+                : "text-text-main/40 hover:text-text-main/60"
             }`}
           >
-            <tab.icon className="w-4 h-4" />
-            {tab.label}
+            <tab.icon strokeWidth={1.5} className="w-5 h-5" />
+            <span className="tracking-tight">{tab.label}</span>
+            {activeTab === tab.id && (
+              <motion.div
+                layoutId="activeTab"
+                className="absolute bottom-0 left-0 right-0 h-0.5 bg-brand"
+              />
+            )}
           </button>
         ))}
       </div>
@@ -234,6 +240,8 @@ export const AudioAnchorTab: React.FC = () => {
       {showBinaural && (
         <BinauralBeats
           onClose={() => setShowBinaural(false)}
+          activePresetId={playingAnchor?.id}
+          onStop={handleStop}
           onPlay={(preset, volume) => {
             const anchor: AudioAnchor = {
               id: `binaural_${preset.id}`,
@@ -248,7 +256,6 @@ export const AudioAnchorTab: React.FC = () => {
               autoPlayOnUrge: false,
             };
             handlePlayAnchor(anchor);
-            setShowBinaural(false);
           }}
         />
       )}

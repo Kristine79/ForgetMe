@@ -1,13 +1,5 @@
 import { useState, useEffect } from "react";
 import {
-  TrendingUp,
-  Clock,
-  AlertTriangle,
-  Lightbulb,
-  BarChart2,
-  Calendar,
-} from "lucide-react";
-import {
   ResponsiveContainer,
   AreaChart,
   Area,
@@ -17,8 +9,6 @@ import {
   BarChart,
   Bar,
   Cell,
-  PieChart,
-  Pie,
 } from "recharts";
 import { useTranslation } from "react-i18next";
 import { db, subscribe } from "../utils/db";
@@ -66,7 +56,7 @@ export default function InsightsTab() {
 
     return Object.entries(dataMap).map(([date, count]) => ({
       date,
-      [t("Urge Frequency", "Urge Frequency")]: count,
+      [t("Urge Frequency", "Частота срывов")]: count,
     }));
   };
 
@@ -80,7 +70,7 @@ export default function InsightsTab() {
 
     return hours.map((count, hr) => ({
       hour: `${hr.toString().padStart(2, "0")}:00`,
-      [t("Urges Logged", "Urges Logged")]: count,
+      [t("Urges Logged", "Записей срывов")]: count,
       isVulnerable: hr >= 21 || hr <= 2, // Highlight dangerous hours (9 PM to 2 AM)
     }));
   };
@@ -89,7 +79,7 @@ export default function InsightsTab() {
   const getTopTriggers = () => {
     const counts: Record<string, number> = {};
     urges.forEach((u) => {
-      const trig = u.trigger || t("Unknown Trigger", "Unknown Trigger");
+      const trig = u.trigger || t("Unknown Trigger", "Неизвестный триггер");
       counts[trig] = (counts[trig] || 0) + 1;
     });
 
@@ -103,7 +93,7 @@ export default function InsightsTab() {
   const getWhatHelpedMost = () => {
     const counts: Record<string, number> = {};
     urges.forEach((u) => {
-      const rem = u.whatHelped || t("Breathing", "Breathing");
+      const rem = u.whatHelped || t("Breathing", "Дыхание");
       counts[rem] = (counts[rem] || 0) + 1;
     });
 
@@ -118,33 +108,24 @@ export default function InsightsTab() {
   const topTriggers = getTopTriggers();
   const topHelped = getWhatHelpedMost();
 
-  const COLORS = [
-    "#3b82f6",
-    "#6366f1",
-    "#10b981",
-    "#ec4899",
-    "#f59e0b",
-    "#ef4444",
-  ];
-
   return (
     <div className="space-y-6 max-w-6xl mx-auto" id="insights-tab-container">
       {/* Overview Cards Row */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <div className="bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] border-none rounded-2xl p-4 text-text-main">
           <p className="text-[10px] uppercase font-bold text-text-main/50 tracking-wider font-sans">
-            {t("Total Urges Resisted", "Total Urges Resisted")}
+            {t("Total Urges Resisted", "Преодолено приступов")}
           </p>
           <p className="text-4xl font-black text-brand mt-1 font-sans">
             {urges.length}
           </p>
           <span className="text-[10px] text-text-main/20 font-mono">
-            {t("100% saved on-device", "100% saved on-device")}
+            {t("100% saved on-device", "Сохранено надежно")}
           </span>
         </div>
         <div className="bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] border-none rounded-2xl p-4 text-text-main">
           <p className="text-[10px] uppercase font-bold text-text-main/50 tracking-wider font-sans">
-            {t("Avg Urge Intensity", "Avg Urge Intensity")}
+            {t("Avg Urge Intensity", "Ср. интенсивность срыва")}
           </p>
           <p className="text-4xl font-black text-brand mt-1 font-sans">
             {urges.length > 0
@@ -157,32 +138,32 @@ export default function InsightsTab() {
             </span>
           </p>
           <span className="text-[10px] text-text-main/20 font-mono">
-            {t("Real-time distress metric", "Real-time distress metric")}
+            {t("Real-time distress metric", "Метрика стресса")}
           </span>
         </div>
         <div className="bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] border-none rounded-2xl p-4 text-text-main">
           <p className="text-[10px] uppercase font-bold text-text-main/50 tracking-wider font-sans">
-            {t("Highest Trigger Window", "Highest Trigger Window")}
+            {t("Highest Trigger Window", "Уязвимое время")}
           </p>
           <p className="text-2xl font-display text-red-400 mt-2.5">
-            {t("Late Night", "Late Night")}
+            {t("Late Night", "Поздняя ночь")}
           </p>
           <span className="text-[10px] text-text-main/20 font-mono">
-            {t("Typically 9 PM - 2 AM", "Typically 9 PM - 2 AM")}
+            {t("Typically 9 PM - 2 AM", "Обычно с 21:00 до 02:00")}
           </span>
         </div>
         <div className="bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] border-none rounded-2xl p-4 text-text-main">
           <p className="text-[10px] uppercase font-bold text-text-main/50 tracking-wider font-sans">
-            {t("Top Healing Action", "Top Healing Action")}
+            {t("Top Healing Action", "Лучшее действие")}
           </p>
           <p className="text-xl font-display text-brand truncate mt-3">
             {t(
               topHelped[0]?.name || "Guided Breath",
-              topHelped[0]?.name || "Guided Breath",
+              topHelped[0]?.name || "Дыхание",
             )}
           </p>
           <span className="text-[10px] text-text-main/20 font-mono">
-            {t("Most effective redirection", "Most effective redirection")}
+            {t("Most effective redirection", "Самое эффективное")}
           </span>
         </div>
       </div>
@@ -192,11 +173,10 @@ export default function InsightsTab() {
         {/* Trend line chart */}
         <div className="bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5 text-text-main flex flex-col justify-between h-[320px]">
           <div className="flex items-center gap-2 mb-3">
-            <TrendingUp className="w-4 h-4 text-brand" />
             <h3 className="text-lg font-display text-text-main leading-[1.35]">
               {t(
                 "Urge Frequency Trend (Last 3 Weeks)",
-                "Urge Frequency Trend (Last 3 Weeks)",
+                "Частота срывов (за 3 недели)",
               )}
             </h3>
           </div>
@@ -205,7 +185,7 @@ export default function InsightsTab() {
               <div className="h-full flex items-center justify-center text-text-main/20 text-sm">
                 {t(
                   "No data logged to draw timeline.",
-                  "No data logged to draw timeline.",
+                  "Нет данных для графика.",
                 )}
               </div>
             ) : (
@@ -242,7 +222,7 @@ export default function InsightsTab() {
                   />
                   <Area
                     type="monotone"
-                    dataKey={t("Urge Frequency", "Urge Frequency")}
+                    dataKey={t("Urge Frequency", "Частота срывов")}
                     stroke="var(--brand)"
                     strokeWidth={2}
                     fillOpacity={1}
@@ -257,11 +237,10 @@ export default function InsightsTab() {
         {/* Time of day bar chart */}
         <div className="bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5 text-text-main flex flex-col justify-between h-[320px]">
           <div className="flex items-center gap-2 mb-3">
-            <Clock strokeWidth={1.5} className="w-4 h-4 text-brand" />
             <h3 className="text-lg font-display text-text-main leading-[1.35]">
               {t(
                 "Hourly Vulnerability Distribution",
-                "Hourly Vulnerability Distribution",
+                "Распределение по часам",
               )}
             </h3>
           </div>
@@ -270,7 +249,7 @@ export default function InsightsTab() {
               <div className="h-full flex items-center justify-center text-text-main/20 text-sm">
                 {t(
                   "No data logged to draw heatmap.",
-                  "No data logged to draw heatmap.",
+                  "Нет данных для графика.",
                 )}
               </div>
             ) : (
@@ -299,7 +278,7 @@ export default function InsightsTab() {
                     }}
                     itemStyle={{ color: "var(--brand)", fontSize: "11px" }}
                   />
-                  <Bar dataKey={t("Urges Logged", "Urges Logged")}>
+                  <Bar dataKey={t("Urges Logged", "Записей срывов")}>
                     {timeData.map((entry, idx) => (
                       <Cell
                         key={`cell-${idx}`}
@@ -314,11 +293,11 @@ export default function InsightsTab() {
                   </Bar>
                   <defs>
                     <linearGradient id="vulnGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#ec4899" stopOpacity={0.8} />
+                      <stop offset="5%" stopColor="var(--brand)" stopOpacity={1} />
                       <stop
                         offset="95%"
-                        stopColor="#ef4444"
-                        stopOpacity={0.8}
+                        stopColor="var(--brand)"
+                        stopOpacity={0.6}
                       />
                     </linearGradient>
                   </defs>
@@ -334,16 +313,15 @@ export default function InsightsTab() {
         {/* Trigger distribution */}
         <div className="bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5 text-text-main">
           <div className="flex items-center gap-2 mb-4">
-            <AlertTriangle strokeWidth={1.5} className="w-4 h-4 text-brand" />
             <h3 className="text-lg font-display text-text-main leading-[1.35]">
-              {t("Top Breakup Triggers", "Top Breakup Triggers")}
+              {t("Top Breakup Triggers", "Главные триггеры")}
             </h3>
           </div>
           {urges.length === 0 ? (
             <p className="text-sm text-text-main/20 text-center py-10">
               {t(
                 "No trigger distribution data yet.",
-                "No trigger distribution data yet.",
+                "Нет данных по триггерам.",
               )}
             </p>
           ) : (
@@ -363,8 +341,8 @@ export default function InsightsTab() {
                       <span className="text-text-main/20">
                         {triggerItem.value}{" "}
                         {triggerItem.value === 1
-                          ? t("time", "time")
-                          : t("times", "times")}{" "}
+                          ? t("time", "раз")
+                          : t("times", "раз")}{" "}
                         ({percentage}%)
                       </span>
                     </div>
@@ -373,7 +351,8 @@ export default function InsightsTab() {
                         className="h-full rounded-full transition-all duration-500"
                         style={{
                           width: `${percentage}%`,
-                          backgroundColor: COLORS[index % COLORS.length],
+                          backgroundColor: "var(--brand)",
+                          opacity: 1 - index * 0.15,
                         }}
                       />
                     </div>
@@ -387,11 +366,10 @@ export default function InsightsTab() {
         {/* Remedy success breakdown */}
         <div className="bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5 text-text-main">
           <div className="flex items-center gap-2 mb-4">
-            <Lightbulb className="w-4 h-4 text-brand" />
             <h3 className="text-lg font-display text-text-main leading-[1.35]">
               {t(
                 "What Broke Your Spirals Best?",
-                "What Broke Your Spirals Best?",
+                "Что помогало лучше всего?",
               )}
             </h3>
           </div>
@@ -399,7 +377,7 @@ export default function InsightsTab() {
             <p className="text-sm text-text-main/20 text-center py-10">
               {t(
                 "No healing action records yet.",
-                "No healing action records yet.",
+                "Нет данных о действиях.",
               )}
             </p>
           ) : (
@@ -419,8 +397,8 @@ export default function InsightsTab() {
                       <span className="text-text-main/20">
                         {helpedItem.value}{" "}
                         {helpedItem.value === 1
-                          ? t("success", "success")
-                          : t("successes", "successes")}{" "}
+                          ? t("success", "успех")
+                          : t("successes", "успехов")}{" "}
                         ({percentage}%)
                       </span>
                     </div>

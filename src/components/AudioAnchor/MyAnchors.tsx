@@ -21,12 +21,9 @@ const Button = ({
   const base =
     "inline-flex items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50";
   const variants: any = {
-    ghost:
-      "hover:bg-bg-inner text-text-main/70 hover:text-text-main",
-    outline:
-      "border border-white/5 hover:bg-bg-inner",
-    default:
-      "bg-brand text-white hover:bg-brand-dark",
+    ghost: "hover:bg-bg-inner text-text-main/70 hover:text-text-main",
+    outline: "border border-white/5 hover:bg-bg-inner",
+    default: "bg-brand text-white hover:bg-brand-dark",
   };
   const sizes: any = {
     sm: "h-9 px-3 text-sm",
@@ -77,11 +74,21 @@ export const MyAnchors: React.FC<MyAnchorsProps> = ({
           Создай голосовую аффирмацию или выбери звук
         </p>
         <div className="flex gap-2 justify-center">
-          <Button variant="outline" size="sm" onClick={onAddVoice} className="cursor-pointer">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={onAddVoice}
+            className="cursor-pointer"
+          >
             <Mic strokeWidth={1.5} className="w-4 h-4 mr-1 text-brand" />
             Записать голос
           </Button>
-          <Button variant="outline" size="sm" onClick={onAddSound} className="cursor-pointer">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={onAddSound}
+            className="cursor-pointer"
+          >
             <Music className="w-4 h-4 mr-1 text-brand" />
             Выбрать звук
           </Button>
@@ -94,7 +101,7 @@ export const MyAnchors: React.FC<MyAnchorsProps> = ({
     <div className="space-y-3">
       <div className="flex items-center justify-between">
         <h3 className="text-sm font-bold uppercase tracking-wider text-text-main/40">
-          Мои якоря ({anchors.length})
+          Якоря ({anchors.length})
         </h3>
         <div className="flex gap-1">
           <Button

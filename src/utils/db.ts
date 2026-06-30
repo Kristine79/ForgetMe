@@ -51,7 +51,10 @@ const listeners: Record<DBEvent, Set<(data?: any) => void>> = {
   achievementUnlocked: new Set(),
 };
 
-export function subscribe(event: DBEvent, callback: (data?: any) => void): () => void {
+export function subscribe(
+  event: DBEvent,
+  callback: (data?: any) => void,
+): () => void {
   listeners[event].add(callback);
   return () => {
     listeners[event].delete(callback);
@@ -114,7 +117,8 @@ const DEFAULT_REALITY_CHECKS: RealityCheckCard[] = [
   },
   {
     id: "rc-8",
-    cognitiveDistortion: "They are already seeing someone else; I've been replaced.",
+    cognitiveDistortion:
+      "They are already seeing someone else; I've been replaced.",
     objectiveReality:
       "Someone 'new' isn't a replacement for you. It's often a distraction or a different chapter. Your value isn't tied to their relationship status.",
   },
@@ -128,84 +132,103 @@ const DEFAULT_REALITY_CHECKS: RealityCheckCard[] = [
   {
     id: "rc-10",
     cognitiveDistortion:
-      "I will never find someone as attractive/smart/funny as them.",
+      "Я никогда не найду кого-то такого же привлекательного/умного/веселого, как они.",
     objectiveReality:
-      "Your brain is currently biased toward their specific traits. You will eventually appreciate different qualities in new people that you can't even imagine right now.",
+      "Ваш мозг сейчас зациклен на их конкретных чертах. Со временем вы начнете ценить совершенно другие качества в новых людях, о которых сейчас даже не догадываетесь.",
   },
   {
     id: "rc-11",
-    cognitiveDistortion: "Looking at their old photos helps me remember the 'real' them.",
+    cognitiveDistortion:
+      "Просмотр старых фотографий помогает мне вспомнить, какими они были 'на самом деле'.",
     objectiveReality:
-      "Looking at photos keeps you anchored in a past that no longer exists. The 'real' them right now is someone you are no longer in a relationship with.",
+      "Просмотр фотографий удерживает вас в прошлом, которого больше не существует. 'Настоящие' они сейчас — это люди, с которыми вы больше не в отношениях.",
   },
   {
     id: "rc-12",
     cognitiveDistortion:
-      "I have to stay friends with them to show I'm mature and over it.",
+      "Я должен остаться с ними друзьями, чтобы показать, что я взрослый и всё пережил.",
     objectiveReality:
-      "Forced friendship often prevents true healing. Maturity is recognizing when you need space to recover, even if that means no contact for a long time.",
+      "Вынужденная дружба часто мешает истинному исцелению. Зрелость — это признание того, что вам нужно пространство для восстановления, даже если это означает отсутствие контактов в течение долгого времени.",
   },
   {
     id: "rc-13",
-    cognitiveDistortion: "My life has no meaning or color without our shared plans.",
+    cognitiveDistortion:
+      "Моя жизнь не имеет смысла или красок без наших общих планов.",
     objectiveReality:
-      "Your life had meaning before them, and it will have meaning after. You are in the process of reclaiming your individual identity and future.",
+      "У вашей жизни был смысл до них, и он будет после. Вы находитесь в процессе восстановления своей индивидуальности и своего будущего.",
   },
   {
     id: "rc-14",
-    cognitiveDistortion: "If I work on myself and change, they will see it and come back.",
+    cognitiveDistortion:
+      "Если я буду работать над собой и изменюсь, они увидят это и вернутся.",
     objectiveReality:
-      "Self-improvement should be for you, not a performance for them. If they come back, it should be because of mutual growth, not a calculated transformation.",
+      "Самосовершенствование должно быть для вас, а не для них. Если они вернутся, то это должно произойти благодаря взаимному росту, а не расчетливой трансформации.",
   },
   {
     id: "rc-16",
-    cognitiveDistortion: "If I find out who they are dating, I will finally be able to move on.",
-    objectiveReality: "Information about their dating life only fuels comparison and resets your healing clock. The key to moving on is focusing on your own life, not their new one.",
+    cognitiveDistortion:
+      "Если я узнаю, с кем они встречаются, я наконец смогу двигаться дальше.",
+    objectiveReality:
+      "Информация об их личной жизни только подпитывает сравнения и обнуляет ваш прогресс исцеления. Ключ к тому, чтобы двигаться дальше — сосредоточиться на своей жизни, а не на их новой.",
   },
   {
     id: "rc-17",
-    cognitiveDistortion: "They were the only person who ever truly 'saw' me.",
-    objectiveReality: "You are a multi-faceted person. While they knew a version of you, many people in your life see and appreciate you, and new people will discover even more depths in the future.",
+    cognitiveDistortion:
+      "Они были единственным человеком, который по-настоящему 'видел' меня.",
+    objectiveReality:
+      "Вы многогранный человек. Хотя они знали одну вашу версию, многие люди в вашей жизни видят и ценят вас, а новые люди откроют в вас еще больше глубины в будущем.",
   },
   {
     id: "rc-18",
-    cognitiveDistortion: "I am too old/damaged/broken to start over again.",
-    objectiveReality: "Healing is not a finite resource. You are growing more resilient through this process. Starting over is an opportunity to build a life that aligns better with who you are now.",
+    cognitiveDistortion:
+      "Я слишком стар/травмирован/сломлен, чтобы начинать всё сначала.",
+    objectiveReality:
+      "Исцеление — это не исчерпаемый ресурс. Проходя через этот процесс, вы становитесь более стойким. Начать сначала — это возможность построить жизнь, которая лучше соответствует тому, кем вы являетесь сейчас.",
   },
   {
     id: "rc-19",
-    cognitiveDistortion: "I have to keep their gifts and photos to honor the 'good times'.",
-    objectiveReality: "If these items trigger pain and obsessive thoughts, they are obstacles to your healing. Honoring the past doesn't mean keeping objects that keep you trapped in grief.",
+    cognitiveDistortion:
+      "Я должен сохранить их подарки и фотографии, чтобы чтить 'хорошие времена'.",
+    objectiveReality:
+      "Если эти предметы вызывают боль и навязчивые мысли, они становятся препятствиями для вашего исцеления. Почитание прошлого не означает хранение вещей, которые держат вас в ловушке горя.",
   },
   {
     id: "rc-20",
-    cognitiveDistortion: "Everyone else's breakup was easier than mine.",
-    objectiveReality: "Grief is a deeply personal and often invisible experience. You cannot compare your internal struggle with someone else's outward appearance. Your pain is valid, but it is not unique.",
+    cognitiveDistortion: "У всех остальных разрыв прошел легче, чем у меня.",
+    objectiveReality:
+      "Горе — это глубоко личный и часто невидимый опыт. Нельзя сравнивать свою внутреннюю борьбу с чужой внешней картинкой. Ваша боль реальна, но вы не одиноки в ней.",
   },
   {
     id: "rc-21",
-    cognitiveDistortion: "I will never feel that 'spark' with anyone else.",
-    objectiveReality: "The 'spark' is often a mix of excitement and anxiety. Healthy, long-term love often feels more like peace and security. You will experience many types of connection in the future.",
+    cognitiveDistortion: "Я никогда больше ни с кем не почувствую эту 'искру'.",
+    objectiveReality:
+      "'Искра' — это часто смесь волнения и тревоги. Здоровая, долгосрочная любовь чаще ощущается как покой и безопасность. В будущем вы испытаете много разных видов привязанности.",
   },
   {
     id: "rc-22",
-    cognitiveDistortion: "If I had just done one thing differently, we would still be together.",
-    objectiveReality: "Relationships are complex ecosystems. No single action or word is responsible for a breakup. It was a culmination of dynamics that were no longer sustainable.",
+    cognitiveDistortion:
+      "Если бы я только сделал(а) одну вещь по-другому, мы бы всё еще были вместе.",
+    objectiveReality:
+      "Отношения — это сложная экосистема. Ни одно действие или слово не несет полной ответственности за разрыв. Это была кульминация динамики, которая больше не могла существовать.",
   },
   {
     id: "rc-23",
-    cognitiveDistortion: "Being alone means I am unlovable.",
-    objectiveReality: "Being single is a relationship status, not a reflection of your worth. Solitude is a chance to cultivate self-love and strengthen your foundation for future connections.",
+    cognitiveDistortion: "Быть одному означает, что меня невозможно любить.",
+    objectiveReality:
+      "Одиночество — это статус отношений, а не отражение вашей ценности. Это время — шанс взрастить любовь к себе и укрепить фундамент для будущих связей.",
   },
   {
     id: "rc-24",
-    cognitiveDistortion: "I have to know what they are thinking about me right now.",
-    objectiveReality: "Their thoughts are private and outside of your control. Obsessing over them keeps you mentally tethered to someone who is no longer part of your daily life.",
+    cognitiveDistortion:
+      "Мне нужно знать, что они думают обо мне прямо сейчас.",
+    objectiveReality:
+      "Их мысли приватны и находятся вне вашего контроля. Зацикленность на них удерживает вас в ментальной зависимости от того, кто больше не является частью вашей повседневной жизни.",
   },
   {
     id: "rc-25",
-    cognitiveDistortion: "The silence from them means they never cared at all.",
-    objectiveReality: "Silence is often a boundary, not a lack of care. Both of you need space to heal. Their silence is a sign that the relationship has ended, not that it was meaningless.",
+    cognitiveDistortion: "Их молчание означает, что им вообще было плевать.",
+    objectiveReality:
+      "Молчание — это часто граница, а не отсутствие заботы. Вам обоим нужно пространство для исцеления. Их молчание — знак того, что отношения закончились, а не того, что они были бессмысленными.",
   },
 ];
 
@@ -549,11 +572,11 @@ export const db = {
     const stored = localStorage.getItem("ncs_cards");
     if (!stored) return DEFAULT_REALITY_CHECKS;
     const cards: RealityCheckCard[] = JSON.parse(stored);
-    
+
     // Merge defaults to ensure new system cards are added for existing users
     const merged = [...DEFAULT_REALITY_CHECKS];
-    cards.forEach(card => {
-      if (!merged.find(m => m.id === card.id)) {
+    cards.forEach((card) => {
+      if (!merged.find((m) => m.id === card.id)) {
         merged.push(card);
       }
     });
@@ -851,14 +874,17 @@ export const db = {
       return defaultState;
     }
   },
-  updateGamification: (type: "journal_count" | "urge_intercepts" | "protection_mode", value: number = 1) => {
+  updateGamification: (
+    type: "journal_count" | "urge_intercepts" | "protection_mode",
+    value: number = 1,
+  ) => {
     const state = db.getGamificationState();
     const now = Date.now();
     const oneDay = 24 * 60 * 60 * 1000;
 
     if (type === "journal_count") state.totalJournalEntries += value;
     if (type === "urge_intercepts") state.totalUrgeIntercepts += value;
-    
+
     // Streak logic
     if (state.lastActionTimestamp) {
       const last = new Date(state.lastActionTimestamp).setHours(0, 0, 0, 0);
@@ -895,7 +921,11 @@ export const db = {
 
     // Sync to Firebase
     if (auth.currentUser) {
-      firebaseService.updateUserProfile(auth.currentUser.uid, state, "User_" + auth.currentUser.uid.slice(0, 4));
+      firebaseService.updateUserProfile(
+        auth.currentUser.uid,
+        state,
+        "User_" + auth.currentUser.uid.slice(0, 4),
+      );
     }
   },
 

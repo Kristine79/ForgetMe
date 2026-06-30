@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Lock, Delete, ShieldAlert } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { useTranslation } from "react-i18next";
+import { Logo } from "./Logo";
 
 interface PINLockProps {
   storedHash: string;
@@ -158,20 +159,7 @@ export default function PINLock({ storedHash, onUnlock }: PINLockProps) {
       )}
 
       <div className="mt-auto text-center text-sm text-zinc-600 flex items-center justify-center gap-1.5">
-        <span className="flex items-center">
-          <span className="font-sans font-medium">Forget</span>
-          <motion.span
-            animate={{ opacity: [1, 0.4, 1], scale: [1, 1.1, 1] }}
-            transition={{
-              duration: 3.5,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-            className="text-purple-400 font-display lowercase ml-0.5"
-          >
-            me
-          </motion.span>
-        </span>
+        <Logo size="sm" className="inline-flex" />
         <span>🛡️ • {t("Privacy First Local Mode", "Приватный локальный режим")}</span>
       </div>
     </div>

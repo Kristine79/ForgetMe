@@ -145,3 +145,12 @@
 .animate-float {
   animation: emoji-float 3s ease-in-out infinite;
 }
+
+/* Скрытие скроллбара */
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+.scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}

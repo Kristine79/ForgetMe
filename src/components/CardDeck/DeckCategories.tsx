@@ -2,6 +2,12 @@ import React from "react";
 import { ArrowRight } from "lucide-react";
 import { CATEGORIES } from "../../data/cardDecks";
 import type { CardCategory } from "../../types/cardDeck";
+import * as Icons from "lucide-react";
+
+const CategoryIcon = ({ iconName, className = "w-6 h-6" }: { iconName: string; className?: string }) => {
+  const Icon = (Icons as any)[iconName] || Icons.HelpCircle;
+  return <Icon className={className} strokeWidth={1.5} />;
+};
 
 const Badge = ({ children, variant, className, ...props }: any) => {
   return (
@@ -57,8 +63,8 @@ export const DeckCategories: React.FC<DeckCategoriesProps> = ({
             >
               <div className={`absolute inset-0 bg-purple-500/10 ${isSelected ? "opacity-100" : "opacity-0 group-hover:opacity-100"} transition-opacity`} />
               <div className="flex items-start gap-2 relative z-10">
-                <div className={`text-3xl ${isSelected ? "" : "opacity-80"}`}>
-                  {cat.emoji}
+                <div className={`flex items-center justify-center p-2 rounded-xl bg-purple-500/10 ${isSelected ? "" : "opacity-80"}`}>
+                  <CategoryIcon iconName={cat.icon || ""} className={`w-7 h-7 ${isSelected ? "text-purple-400" : "text-zinc-400"}`} />
                 </div>
                 <div className="flex-1 min-w-0">
                   <h4
@@ -95,7 +101,9 @@ export const DeckCategories: React.FC<DeckCategoriesProps> = ({
         onClick={() => onSelectCategory("custom")}
       >
         <div className="flex items-start gap-2">
-          <div className="text-3xl">✨</div>
+          <div className="flex items-center justify-center p-2 rounded-xl bg-purple-500/10">
+            <CategoryIcon iconName="Sparkles" className={`w-7 h-7 ${selectedCategory === "custom" ? "text-purple-400" : "text-zinc-400"}`} />
+          </div>
           <div className="flex-1">
             <h4 className="font-semibold text-base">Мои карты</h4>
             <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-0.5">

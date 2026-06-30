@@ -44,7 +44,7 @@ export const AchievementsTab: React.FC = () => {
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 relative z-10">
           {[
-            { icon: Calendar, label: "Стрик", value: `${state.currentStreak} дн.`, color: "text-brand" },
+            { icon: Calendar, label: "Стрик", value: `${state.currentStreak} дней`, color: "text-brand" },
             { icon: Star, label: "Записи", value: state.totalJournalEntries, color: "text-brand" },
             { icon: ShieldCheck, label: "Срывы", value: state.totalUrgeIntercepts, color: "text-brand" },
             { icon: Medal, label: "Ачивки", value: state.unlockedAchievements.length, color: "text-brand" },

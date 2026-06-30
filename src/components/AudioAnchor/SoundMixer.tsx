@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { BUILT_IN_SOUNDS } from "../../data/soundscapes";
 import type { SoundType, MixLayer, AudioAnchor } from "../../types/audioAnchor";
+import { LucideEmoji } from "../LucideEmoji";
 
 // Inline UI components
 const Card = React.forwardRef<
@@ -200,7 +201,12 @@ export const SoundMixer: React.FC<SoundMixerProps> = ({ onSave, onClose }) => {
                   <Card key={index} className="p-3">
                     <div className="flex items-center justify-between mb-2">
                       <div className="flex items-center gap-2">
-                        <span className="text-xl">{sound?.emoji || "🎵"}</span>
+                        <div className="p-1.5 rounded-lg bg-brand/10">
+                          <LucideEmoji
+                            emoji={sound?.emoji || "🎵"}
+                            className="w-5 h-5 text-brand"
+                          />
+                        </div>
                         <select
                           className="text-sm rounded border p-1 bg-white dark:bg-gray-800"
                           value={layer.soundId}
@@ -231,7 +237,10 @@ export const SoundMixer: React.FC<SoundMixerProps> = ({ onSave, onClose }) => {
                     <div className="space-y-2">
                       {/* Громкость */}
                       <div className="flex items-center gap-2">
-                        <Volume2 strokeWidth={1.5} className="w-3 h-3 text-zinc-400 flex-shrink-0" />
+                        <Volume2
+                          strokeWidth={1.5}
+                          className="w-3 h-3 text-zinc-400 flex-shrink-0"
+                        />
                         <Slider
                           value={[layer.volume * 100]}
                           max={100}

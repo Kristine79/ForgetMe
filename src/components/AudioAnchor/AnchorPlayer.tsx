@@ -37,12 +37,9 @@ const Button = ({ children, variant, size, className, ...props }: any) => {
   const base =
     "inline-flex items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50";
   const variants: any = {
-    ghost:
-      "hover:bg-bg-inner text-text-main/70 hover:text-text-main",
-    outline:
-      "border border-white/5 hover:bg-bg-inner",
-    default:
-      "bg-brand text-white hover:bg-brand-dark",
+    ghost: "hover:bg-bg-inner text-text-main/70 hover:text-text-main",
+    outline: "border border-white/5 hover:bg-bg-inner",
+    default: "bg-brand text-white hover:bg-brand-dark",
   };
   const sizes: any = {
     sm: "h-9 px-3 text-sm",
@@ -167,7 +164,10 @@ export const AnchorPlayer: React.FC<AnchorPlayerProps> = ({
             )}
           </div>
           <div className="flex items-center gap-2 mt-0.5">
-            <Badge variant="outline" className="text-[10px] text-text-main/40 border-white/5">
+            <Badge
+              variant="outline"
+              className="text-[10px] text-text-main/40 border-white/5"
+            >
               {TYPE_ICONS[anchor.type]}
               <span className="ml-1">{TYPE_LABELS[anchor.type]}</span>
             </Badge>
@@ -188,7 +188,9 @@ export const AnchorPlayer: React.FC<AnchorPlayerProps> = ({
             className="h-8 w-8 p-0 cursor-pointer"
             onClick={onFavorite}
           >
-            <Heart strokeWidth={1.5} className={`w-4 h-4 ${anchor.isFavorite ? "fill-rose-500 text-rose-500" : "text-text-main/30"}`}
+            <Heart
+              strokeWidth={1.5}
+              className={`w-4 h-4 ${anchor.isFavorite ? "fill-rose-500 text-rose-500" : "text-text-main/30"}`}
             />
           </Button>
           <Button
@@ -198,9 +200,15 @@ export const AnchorPlayer: React.FC<AnchorPlayerProps> = ({
             onClick={() => setIsExpanded(!isExpanded)}
           >
             {isExpanded ? (
-              <ChevronUp strokeWidth={1.5} className="w-4 h-4 text-text-main/30" />
+              <ChevronUp
+                strokeWidth={1.5}
+                className="w-4 h-4 text-text-main/30"
+              />
             ) : (
-              <ChevronDown strokeWidth={1.5} className="w-4 h-4 text-text-main/30" />
+              <ChevronDown
+                strokeWidth={1.5}
+                className="w-4 h-4 text-text-main/30"
+              />
             )}
           </Button>
         </div>
