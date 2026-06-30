@@ -6,7 +6,7 @@
 ![License](https://img.shields.io/badge/License-Proprietary-red)
 ![Status](https://img.shields.io/badge/Status-Active-brightgreen)
 
-**Забудь бывшего.** ForgetMe is a dedicated sanctuary designed to help you enforce No Contact and build resilience during breakup recovery. With AI-powered coaching, emotional tracking, gamification, and healing tools, you're never alone in your journey.
+ForgetMe is a dedicated sanctuary designed to help you enforce No Contact and build resilience during breakup recovery. With AI-powered coaching, emotional tracking, gamification, and healing tools, you're never alone in your journey.
 
 🌐 **Live App:** https://forgetme.vercel.app
 
