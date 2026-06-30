@@ -1,4 +1,4 @@
-# Forgethim – No Contact Shield
+# ForgetMe
 
 > A compassionate mental health app for breakup recovery and enforcing No Contact protocols.
 
@@ -6,9 +6,9 @@
 ![License](https://img.shields.io/badge/License-Proprietary-red)
 ![Status](https://img.shields.io/badge/Status-Active-brightgreen)
 
-**Забудь бывшего.** Forgethim is a dedicated sanctuary designed to help you enforce No Contact and build resilience during breakup recovery. With AI-powered coaching, emotional tracking, gamification, and healing tools, you're never alone in your journey.
+**Забудь бывшего.** ForgetMe is a dedicated sanctuary designed to help you enforce No Contact and build resilience during breakup recovery. With AI-powered coaching, emotional tracking, gamification, and healing tools, you're never alone in your journey.
 
-🌐 **Live App:** https://forgethim.vercel.app
+🌐 **Live App:** https://forgetme.vercel.app
 
 ---
 
@@ -61,7 +61,7 @@
 
 1. **Clone the repo**
    ```bash
-   git clone https://github.com/Kristine79/Forgethim.git
+   git clone https://github.com/Kristine79/Forgetme.git
    cd Forgethim
    ```
 
