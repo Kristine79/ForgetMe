@@ -787,12 +787,12 @@ export default function UrgeIntercept({ onBack }: UrgeInterceptProps) {
                   "How strong is the urge now? (1-10)",
                 )}
               </label>
-              <div className="flex gap-1.5">
+              <div className="grid grid-cols-5 gap-2">
                 {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((num) => (
                   <button
                     key={num}
                     onClick={() => setPostIntensity(num)}
-                    className={`flex-1 py-1.5 rounded-xl text-sm font-semibold transition-all ${
+                    className={`min-h-[44px] rounded-xl text-sm font-semibold transition-all ${
                       postIntensity === num
                         ? "bg-brand text-white"
                         : "bg-bg-inner text-text-main/50 hover:bg-bg-inner/80"

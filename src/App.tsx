@@ -349,7 +349,7 @@ export default function App() {
   ];
 
   return (
-    <div className="min-h-screen bg-bg-app text-text-main font-sans selection:bg-brand/30 selection:text-brand flex flex-col pb-20 relative overflow-x-hidden">
+    <div className="min-h-screen bg-bg-app text-text-main font-sans selection:bg-brand/30 selection:text-brand flex flex-col pb-[calc(5rem+env(safe-area-inset-bottom))] relative overflow-x-hidden">
       <AnimatePresence>
         {showOnboarding && (
           <Onboarding 
@@ -362,7 +362,7 @@ export default function App() {
       </AnimatePresence>
       <div className="relative z-10 flex flex-col min-h-screen">
         {getAppMode() === "demo" && (
-          <div className="sticky top-0 z-50 bg-amber-500/15 border-b border-amber-500/20 px-4 py-2 text-center text-xs font-semibold text-amber-300">
+          <div className="sticky top-0 z-50 bg-amber-500/15 border-b border-amber-500/20 px-4 py-2 text-center text-xs font-semibold text-amber-300 pt-[calc(env(safe-area-inset-top)+0.5rem)]">
             Демонстрационный режим. Изменения не затрагивают ваши реальные данные.
           </div>
         )}
@@ -375,7 +375,7 @@ export default function App() {
         </a>
 
         {/* App Header */}
-        <header className="sticky top-0 z-40 bg-bg-app/80 backdrop-blur-md border-b border-zinc-800/80 px-4 py-3 flex items-center justify-between">
+        <header className={`sticky top-0 z-40 bg-bg-app/80 backdrop-blur-md border-b border-zinc-800/80 px-4 pb-3 flex items-center justify-between ${getAppMode() === "demo" ? "pt-3" : "pt-[calc(env(safe-area-inset-top)+0.75rem)]"}`}>
           <div
             className="flex items-center gap-2 cursor-pointer"
             onClick={() => setActiveTab("home")}
@@ -606,7 +606,7 @@ export default function App() {
         )}
 
         {/* Bottom Navigation */}
-        <nav className="fixed bottom-0 left-0 right-0 z-40 bg-bg-card shadow-[0_-4px_20px_rgba(0,0,0,0.5)] border-none">
+        <nav className="fixed bottom-0 left-0 right-0 z-40 bg-bg-card shadow-[0_-4px_20px_rgba(0,0,0,0.5)] border-none pb-[env(safe-area-inset-bottom)]">
           <div className="flex items-center justify-around px-1 py-1">
             {[
               { id: "home", icon: Shield, label: t("Home", "Главная") },
