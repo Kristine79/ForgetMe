@@ -44,7 +44,7 @@ import { HomeTab } from "./components/HomeTab";
 import { RecoveryTab } from "./components/RecoveryTab";
 import { FAQTab } from "./components/FAQTab";
 import { Logo } from "./components/Logo";
-import { db, subscribe } from "./utils/db";
+import { db, subscribe, getAppMode } from "./utils/db";
 import { PinSettings, TriggerDomain, ProtectionModeState } from "./types";
 import { motion, AnimatePresence } from "motion/react";
 import { useTranslation } from "react-i18next";
@@ -96,7 +96,7 @@ export default function App() {
   const [isCoachMinimized, setIsCoachMinimized] = useState(true);
   const [readingLetter, setReadingLetter] = useState<any>(null);
 
-  // Intercept state
+  // Intercept / SOS state
   const [interceptActive, setInterceptActive] = useState<boolean>(false);
   const [interceptUrl, setInterceptUrl] = useState<string | null>(null);
 
@@ -110,8 +110,16 @@ export default function App() {
   const [countdownStr, setCountdownStr] = useState<string>("");
 
   useEffect(() => {
-    // Firebase Auth sync
-    const unsubAuth = onAuthStateChanged(auth, async (user) => {
+    // Firebase Auth sync (disabled in demo mode)
+    let unsubAuth = () => {};
+    if (getAppMode() === "demo") {
+      if (localStorage.getItem("coachTooltipDismissed") !== "true") {
+        const timer = setTimeout(() => setShowCoachTooltip(true), 3000);
+        return () => clearTimeout(timer);
+      }
+      return;
+    }
+    unsubAuth = onAuthStateChanged(auth, async (user) => {
       if (user) {
         const state = db.getGamificationState();
         await firebaseService.updateUserProfile(user.uid, state, "User_" + user.uid.slice(0, 4));
@@ -247,6 +255,11 @@ export default function App() {
     setInterceptActive(true);
   };
 
+  const handleOpenSOS = () => {
+    setInterceptUrl(null);
+    setInterceptActive(true);
+  };
+
   const finishIntercept = () => {
     setInterceptActive(false);
     setInterceptUrl(null);
@@ -348,6 +361,11 @@ export default function App() {
         )}
       </AnimatePresence>
       <div className="relative z-10 flex flex-col min-h-screen">
+        {getAppMode() === "demo" && (
+          <div className="sticky top-0 z-50 bg-amber-500/15 border-b border-amber-500/20 px-4 py-2 text-center text-xs font-semibold text-amber-300">
+            Демонстрационный режим. Изменения не затрагивают ваши реальные данные.
+          </div>
+        )}
         {/* Skip to Content */}
         <a
           href="#main-content"
@@ -466,6 +484,7 @@ export default function App() {
                     countdownStr={countdownStr}
                     onTriggerClick={handleTriggerClick}
                     onNavigate={setActiveTab}
+                    onOpenSOS={handleOpenSOS}
                   />
                 )}
                 {activeTab === "garden" && <GardenTab />}

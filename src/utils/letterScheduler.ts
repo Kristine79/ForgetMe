@@ -163,8 +163,9 @@ export const letterScheduler = {
   async cleanOldDeliveries(): Promise<void> {
     const thirtyDaysAgo = Date.now() - 30 * 24 * 60 * 60 * 1000;
     const all = db.getLetterDeliveries() as ScheduledDelivery[];
-    const toKeep = all.filter((d) => d.deliveryDate >= thirtyDaysAgo);
-
-    localStorage.setItem("ncs_letterDeliveries", JSON.stringify(toKeep));
+    const toRemove = all.filter((d) => d.deliveryDate < thirtyDaysAgo);
+    for (const item of toRemove) {
+      db.deleteLetterDelivery(item.letterId);
+    }
   },
 };

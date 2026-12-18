@@ -13,7 +13,34 @@ import { processGardenAction } from "./gardenEngine";
 import { checkAchievements } from "./gamification";
 import { firebaseService } from "../services/firebaseService";
 import { auth } from "../lib/firebase";
+import { toDemoKey } from "./storageKeys";
+import { getAppMode, getAppRuntimeMeta, setAppMode, type AppMode, type AppRuntimeMeta } from "./appMode";
+export { getAppMode, getAppRuntimeMeta, setAppMode };
+export type { AppMode, AppRuntimeMeta };
 
+function k(realKey: string): string {
+  return getAppMode() === "demo" ? toDemoKey(realKey) : realKey;
+}
+
+function realK(realKey: string): string { return realKey; }
+
+const USER_DATA_KEYS = [
+  "ncs_urges",
+  "ncs_journals",
+  "ncs_cards",
+  "ncs_contacts",
+  "ncs_triggers",
+  "ncs_pin",
+  "ncs_protection",
+  "ncs_plans",
+  "ncs_garden",
+  "ncs_futureLetters",
+  "ncs_letterDeliveries",
+  "ncs_triggerZones",
+  "ncs_locationRecords",
+  "ncs_audioAnchors",
+  "ncs_gamification",
+] as const;
 // Simple pub/sub system to notify components when data changes
 type DBEvent =
   | "urges"
@@ -428,81 +455,64 @@ function generateDemoJournals(): JournalEntry[] {
 
 // Storage Helpers
 export const db = {
-  // Initialize storage with seeds if empty
+  // Initialize storage for current mode. Real mode NEVER seeds demo history.
   init: () => {
-    const urgesExist = localStorage.getItem("ncs_urges");
-    if (!urgesExist) {
-      localStorage.setItem("ncs_urges", JSON.stringify(generateDemoUrges()));
-      localStorage.setItem(
-        "ncs_journals",
-        JSON.stringify(generateDemoJournals()),
-      );
-      localStorage.setItem(
-        "ncs_contacts",
-        JSON.stringify([
-          {
-            id: "c-1",
-            name: "Sarah (Best Friend)",
-            phone: "555-0192",
-            relationship: "Best Friend",
-          },
-          {
-            id: "c-2",
-            name: "David (Brother)",
-            phone: "555-0143",
-            relationship: "Sibling",
-          },
-        ]),
-      );
-      localStorage.setItem("ncs_cards", JSON.stringify(DEFAULT_REALITY_CHECKS));
-      localStorage.setItem("ncs_triggers", JSON.stringify(DEFAULT_TRIGGERS));
-      localStorage.setItem(
-        "ncs_pin",
-        JSON.stringify({ isEnabled: false, pinHash: "" }),
-      );
-      localStorage.setItem(
-        "ncs_protection",
-        JSON.stringify({
-          isActive: false,
-          expiresAt: null,
-          durationHours: null,
-        }),
-      );
-      localStorage.setItem("ncs_plans", JSON.stringify([]));
-      localStorage.setItem(
-        "ncs_garden",
-        JSON.stringify({
-          plants: [],
-          totalSuccessfulIntercepts: 0,
-          totalJournalEntries: 0,
-          longestStreak: 0,
-          currentStreak: 0,
-          unlockedSpecies: ["lotus"],
-          gardenLevel: 1,
-        }),
-      );
-      localStorage.setItem("ncs_futureLetters", JSON.stringify([]));
-      localStorage.setItem("ncs_letterDeliveries", JSON.stringify([]));
-      localStorage.setItem("ncs_triggerZones", JSON.stringify([]));
-      localStorage.setItem("ncs_locationRecords", JSON.stringify([]));
-      localStorage.setItem("ncs_audioAnchors", JSON.stringify([]));
-      localStorage.setItem(
-        "ncs_gamification",
-        JSON.stringify({
-          totalJournalEntries: 0,
-          totalUrgeIntercepts: 0,
-          currentStreak: 0,
-          longestStreak: 0,
-          lastActionTimestamp: null,
-          unlockedAchievements: [],
-        }),
-      );
+    if (getAppMode() === "demo") {
+      db.initDemoSeed();
+      return;
     }
+    db.initRealEmpty();
+  },
+
+  initRealEmpty: () => {
+    const ensure = (key: string, value: unknown) => {
+      if (localStorage.getItem(realK(key)) === null) localStorage.setItem(realK(key), JSON.stringify(value));
+    };
+    ensure("ncs_urges", []);
+    ensure("ncs_journals", []);
+    ensure("ncs_contacts", []);
+    ensure("ncs_cards", DEFAULT_REALITY_CHECKS);
+    ensure("ncs_triggers", DEFAULT_TRIGGERS);
+    ensure("ncs_pin", { isEnabled: false, pinHash: "" });
+    ensure("ncs_protection", { isActive: false, expiresAt: null, durationHours: null });
+    ensure("ncs_plans", []);
+    ensure("ncs_garden", { plants: [], totalSuccessfulIntercepts: 0, totalJournalEntries: 0, longestStreak: 0, currentStreak: 0, unlockedSpecies: ["lotus"], gardenLevel: 1 });
+    ensure("ncs_futureLetters", []);
+    ensure("ncs_letterDeliveries", []);
+    ensure("ncs_triggerZones", []);
+    ensure("ncs_locationRecords", []);
+    ensure("ncs_audioAnchors", []);
+    ensure("ncs_gamification", { totalJournalEntries: 0, totalUrgeIntercepts: 0, currentStreak: 0, longestStreak: 0, lastActionTimestamp: null, unlockedAchievements: [] });
+  },
+
+  initDemoSeed: () => {
+    const ensure = (key: string, value: unknown) => {
+      const dk = toDemoKey(key);
+      if (localStorage.getItem(dk) === null) localStorage.setItem(dk, JSON.stringify(value));
+    };
+    ensure("ncs_urges", generateDemoUrges());
+    ensure("ncs_journals", generateDemoJournals());
+    ensure("ncs_contacts", [
+      { id: "c-1", name: "Sarah (Best Friend)", phone: "555-0192", relationship: "Best Friend" },
+      { id: "c-2", name: "David (Brother)", phone: "555-0143", relationship: "Sibling" },
+    ]);
+    ensure("ncs_cards", DEFAULT_REALITY_CHECKS);
+    ensure("ncs_triggers", DEFAULT_TRIGGERS);
+    ensure("ncs_pin", { isEnabled: false, pinHash: "" });
+    ensure("ncs_protection", { isActive: false, expiresAt: null, durationHours: null });
+    ensure("ncs_plans", []);
+    ensure("ncs_garden", { plants: [], totalSuccessfulIntercepts: 0, totalJournalEntries: 0, longestStreak: 0, currentStreak: 0, unlockedSpecies: ["lotus"], gardenLevel: 1 });
+    ensure("ncs_futureLetters", []);
+    ensure("ncs_letterDeliveries", []);
+    ensure("ncs_triggerZones", []);
+    ensure("ncs_locationRecords", []);
+    ensure("ncs_audioAnchors", []);
+    ensure("ncs_gamification", { totalJournalEntries: 0, totalUrgeIntercepts: 0, currentStreak: 0, longestStreak: 0, lastActionTimestamp: null, unlockedAchievements: [] });
   },
 
   // Urges
   getUrges: (): UrgeEvent[] => {
-    return JSON.parse(localStorage.getItem("ncs_urges") || "[]");
+    return JSON.parse(localStorage.getItem(k("ncs_urges")) || "[]");
   },
   saveUrge: (
     urge: Omit<UrgeEvent, "id" | "timestamp"> & {
@@ -523,11 +533,11 @@ export const db = {
       notes: urge.notes,
     };
     list.unshift(newUrge);
-    localStorage.setItem("ncs_urges", JSON.stringify(list));
+    localStorage.setItem(k("ncs_urges"), JSON.stringify(list));
     notify("urges");
 
-    // Sync to Firebase
-    if (auth.currentUser) {
+    // Sync to Firebase (real mode only)
+    if (getAppMode() !== "demo" && auth.currentUser) {
       firebaseService.addUrge(auth.currentUser.uid, newUrge);
     }
 
@@ -537,7 +547,7 @@ export const db = {
 
   // Journals
   getJournals: (): JournalEntry[] => {
-    return JSON.parse(localStorage.getItem("ncs_journals") || "[]");
+    return JSON.parse(localStorage.getItem(k("ncs_journals")) || "[]");
   },
   saveJournal: (entry: Omit<JournalEntry, "id" | "timestamp">) => {
     const list = db.getJournals();
@@ -550,11 +560,11 @@ export const db = {
       notes: entry.notes,
     };
     list.unshift(newEntry);
-    localStorage.setItem("ncs_journals", JSON.stringify(list));
+    localStorage.setItem(k("ncs_journals"), JSON.stringify(list));
     notify("journals");
 
-    // Sync to Firebase
-    if (auth.currentUser) {
+    // Sync to Firebase (real mode only)
+    if (getAppMode() !== "demo" && auth.currentUser) {
       firebaseService.addJournal(auth.currentUser.uid, newEntry);
     }
 
@@ -563,13 +573,13 @@ export const db = {
   },
   deleteJournal: (id: string) => {
     const list = db.getJournals().filter((x) => x.id !== id);
-    localStorage.setItem("ncs_journals", JSON.stringify(list));
+    localStorage.setItem(k("ncs_journals"), JSON.stringify(list));
     notify("journals");
   },
 
   // Reality Checks
   getCards: (): RealityCheckCard[] => {
-    const stored = localStorage.getItem("ncs_cards");
+    const stored = localStorage.getItem(k("ncs_cards"));
     if (!stored) return DEFAULT_REALITY_CHECKS;
     const cards: RealityCheckCard[] = JSON.parse(stored);
 
@@ -591,18 +601,18 @@ export const db = {
       isCustom: true,
     };
     list.push(newCard);
-    localStorage.setItem("ncs_cards", JSON.stringify(list));
+    localStorage.setItem(k("ncs_cards"), JSON.stringify(list));
     notify("cards");
   },
   deleteCard: (id: string) => {
     const list = db.getCards().filter((x) => x.id !== id);
-    localStorage.setItem("ncs_cards", JSON.stringify(list));
+    localStorage.setItem(k("ncs_cards"), JSON.stringify(list));
     notify("cards");
   },
 
   // Support Contacts
   getContacts: (): SupportContact[] => {
-    return JSON.parse(localStorage.getItem("ncs_contacts") || "[]");
+    return JSON.parse(localStorage.getItem(k("ncs_contacts")) || "[]");
   },
   saveContact: (contact: Omit<SupportContact, "id"> & { id?: string }) => {
     const list = db.getContacts();
@@ -620,18 +630,18 @@ export const db = {
         relationship: contact.relationship,
       });
     }
-    localStorage.setItem("ncs_contacts", JSON.stringify(list));
+    localStorage.setItem(k("ncs_contacts"), JSON.stringify(list));
     notify("contacts");
   },
   deleteContact: (id: string) => {
     const list = db.getContacts().filter((c) => c.id !== id);
-    localStorage.setItem("ncs_contacts", JSON.stringify(list));
+    localStorage.setItem(k("ncs_contacts"), JSON.stringify(list));
     notify("contacts");
   },
 
   // Trigger Domains
   getTriggers: (): TriggerDomain[] => {
-    const stored = localStorage.getItem("ncs_triggers");
+    const stored = localStorage.getItem(k("ncs_triggers"));
     if (!stored) return DEFAULT_TRIGGERS;
     return JSON.parse(stored);
   },
@@ -644,26 +654,26 @@ export const db = {
       delaySeconds: trigger.delaySeconds,
     };
     list.push(newTrig);
-    localStorage.setItem("ncs_triggers", JSON.stringify(list));
+    localStorage.setItem(k("ncs_triggers"), JSON.stringify(list));
     notify("triggers");
   },
   deleteTrigger: (id: string) => {
     const list = db.getTriggers().filter((t) => t.id !== id);
-    localStorage.setItem("ncs_triggers", JSON.stringify(list));
+    localStorage.setItem(k("ncs_triggers"), JSON.stringify(list));
     notify("triggers");
   },
 
   // Protection Mode
   getProtectionState: (): ProtectionModeState => {
     const empty = { isActive: false, expiresAt: null, durationHours: null };
-    const stored = localStorage.getItem("ncs_protection");
+    const stored = localStorage.getItem(k("ncs_protection"));
     if (!stored) return empty;
     const state = JSON.parse(stored) as ProtectionModeState;
 
     // Check if expired
     if (state.isActive && state.expiresAt && Date.now() > state.expiresAt) {
       const expiredState = empty;
-      localStorage.setItem("ncs_protection", JSON.stringify(expiredState));
+      localStorage.setItem(k("ncs_protection"), JSON.stringify(expiredState));
       return expiredState;
     }
     return state;
@@ -671,11 +681,11 @@ export const db = {
   setProtectionState: (hours: number | null) => {
     if (hours === null) {
       const cleared = { isActive: false, expiresAt: null, durationHours: null };
-      localStorage.setItem("ncs_protection", JSON.stringify(cleared));
+      localStorage.setItem(k("ncs_protection"), JSON.stringify(cleared));
     } else {
       const expiresAt = Date.now() + hours * 60 * 60 * 1000;
       const state = { isActive: true, expiresAt, durationHours: hours };
-      localStorage.setItem("ncs_protection", JSON.stringify(state));
+      localStorage.setItem(k("ncs_protection"), JSON.stringify(state));
 
       const gardenState = db.getGardenState();
       const result = processGardenAction("protection_activated", gardenState);
@@ -690,27 +700,27 @@ export const db = {
   // PIN
   getPinSettings: (): PinSettings => {
     return JSON.parse(
-      localStorage.getItem("ncs_pin") || '{"isEnabled":false,"pinHash":""}',
+      localStorage.getItem(k("ncs_pin")) || '{"isEnabled":false,"pinHash":""}',
     );
   },
   setPinSettings: (settings: PinSettings) => {
-    localStorage.setItem("ncs_pin", JSON.stringify(settings));
+    localStorage.setItem(k("ncs_pin"), JSON.stringify(settings));
     notify("pin");
   },
 
   // Anti Relapse Plans
   getPlans: (): AntiRelapsePlan[] => {
-    return JSON.parse(localStorage.getItem("ncs_plans") || "[]");
+    return JSON.parse(localStorage.getItem(k("ncs_plans")) || "[]");
   },
   savePlan: (plan: AntiRelapsePlan) => {
     const list = db.getPlans();
     list.unshift(plan);
-    localStorage.setItem("ncs_plans", JSON.stringify(list));
+    localStorage.setItem(k("ncs_plans"), JSON.stringify(list));
     notify("plans");
   },
   deletePlan: (id: string) => {
     const list = db.getPlans().filter((p) => p.id !== id);
-    localStorage.setItem("ncs_plans", JSON.stringify(list));
+    localStorage.setItem(k("ncs_plans"), JSON.stringify(list));
     notify("plans");
   },
 
@@ -726,7 +736,7 @@ export const db = {
       gardenLevel: 1,
     };
     try {
-      const stored = localStorage.getItem("ncs_garden");
+      const stored = localStorage.getItem(k("ncs_garden"));
       return stored ? JSON.parse(stored) : defaultGardenState;
     } catch {
       return defaultGardenState;
@@ -757,18 +767,18 @@ export const db = {
       current.gardenLevel += 1;
     }
 
-    localStorage.setItem("ncs_garden", JSON.stringify(current));
+    localStorage.setItem(k("ncs_garden"), JSON.stringify(current));
     notify("garden");
   },
 
   // Future Letters
   getFutureLetters: (): any[] => {
-    return JSON.parse(localStorage.getItem("ncs_futureLetters") || "[]");
+    return JSON.parse(localStorage.getItem(k("ncs_futureLetters")) || "[]");
   },
   saveFutureLetter: (letter: any) => {
     const list = db.getFutureLetters();
     list.unshift(letter);
-    localStorage.setItem("ncs_futureLetters", JSON.stringify(list));
+    localStorage.setItem(k("ncs_futureLetters"), JSON.stringify(list));
     notify("futureLetters");
   },
   updateFutureLetter: (id: string, updates: any) => {
@@ -776,36 +786,36 @@ export const db = {
     const idx = list.findIndex((l: any) => l.id === id);
     if (idx !== -1) {
       list[idx] = { ...list[idx], ...updates };
-      localStorage.setItem("ncs_futureLetters", JSON.stringify(list));
+      localStorage.setItem(k("ncs_futureLetters"), JSON.stringify(list));
       notify("futureLetters");
     }
   },
   deleteFutureLetter: (id: string) => {
     const list = db.getFutureLetters().filter((l: any) => l.id !== id);
-    localStorage.setItem("ncs_futureLetters", JSON.stringify(list));
+    localStorage.setItem(k("ncs_futureLetters"), JSON.stringify(list));
     notify("futureLetters");
   },
   getLetterDeliveries: (): any[] => {
-    return JSON.parse(localStorage.getItem("ncs_letterDeliveries") || "[]");
+    return JSON.parse(localStorage.getItem(k("ncs_letterDeliveries")) || "[]");
   },
   saveLetterDelivery: (delivery: any) => {
     const list = db.getLetterDeliveries();
     list.push(delivery);
-    localStorage.setItem("ncs_letterDeliveries", JSON.stringify(list));
+    localStorage.setItem(k("ncs_letterDeliveries"), JSON.stringify(list));
   },
   deleteLetterDelivery: (id: string) => {
     const list = db.getLetterDeliveries().filter((d: any) => d.letterId !== id);
-    localStorage.setItem("ncs_letterDeliveries", JSON.stringify(list));
+    localStorage.setItem(k("ncs_letterDeliveries"), JSON.stringify(list));
   },
 
   // Location Triggers
   getTriggerZones: (): any[] => {
-    return JSON.parse(localStorage.getItem("ncs_triggerZones") || "[]");
+    return JSON.parse(localStorage.getItem(k("ncs_triggerZones")) || "[]");
   },
   saveTriggerZone: (zone: any) => {
     const list = db.getTriggerZones();
     list.push(zone);
-    localStorage.setItem("ncs_triggerZones", JSON.stringify(list));
+    localStorage.setItem(k("ncs_triggerZones"), JSON.stringify(list));
     notify("triggerZones");
   },
   updateTriggerZone: (id: string, updates: any) => {
@@ -813,33 +823,33 @@ export const db = {
     const idx = list.findIndex((z: any) => z.id === id);
     if (idx !== -1) {
       list[idx] = { ...list[idx], ...updates };
-      localStorage.setItem("ncs_triggerZones", JSON.stringify(list));
+      localStorage.setItem(k("ncs_triggerZones"), JSON.stringify(list));
       notify("triggerZones");
     }
   },
   deleteTriggerZone: (id: string) => {
     const list = db.getTriggerZones().filter((z: any) => z.id !== id);
-    localStorage.setItem("ncs_triggerZones", JSON.stringify(list));
+    localStorage.setItem(k("ncs_triggerZones"), JSON.stringify(list));
     notify("triggerZones");
   },
 
   getLocationRecords: (): any[] => {
-    return JSON.parse(localStorage.getItem("ncs_locationRecords") || "[]");
+    return JSON.parse(localStorage.getItem(k("ncs_locationRecords")) || "[]");
   },
   saveLocationRecord: (record: any) => {
     const list = db.getLocationRecords();
     list.push(record);
-    localStorage.setItem("ncs_locationRecords", JSON.stringify(list));
+    localStorage.setItem(k("ncs_locationRecords"), JSON.stringify(list));
     notify("locationRecords");
   },
 
   getAudioAnchors: (): any[] => {
-    return JSON.parse(localStorage.getItem("ncs_audioAnchors") || "[]");
+    return JSON.parse(localStorage.getItem(k("ncs_audioAnchors")) || "[]");
   },
   saveAudioAnchor: (anchor: any) => {
     const list = db.getAudioAnchors();
     list.push(anchor);
-    localStorage.setItem("ncs_audioAnchors", JSON.stringify(list));
+    localStorage.setItem(k("ncs_audioAnchors"), JSON.stringify(list));
     notify("audioAnchors");
   },
   updateAudioAnchor: (id: string, updates: any) => {
@@ -847,13 +857,13 @@ export const db = {
     const idx = list.findIndex((a: any) => a.id === id);
     if (idx !== -1) {
       list[idx] = { ...list[idx], ...updates };
-      localStorage.setItem("ncs_audioAnchors", JSON.stringify(list));
+      localStorage.setItem(k("ncs_audioAnchors"), JSON.stringify(list));
       notify("audioAnchors");
     }
   },
   deleteAudioAnchor: (id: string) => {
     const list = db.getAudioAnchors().filter((a: any) => a.id !== id);
-    localStorage.setItem("ncs_audioAnchors", JSON.stringify(list));
+    localStorage.setItem(k("ncs_audioAnchors"), JSON.stringify(list));
     notify("audioAnchors");
   },
 
@@ -868,7 +878,7 @@ export const db = {
       unlockedAchievements: [],
     };
     try {
-      const stored = localStorage.getItem("ncs_gamification");
+      const stored = localStorage.getItem(k("ncs_gamification"));
       return stored ? JSON.parse(stored) : defaultState;
     } catch {
       return defaultState;
@@ -916,11 +926,11 @@ export const db = {
       });
     }
 
-    localStorage.setItem("ncs_gamification", JSON.stringify(state));
+    localStorage.setItem(k("ncs_gamification"), JSON.stringify(state));
     notify("gamification");
 
-    // Sync to Firebase
-    if (auth.currentUser) {
+    // Sync to Firebase (real mode only)
+    if (getAppMode() !== "demo" && auth.currentUser) {
       firebaseService.updateUserProfile(
         auth.currentUser.uid,
         state,
@@ -931,21 +941,26 @@ export const db = {
 
   // Database Management
   exportAllData: (): string => {
+    // Legacy export: real data only, regardless of active mode.
+    const read = (key: string, fallback: unknown) => {
+      const raw = localStorage.getItem(realK(key));
+      return raw ? JSON.parse(raw) : fallback;
+    };
     const data = {
-      urges: db.getUrges(),
-      journals: db.getJournals(),
-      cards: db.getCards(),
-      contacts: db.getContacts(),
-      triggers: db.getTriggers(),
-      pin: db.getPinSettings(),
-      protection: db.getProtectionState(),
-      plans: db.getPlans(),
-      garden: db.getGardenState(),
-      futureLetters: db.getFutureLetters(),
-      letterDeliveries: db.getLetterDeliveries(),
-      triggerZones: db.getTriggerZones(),
-      locationRecords: db.getLocationRecords(),
-      audioAnchors: db.getAudioAnchors(),
+      urges: read("ncs_urges", []),
+      journals: read("ncs_journals", []),
+      cards: read("ncs_cards", DEFAULT_REALITY_CHECKS),
+      contacts: read("ncs_contacts", []),
+      triggers: read("ncs_triggers", DEFAULT_TRIGGERS),
+      pin: read("ncs_pin", { isEnabled: false, pinHash: "" }),
+      protection: read("ncs_protection", { isActive: false, expiresAt: null, durationHours: null }),
+      plans: read("ncs_plans", []),
+      garden: read("ncs_garden", { plants: [], totalSuccessfulIntercepts: 0, totalJournalEntries: 0, longestStreak: 0, currentStreak: 0, unlockedSpecies: ["lotus"], gardenLevel: 1 }),
+      futureLetters: read("ncs_futureLetters", []),
+      letterDeliveries: read("ncs_letterDeliveries", []),
+      triggerZones: read("ncs_triggerZones", []),
+      locationRecords: read("ncs_locationRecords", []),
+      audioAnchors: read("ncs_audioAnchors", []),
     };
     return JSON.stringify(data, null, 2);
   },
@@ -954,22 +969,22 @@ export const db = {
     try {
       const data = JSON.parse(jsonStr);
       if (data.urges)
-        localStorage.setItem("ncs_urges", JSON.stringify(data.urges));
+        localStorage.setItem(k("ncs_urges"), JSON.stringify(data.urges));
       if (data.journals)
-        localStorage.setItem("ncs_journals", JSON.stringify(data.journals));
+        localStorage.setItem(k("ncs_journals"), JSON.stringify(data.journals));
       if (data.cards)
-        localStorage.setItem("ncs_cards", JSON.stringify(data.cards));
+        localStorage.setItem(k("ncs_cards"), JSON.stringify(data.cards));
       if (data.contacts)
-        localStorage.setItem("ncs_contacts", JSON.stringify(data.contacts));
+        localStorage.setItem(k("ncs_contacts"), JSON.stringify(data.contacts));
       if (data.triggers)
-        localStorage.setItem("ncs_triggers", JSON.stringify(data.triggers));
-      if (data.pin) localStorage.setItem("ncs_pin", JSON.stringify(data.pin));
+        localStorage.setItem(k("ncs_triggers"), JSON.stringify(data.triggers));
+      if (data.pin) localStorage.setItem(k("ncs_pin"), JSON.stringify(data.pin));
       if (data.protection)
-        localStorage.setItem("ncs_protection", JSON.stringify(data.protection));
+        localStorage.setItem(k("ncs_protection"), JSON.stringify(data.protection));
       if (data.plans)
-        localStorage.setItem("ncs_plans", JSON.stringify(data.plans));
+        localStorage.setItem(k("ncs_plans"), JSON.stringify(data.plans));
       if (data.garden)
-        localStorage.setItem("ncs_garden", JSON.stringify(data.garden));
+        localStorage.setItem(k("ncs_garden"), JSON.stringify(data.garden));
       if (data.futureLetters)
         localStorage.setItem(
           "ncs_futureLetters",
@@ -1019,32 +1034,29 @@ export const db = {
 
   // Theme management
   getTheme(): AppTheme {
-    return (localStorage.getItem("ncs_theme") as AppTheme) || "deep-ocean";
+    return (localStorage.getItem(k("ncs_theme")) as AppTheme) || "deep-ocean";
   },
 
   setTheme(theme: AppTheme) {
-    localStorage.setItem("ncs_theme", theme);
+    localStorage.setItem(k("ncs_theme"), theme);
     notify("theme", theme);
   },
 
+  clearRealData: () => {
+    for (const key of USER_DATA_KEYS) localStorage.removeItem(realK(key));
+    db.initRealEmpty();
+  },
+
+  clearDemoData: () => {
+    for (const key of USER_DATA_KEYS) localStorage.removeItem(toDemoKey(key));
+  },
+
   clearAllData: () => {
-    localStorage.removeItem("ncs_urges");
-    localStorage.removeItem("ncs_journals");
-    localStorage.removeItem("ncs_contacts");
-    localStorage.removeItem("ncs_cards");
-    localStorage.removeItem("ncs_triggers");
-    localStorage.removeItem("ncs_pin");
-    localStorage.removeItem("ncs_protection");
-    localStorage.removeItem("ncs_plans");
-    localStorage.removeItem("ncs_garden");
-    localStorage.removeItem("ncs_futureLetters");
-    localStorage.removeItem("ncs_letterDeliveries");
-    localStorage.removeItem("ncs_triggerZones");
-    localStorage.removeItem("ncs_locationRecords");
-    localStorage.removeItem("ncs_audioAnchors");
-    // re-initialize empty state
-    db.init();
-    // notify
+    if (getAppMode() === "demo") {
+      db.clearDemoData();
+    } else {
+      db.clearRealData();
+    }
     notify("urges");
     notify("journals");
     notify("cards");
@@ -1058,5 +1070,7 @@ export const db = {
     notify("triggerZones");
     notify("locationRecords");
     notify("audioAnchors");
+    notify("gamification");
   },
 };
+

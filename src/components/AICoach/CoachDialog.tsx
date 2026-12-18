@@ -5,7 +5,7 @@ import { sendCoachMessage } from "../../services/coachService";
 import type { CoachMessage } from "../../types/coach";
 import { CoachMessageComponent } from "./CoachMessage";
 import { QuickReplies } from "./QuickReplies";
-import { db } from "../../utils/db";
+import { db, getAppMode } from "../../utils/db";
 
 interface CoachDialogProps {
   open: boolean;
@@ -65,6 +65,15 @@ export const CoachDialog: React.FC<CoachDialogProps> = ({ open, onClose }) => {
 
   const handleSend = async (text: string = input) => {
     if (!text.trim() || isLoading) return;
+    if (getAppMode() === "demo") {
+      setMessages((prev) => [
+        ...prev,
+        { id: Date.now().toString(), sender: "user", text, timestamp: Date.now() },
+        { id: (Date.now() + 1).toString(), sender: "coach", text: "AI is disabled in Demo Mode. Switch to real mode to send requests.", timestamp: Date.now() },
+      ]);
+      setInput("");
+      return;
+    }
 
     const userMsg: CoachMessage = {
       id: Date.now().toString(),

@@ -15,6 +15,7 @@ interface HomeTabProps {
   onTriggerClick: (url: string) => void;
   onNavigate: (tab: any) => void;
   countdownStr: string;
+  onOpenSOS?: () => void;
 }
 
 export const HomeTab: React.FC<HomeTabProps> = ({
@@ -23,6 +24,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
   onTriggerClick,
   onNavigate,
   countdownStr,
+  onOpenSOS,
 }) => {
   const { t } = useTranslation();
   const gardenState = db.getGardenState();
@@ -71,6 +73,21 @@ export const HomeTab: React.FC<HomeTabProps> = ({
           </p>
         </div>
 
+        
+        <button
+          onClick={() => onOpenSOS?.()}
+          className="w-full bg-brand/15 border border-brand/30 rounded-3xl p-5 text-left shadow-[4px_4px_10px_rgba(0,0,0,0.5)] hover:bg-brand/20 transition-colors cursor-pointer"
+        >
+          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-brand/80 mb-2">
+            {t("Need help right now?", "Нужна помощь прямо сейчас?")}
+          </p>
+          <h3 className="text-2xl font-display text-text-main leading-tight">
+            {t("I feel like reaching out", "Мне тяжело / хочу написать")}
+          </h3>
+          <p className="text-sm text-text-main/60 mt-2 leading-relaxed">
+            {t("Take a short pause first. No forms, no pressure.", "Сделай короткую паузу. Без форм и давления.")}
+          </p>
+        </button>
         <div className="space-y-4">
           <button
             onClick={() => onNavigate("settings")}
@@ -152,6 +169,23 @@ export const HomeTab: React.FC<HomeTabProps> = ({
           </span>
         </div>
       </div>
+
+      {/* SOS CTA */}
+      
+        <button
+          onClick={() => onOpenSOS?.()}
+          className="w-full bg-brand/15 border border-brand/30 rounded-3xl p-5 text-left shadow-[4px_4px_10px_rgba(0,0,0,0.5)] hover:bg-brand/20 transition-colors cursor-pointer"
+        >
+          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-brand/80 mb-2">
+            {t("Need help right now?", "Нужна помощь прямо сейчас?")}
+          </p>
+          <h3 className="text-2xl font-display text-text-main leading-tight">
+            {t("I feel like reaching out", "Мне тяжело / хочу написать")}
+          </h3>
+          <p className="text-sm text-text-main/60 mt-2 leading-relaxed">
+            {t("Take a short pause first. No forms, no pressure.", "Сделай короткую паузу. Без форм и давления.")}
+          </p>
+        </button>
 
       {/* 2. Protection Mode Active (if applicable) */}
       {protection.isActive && (

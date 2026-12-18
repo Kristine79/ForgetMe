@@ -35,7 +35,7 @@ export default function UrgeIntercept({ onBack }: UrgeInterceptProps) {
   const [customTrigger, setCustomTrigger] = useState<string>("");
 
   // Breathing variables
-  const [timeLeft, setTimeLeft] = useState<number>(90); // 90 seconds
+  const [timeLeft, setTimeLeft] = useState<number>(60); // 60 seconds
   const [breathPhase, setBreathPhase] = useState<
     "Inhale" | "Hold (Full)" | "Exhale" | "Hold (Empty)"
   >("Inhale");
@@ -168,7 +168,7 @@ export default function UrgeIntercept({ onBack }: UrgeInterceptProps) {
 
   const handleStartBreathing = () => {
     setStep("breathing");
-    setTimeLeft(90);
+    setTimeLeft(60);
     setBreathPhase("Inhale");
     setBreathCounter(4);
     if (soundEnabled) {
@@ -177,29 +177,33 @@ export default function UrgeIntercept({ onBack }: UrgeInterceptProps) {
   };
 
   const handleSaveUrgeLog = () => {
-    db.saveUrge({
-      intensity,
-      trigger: trigger === "other" ? customTrigger : trigger,
-      emotion,
-      whatHelped: selectedAlternative,
-      notes:
-        notes ||
-        t(
-          "Sat through urge. Intensity went from {{intensity}}/10 to {{postIntensity}}/10.",
-          {
-            intensity,
-            postIntensity,
-            defaultValue: `Sat through urge. Intensity went from ${intensity}/10 to ${postIntensity}/10.`,
-          },
-        ),
-    });
+    try {
+      db.saveUrge({
+        intensity,
+        trigger: trigger === "other" ? customTrigger : trigger,
+        emotion,
+        whatHelped: selectedAlternative,
+        notes:
+          notes ||
+          t(
+            "Sat through urge. Intensity went from {{intensity}}/10 to {{postIntensity}}/10.",
+            {
+              intensity,
+              postIntensity,
+              defaultValue: `Sat through urge. Intensity went from ${intensity}/10 to ${postIntensity}/10.`,
+            },
+          ),
+      });
 
-    // Trigger Garden progress
-    const gardenState = db.getGardenState();
-    const result = processGardenAction("urge_surfed", gardenState);
-    db.updateGardenState(result);
-
-    onBack();
+      // Trigger Garden progress
+      const gardenState = db.getGardenState();
+      const result = processGardenAction("urge_surfed", gardenState);
+      db.updateGardenState(result);
+    } catch (error) {
+      console.error("Failed to save urge log", error);
+    } finally {
+      onBack();
+    }
   };
 
   // Renders the animation state of breathing circle
@@ -271,18 +275,39 @@ export default function UrgeIntercept({ onBack }: UrgeInterceptProps) {
 
           <div className="text-center mb-6">
             <h1 className="text-3xl md:text-4xl font-display text-text-main leading-[1.35]">
-              {t("Pause, take a breath.", "Pause, take a breath.")}
+              {t("Take a pause.", "Сделай паузу.")}
             </h1>
             <p className="text-text-main/50 text-base font-sans leading-relaxed mt-1">
               {t(
-                "Your brain wants a quick hit of checking their profile. Let's add 90 seconds of awareness first.",
-                "Your brain wants a quick hit of checking their profile. Let's add 90 seconds of awareness first.",
+                "You don't have to decide anything right now. A short pause is enough.",
+                "Необязательно принимать решение прямо сейчас. Короткой паузы достаточно.",
               )}
             </p>
           </div>
 
+          <div className="flex gap-3 mb-6">
+            <button
+              onClick={handleStartBreathing}
+              className="flex-1 py-3 bg-brand hover:bg-brand-dark active:bg-brand-dark rounded-2xl font-medium text-base text-white shadow-lg shadow-brand/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <Wind strokeWidth={1.5} className="w-4 h-4 animate-pulse" />{" "}
+              {t("Start 60s pause", "Пауза 60 сек")}
+            </button>
+            <button
+              onClick={() => setStep("alternatives")}
+              className="flex-1 py-3 bg-bg-inner hover:bg-bg-inner/80 rounded-2xl font-medium text-base border border-white/5 transition-colors cursor-pointer"
+            >
+              {t("Skip to support", "Пропустить к помощи")}
+            </button>
+          </div>
+
+          <details className="mb-4">
+            <summary className="text-sm text-text-main/40 cursor-pointer mb-3">
+              {t("Optional: note what you feel (can skip)", "Необязательно: отметить, что чувствуешь (можно пропустить)")}
+            </summary>
+
           {/* Intensity Slider */}
-          <div className="bg-bg-inner/50 rounded-2xl p-4 border border-white/5 mb-5">
+          <div className="bg-bg-inner/50 rounded-2xl p-4 border border-white/5 mb-5 mt-3">
             <label className="text-sm font-bold uppercase tracking-wider text-text-main/40 flex justify-between">
               <span>
                 {t(
@@ -380,21 +405,7 @@ export default function UrgeIntercept({ onBack }: UrgeInterceptProps) {
             </div>
           </div>
 
-          <div className="flex gap-3">
-            <button
-              onClick={() => setStep("alternatives")}
-              className="flex-1 py-3 bg-bg-inner hover:bg-bg-inner/80 rounded-2xl font-medium text-base border border-white/5 transition-colors cursor-pointer"
-            >
-              {t("Skip to Alternatives", "Skip to Alternatives")}
-            </button>
-            <button
-              onClick={handleStartBreathing}
-              className="flex-1 py-3 bg-brand hover:bg-brand-dark active:bg-brand-dark rounded-2xl font-medium text-base text-white shadow-lg shadow-brand/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
-            >
-              <Wind strokeWidth={1.5} className="w-4 h-4 animate-pulse" />{" "}
-              {t("Start Guided Breath", "Start Guided Breath")}
-            </button>
-          </div>
+          </details>
         </motion.div>
       )}
 
@@ -479,8 +490,8 @@ export default function UrgeIntercept({ onBack }: UrgeInterceptProps) {
             </p>
             <p className="text-sm text-text-main/30 mt-2">
               {t(
-                "Sensing an urge is a wave that peaks. Just float on this wave for 90 seconds. You don't have to fight it.",
-                "Sensing an urge is a wave that peaks. Just float on this wave for 90 seconds. You don't have to fight it.",
+                "This feeling can rise and fall like a wave. You don't have to fight it.",
+                "Это чувство может нарастать и спадать, как волна. Тебе не нужно с ним бороться.",
               )}
             </p>
           </div>
@@ -490,8 +501,8 @@ export default function UrgeIntercept({ onBack }: UrgeInterceptProps) {
             className="mt-8 text-sm text-text-main/40 hover:text-red-400 underline cursor-pointer"
           >
             {t(
-              "I can't breathe, let me choose alternatives instead",
-              "I can't breathe, let me choose alternatives instead",
+              "Skip to support options",
+              "Пропустить к вариантам помощи",
             )}
           </button>
         </motion.div>
@@ -719,8 +730,8 @@ export default function UrgeIntercept({ onBack }: UrgeInterceptProps) {
               className="flex-1 py-2.5 bg-bg-inner hover:bg-bg-inner/80 rounded-xl text-sm font-semibold text-text-main cursor-pointer"
             >
               {t(
-                "I feeling stable, back to Shield",
-                "I feeling stable, back to Shield",
+                "I'm feeling steadier, go back",
+                "Мне стало спокойнее, вернуться",
               )}
             </button>
             <button
@@ -730,7 +741,7 @@ export default function UrgeIntercept({ onBack }: UrgeInterceptProps) {
               }}
               className="flex-1 py-2.5 bg-brand hover:bg-brand-dark rounded-xl text-sm font-semibold text-white cursor-pointer"
             >
-              {t("Urge Passed • Log Progress", "Urge Passed • Log Progress")}
+              {t("I feel calmer now", "Мне стало спокойнее")}
             </button>
           </div>
         </motion.div>
@@ -748,12 +759,12 @@ export default function UrgeIntercept({ onBack }: UrgeInterceptProps) {
           </div>
 
           <h2 className="text-3xl font-display text-brand leading-[1.35]">
-            {t("You defeated the spiral.", "You defeated the spiral.")}
+            {t("You gave yourself a pause.", "Ты дал(а) себе паузу.")}
           </h2>
           <p className="text-text-main/50 text-base leading-relaxed mt-1 max-w-sm mx-auto">
             {t(
-              "You added space, withstood the urge, and did not relapse. That is emotional strength in action.",
-              "You added space, withstood the urge, and did not relapse. That is emotional strength in action.",
+              "That matters. You can choose what supports you next, without pressure or shame.",
+              "Это важно. Можно выбрать, что поддержит тебя дальше, без давления и стыда.",
             )}
           </p>
 
@@ -813,12 +824,20 @@ export default function UrgeIntercept({ onBack }: UrgeInterceptProps) {
             </div>
           </div>
 
-          <button
-            onClick={handleSaveUrgeLog}
-            className="w-full max-w-xs py-3 bg-brand hover:bg-brand-dark active:bg-brand-dark rounded-2xl font-semibold text-base text-white shadow-lg shadow-brand/20 transition-colors cursor-pointer"
-          >
-            {t("Save to my Offline Insights", "Save to my Offline Insights")}
-          </button>
+          <div className="flex flex-col gap-2 items-center">
+            <button
+              onClick={handleSaveUrgeLog}
+              className="w-full max-w-xs py-3 bg-brand hover:bg-brand-dark active:bg-brand-dark rounded-2xl font-semibold text-base text-white shadow-lg shadow-brand/20 transition-colors cursor-pointer"
+            >
+              {t("Save note (optional)", "Сохранить заметку (необязательно)")}
+            </button>
+            <button
+              onClick={onBack}
+              className="w-full max-w-xs py-3 bg-bg-inner hover:bg-bg-inner/80 rounded-2xl font-semibold text-base text-text-main border border-white/5 transition-colors cursor-pointer"
+            >
+              {t("Close", "Закрыть")}
+            </button>
+          </div>
         </motion.div>
       )}
 
