@@ -4,9 +4,7 @@ import { useTranslation } from "react-i18next";
 import {
   Heart,
   BookOpen,
-  MapPin,
-  Music,
-  Trophy,
+  Shield,
   ArrowRight,
   X,
 } from "lucide-react";
@@ -19,9 +17,7 @@ interface OnboardingProps {
 const ICONS: Record<string, React.ElementType> = {
   Heart,
   BookOpen,
-  MapPin,
-  Music,
-  Trophy,
+  Shield,
 };
 
 export const Onboarding: React.FC<OnboardingProps> = ({ onComplete }) => {

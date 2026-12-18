@@ -13,27 +13,15 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
     color: "brand"
   },
   {
-    title: "onboarding.journal.title",
-    description: "onboarding.journal.description",
+    title: "onboarding.sos.title",
+    description: "onboarding.sos.description",
+    icon: "Shield",
+    color: "brand"
+  },
+  {
+    title: "onboarding.tools.title",
+    description: "onboarding.tools.description",
     icon: "BookOpen",
-    color: "brand"
-  },
-  {
-    title: "onboarding.triggers.title",
-    description: "onboarding.triggers.description",
-    icon: "MapPin",
-    color: "brand"
-  },
-  {
-    title: "onboarding.anchors.title",
-    description: "onboarding.anchors.description",
-    icon: "Music",
-    color: "brand"
-  },
-  {
-    title: "onboarding.community.title",
-    description: "onboarding.community.description",
-    icon: "Trophy",
     color: "brand"
   }
 ];
