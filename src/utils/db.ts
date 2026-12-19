@@ -694,13 +694,6 @@ export const db = {
       const expiresAt = Date.now() + hours * 60 * 60 * 1000;
       const state = { isActive: true, expiresAt, durationHours: hours };
       localStorage.setItem(k("ncs_protection"), JSON.stringify(state));
-
-      const gardenState = db.getGardenState();
-      const result = processGardenAction("protection_activated", gardenState);
-      db.updateGardenState(result);
-
-      // Update gamification for protection mode
-      db.updateGamification("protection_mode", hours);
     }
     notify("protection");
   },

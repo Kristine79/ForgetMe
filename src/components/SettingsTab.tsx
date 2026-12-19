@@ -165,6 +165,11 @@ export default function SettingsTab() {
   };
 
   const clearProtection = () => {
+    const ok = window.confirm(t(
+      "Turn off pause mode early? Trigger links inside ForgetMe will become active again.",
+      "Отключить режим паузы раньше? Триггерные ссылки внутри ForgetMe снова станут активными."
+    ));
+    if (!ok) return;
     db.setProtectionState(null);
   };
 
@@ -646,13 +651,13 @@ export default function SettingsTab() {
           <div className="flex items-center gap-2 mb-3">
             <Clock strokeWidth={1.5} className="w-5 h-5 text-brand" />
             <h2 className="text-lg font-display text-text-main leading-[1.35]">
-              {t("Trigger link Freeze Mode", "Trigger link Freeze Mode")}
+              {t("In-app pause mode", "Режим паузы в приложении")}
             </h2>
           </div>
           <p className="text-sm text-text-main/50 mb-4 leading-relaxed">
             {t(
-              "Going through a severe relapse craving? Freeze Saved ex-partner profiles. During active Protection Mode, clicking saved triggers inside the app is completely deactivated to protect your boundaries.",
-              "Going through a severe relapse craving? Freeze Saved ex-partner profiles. During active Protection Mode, clicking saved triggers inside the app is completely deactivated to protect your boundaries.",
+              "Need a pause? This mode limits interaction with saved trigger links inside ForgetMe for a selected time. It does not block Instagram, TikTok, browsers, or other apps on your device.",
+              "Нужна пауза? Этот режим на выбранное время ограничивает взаимодействие с сохранёнными триггерными ссылками внутри ForgetMe. Он не блокирует Instagram, TikTok, браузеры и другие приложения на устройстве.",
             )}
           </p>
 
@@ -663,7 +668,7 @@ export default function SettingsTab() {
                 <span className="relative inline-flex rounded-full h-3 w-3 bg-rose-500"></span>
               </span>
               <p className="text-sm text-rose-400 font-bold uppercase tracking-wider">
-                {t("Freeze Lock Active")}
+                {t("Pause mode active", "Режим паузы активен")}
               </p>
               <p className="text-4xl font-black font-mono text-text-main tracking-widest my-2">
                 {countdownStr || "00:00:00"}
@@ -672,13 +677,13 @@ export default function SettingsTab() {
                 onClick={clearProtection}
                 className="mt-2.5 px-3 py-1 bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/20 rounded-xl text-[10px] font-semibold text-rose-300 transition-colors cursor-pointer"
               >
-                {t("Request early deactivate (requires cooling check)")}
+                {t("Turn off pause mode early", "Отключить режим паузы раньше")}
               </button>
             </div>
           ) : (
             <div className="space-y-3">
               <p className="text-sm text-text-main/40 font-semibold">
-                {t("Freeze durations:")}
+                {t("Pause duration (inside ForgetMe):", "Длительность паузы (внутри ForgetMe):")}
               </p>
               <div className="grid grid-cols-3 gap-2">
                 <button
