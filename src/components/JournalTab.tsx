@@ -23,6 +23,8 @@ export default function JournalTab() {
   const [trigger, setTrigger] = useState<string>("");
   const [whatNeeded, setWhatNeeded] = useState<string>("");
   const [notes, setNotes] = useState<string>("");
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [isSaving, setIsSaving] = useState(false);
 
   // Filtering states
   const [search, setSearch] = useState<string>("");
@@ -121,30 +123,57 @@ export default function JournalTab() {
     });
   }, []);
 
-  const handleSave = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!trigger || !notes) return;
-
-    db.saveJournal({
-      emotion: emotion || t("Unspecified", "Не указано"),
-      trigger,
-      whatNeeded: whatNeeded || t("Unspecified", "Не указано"),
-      notes,
-    });
-
-    const gardenState = db.getGardenState();
-    const result = processGardenAction("journal_written", gardenState);
-    db.updateGardenState(result);
-
-    // Reset form
+  const resetForm = () => {
     setTrigger("");
     setNotes("");
     setWhatNeeded(t("Connection / Contact", "Связь / Контакт"));
     setEmotion("");
+    setEditingId(null);
+  };
+
+  const handleSave = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!trigger || !notes || isSaving) return;
+    setIsSaving(true);
+    try {
+      if (editingId) {
+        db.updateJournal(editingId, {
+          emotion: emotion || t("Unspecified", "Не указано"),
+          trigger,
+          whatNeeded: whatNeeded || t("Unspecified", "Не указано"),
+          notes,
+        });
+      } else {
+        db.saveJournal({
+          emotion: emotion || t("Unspecified", "Не указано"),
+          trigger,
+          whatNeeded: whatNeeded || t("Unspecified", "Не указано"),
+          notes,
+        });
+        const gardenState = db.getGardenState();
+        const result = processGardenAction("journal_written", gardenState);
+        db.updateGardenState(result);
+      }
+      resetForm();
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  const handleEdit = (entry: JournalEntry) => {
+    setEditingId(entry.id);
+    setEmotion(entry.emotion || "");
+    setTrigger(entry.trigger || "");
+    setWhatNeeded(entry.whatNeeded || t("Connection / Contact", "���� / ���⠪�"));
+    setNotes(entry.notes || "");
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const handleDelete = (id: string) => {
+    const ok = window.confirm(t("Delete this entry?", "Удалить эту запись?"));
+    if (!ok) return;
     db.deleteJournal(id);
+    if (editingId === id) resetForm();
   };
 
   const filteredEntries = entries.filter((entry) => {
@@ -292,12 +321,28 @@ export default function JournalTab() {
               />
             </div>
 
-            <button
-              type="submit"
-              className="w-full py-3.5 mt-2 bg-brand hover:bg-brand-dark active:scale-[0.98] rounded-2xl text-sm font-semibold text-white shadow-lg shadow-brand/20 transition-all cursor-pointer"
-            >
-              {t("Save Entry to Journal", "Сохранить запись в дневник")}
-            </button>
+            <div className="flex gap-2 mt-2">
+              {editingId && (
+                <button
+                  type="button"
+                  onClick={resetForm}
+                  className="flex-1 py-3.5 bg-bg-inner hover:bg-bg-inner/80 rounded-2xl text-sm font-semibold text-text-main border border-white/5 transition-all cursor-pointer"
+                >
+                  {t("Cancel", "Отмена")}
+                </button>
+              )}
+              <button
+                type="submit"
+                disabled={isSaving}
+                className="flex-1 py-3.5 bg-brand hover:bg-brand-dark active:scale-[0.98] disabled:opacity-60 rounded-2xl text-sm font-semibold text-white shadow-lg shadow-brand/20 transition-all cursor-pointer"
+              >
+                {isSaving
+                  ? t("Saving...", "Сохранение...")
+                  : editingId
+                    ? t("Save changes", "Сохранить изменения")
+                    : t("Save Entry to Journal", "Сохранить запись в дневник")}
+              </button>
+            </div>
           </form>
         </div>
       </div>
@@ -381,13 +426,22 @@ export default function JournalTab() {
                     exit={{ opacity: 0 }}
                     className="p-4 bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-2xl border border-white/5 relative group transition-colors hover:border-brand/30"
                   >
-                    <button
-                      onClick={() => handleDelete(entry.id)}
-                      className="absolute top-4 right-4 p-1.5 text-text-main/30 hover:text-red-400 hover:bg-red-500/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
-                      title="Delete entry"
-                    >
-                      <Trash2 strokeWidth={1.5} className="w-3.5 h-3.5" />
-                    </button>
+                    <div className="absolute top-4 right-4 flex items-center gap-1">
+                      <button
+                        onClick={() => handleEdit(entry)}
+                        className="p-1.5 text-text-main/40 hover:text-brand hover:bg-brand/10 rounded-xl transition-colors cursor-pointer text-xs font-semibold"
+                        title={t("Edit entry", "Редактировать")}
+                      >
+                        {t("Edit", "Ред.")}
+                      </button>
+                      <button
+                        onClick={() => handleDelete(entry.id)}
+                        className="p-1.5 text-text-main/40 hover:text-red-400 hover:bg-red-500/10 rounded-xl transition-colors cursor-pointer"
+                        title={t("Delete entry", "Удалить запись")}
+                      >
+                        <Trash2 strokeWidth={1.5} className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
 
                     <div className="flex flex-wrap items-center gap-2 mb-2 text-[10px] text-text-main/40">
                       <span className="bg-brand/10 text-brand font-semibold px-2 py-0.5 rounded-full border border-brand/20 flex items-center gap-1">
