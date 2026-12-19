@@ -20,6 +20,7 @@ export const APP_SCHEMA_VERSION = 1;
 export const APP_RUNTIME_KEY = 'ncs_app_runtime';
 export const DEMO_NAMESPACE_PREFIX = 'ncs_demo_';
 export const REAL_NAMESPACE_PREFIX = 'ncs_';
+export const JOURNAL_DRAFT_KEY = 'ncs_journal_draft';
 
 export const APP_OWNED_LOCALSTORAGE_KEYS = [
   'ncs_urges',

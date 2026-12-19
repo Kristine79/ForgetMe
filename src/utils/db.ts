@@ -40,6 +40,7 @@ const USER_DATA_KEYS = [
   "ncs_locationRecords",
   "ncs_audioAnchors",
   "ncs_gamification",
+  "ncs_journal_draft",
 ] as const;
 // Simple pub/sub system to notify components when data changes
 type DBEvent =
@@ -583,6 +584,21 @@ export const db = {
     const list = db.getJournals().filter((x) => x.id !== id);
     localStorage.setItem(k("ncs_journals"), JSON.stringify(list));
     notify("journals");
+  },
+
+  getJournalDraft: (): any | null => {
+    try {
+      const raw = localStorage.getItem(k("ncs_journal_draft"));
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
+  },
+  saveJournalDraft: (draft: any) => {
+    localStorage.setItem(k("ncs_journal_draft"), JSON.stringify(draft));
+  },
+  clearJournalDraft: () => {
+    localStorage.removeItem(k("ncs_journal_draft"));
   },
 
   // Reality Checks

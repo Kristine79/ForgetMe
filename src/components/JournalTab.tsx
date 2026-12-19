@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   BookOpen,
   Smile,
@@ -25,6 +25,11 @@ export default function JournalTab() {
   const [notes, setNotes] = useState<string>("");
   const [editingId, setEditingId] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState(false);
+  const [draftNotice, setDraftNotice] = useState<{ mode: "create" | "edit"; editingId: string | null } | null>(null);
+  const [draftMissingRecord, setDraftMissingRecord] = useState(false);
+  const saveTimerRef = useRef<number | null>(null);
+  const skipNextAutosaveRef = useRef(false);
+  const latestDraftRef = useRef({ emotion: "", trigger: "", whatNeeded: "", notes: "", editingId: null as string | null });
 
   // Filtering states
   const [search, setSearch] = useState<string>("");
@@ -118,10 +123,91 @@ export default function JournalTab() {
 
   useEffect(() => {
     setEntries(db.getJournals());
+    const draft = db.getJournalDraft();
+    if (draft && draft.version === 1 && (draft.notes?.trim() || draft.trigger?.trim() || draft.emotion?.trim())) {
+      setDraftNotice({ mode: draft.mode === "edit" ? "edit" : "create", editingId: draft.editingId || null });
+    }
     return subscribe("journals", () => {
       setEntries(db.getJournals());
     });
   }, []);
+
+  const hasUnsavedInput = () => {
+    return !!(emotion.trim() || trigger.trim() || notes.trim() || (whatNeeded && whatNeeded !== t("Connection / Contact", "Связь / Контакт")));
+  };
+
+  const cancelDraftTimer = () => {
+    if (saveTimerRef.current) {
+      window.clearTimeout(saveTimerRef.current);
+      saveTimerRef.current = null;
+    }
+  };
+
+  const persistDraftNow = () => {
+    const current = latestDraftRef.current;
+    const draft = {
+      version: 1,
+      mode: current.editingId ? "edit" : "create",
+      editingId: current.editingId || null,
+      emotion: current.emotion,
+      trigger: current.trigger,
+      whatNeeded: current.whatNeeded,
+      notes: current.notes,
+      updatedAt: Date.now(),
+    };
+    const hasContent = !!(draft.emotion?.trim() || draft.trigger?.trim() || draft.notes?.trim());
+    if (hasContent) db.saveJournalDraft(draft);
+    else db.clearJournalDraft();
+  };
+
+  const restoreDraft = () => {
+    const draft = db.getJournalDraft();
+    if (!draft) { setDraftNotice(null); return; }
+    if (draft.mode === "edit" && draft.editingId) {
+      const exists = db.getJournals().some((j) => j.id === draft.editingId);
+      if (!exists) {
+        setDraftMissingRecord(true);
+        return;
+      }
+      setEditingId(draft.editingId);
+    } else {
+      setEditingId(null);
+    }
+    skipNextAutosaveRef.current = true;
+    setEmotion(draft.emotion || "");
+    setTrigger(draft.trigger || "");
+    setWhatNeeded(draft.whatNeeded || t("Connection / Contact", "Связь / Контакт"));
+    setNotes(draft.notes || "");
+    setDraftNotice(null);
+  };
+
+  const discardDraft = () => {
+    cancelDraftTimer();
+    db.clearJournalDraft();
+    setDraftNotice(null);
+    setDraftMissingRecord(false);
+  };
+
+  useEffect(() => {
+    latestDraftRef.current = { emotion, trigger, whatNeeded, notes, editingId };
+    if (skipNextAutosaveRef.current) {
+      skipNextAutosaveRef.current = false;
+      return;
+    }
+    cancelDraftTimer();
+    saveTimerRef.current = window.setTimeout(() => {
+      persistDraftNow();
+    }, 500);
+    return () => {
+      cancelDraftTimer();
+    };
+  }, [emotion, trigger, whatNeeded, notes, editingId]);
+
+  useEffect(() => {
+    const onBeforeUnload = () => { persistDraftNow(); };
+    window.addEventListener("beforeunload", onBeforeUnload);
+    return () => window.removeEventListener("beforeunload", onBeforeUnload);
+  }, [emotion, trigger, whatNeeded, notes, editingId]);
 
   const resetForm = () => {
     setTrigger("");
@@ -154,6 +240,10 @@ export default function JournalTab() {
         const result = processGardenAction("journal_written", gardenState);
         db.updateGardenState(result);
       }
+      cancelDraftTimer();
+      db.clearJournalDraft();
+      setDraftNotice(null);
+      setDraftMissingRecord(false);
       resetForm();
     } finally {
       setIsSaving(false);
@@ -173,7 +263,12 @@ export default function JournalTab() {
     const ok = window.confirm(t("Delete this entry?", "Удалить эту запись?"));
     if (!ok) return;
     db.deleteJournal(id);
-    if (editingId === id) resetForm();
+    if (editingId === id) {
+      db.clearJournalDraft();
+      setDraftNotice(null);
+      setDraftMissingRecord(false);
+      resetForm();
+    }
   };
 
   const filteredEntries = entries.filter((entry) => {
@@ -212,6 +307,26 @@ export default function JournalTab() {
               "Ваш бывший — не ваш психолог. Оставьте свои слова, гнев и тоску здесь, где это безопасно и остается только на вашем телефоне.",
             )}
           </p>
+
+          {(draftNotice || draftMissingRecord) && (
+            <div className="mb-4 rounded-2xl border border-brand/20 bg-brand/10 p-3 space-y-2">
+              <p className="text-sm text-text-main">
+                {draftMissingRecord
+                  ? t("A draft for an edited entry was found, but the original entry no longer exists.", "Найден черновик редактирования, но исходная запись больше не существует.")
+                  : t("An unsaved draft was found.", "Найден несохранённый черновик.")}
+              </p>
+              <div className="flex gap-2">
+                {!draftMissingRecord && (
+                  <button type="button" onClick={restoreDraft} className="px-3 py-1.5 rounded-xl bg-brand text-white text-xs font-semibold cursor-pointer">
+                    {t("Restore", "Восстановить")}
+                  </button>
+                )}
+                <button type="button" onClick={discardDraft} className="px-3 py-1.5 rounded-xl bg-bg-inner text-text-main text-xs font-semibold border border-white/10 cursor-pointer">
+                  {t("Discard draft", "Удалить черновик")}
+                </button>
+              </div>
+            </div>
+          )}
 
           <form onSubmit={handleSave} className="space-y-6">
             {/* Emotion Selector */}
@@ -325,7 +440,7 @@ export default function JournalTab() {
               {editingId && (
                 <button
                   type="button"
-                  onClick={resetForm}
+                  onClick={() => { cancelDraftTimer(); db.clearJournalDraft(); setDraftNotice(null); setDraftMissingRecord(false); resetForm(); }}
                   className="flex-1 py-3.5 bg-bg-inner hover:bg-bg-inner/80 rounded-2xl text-sm font-semibold text-text-main border border-white/5 transition-all cursor-pointer"
                 >
                   {t("Cancel", "Отмена")}
