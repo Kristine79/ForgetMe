@@ -759,12 +759,12 @@ export const db = {
       return defaultGardenState;
     }
   },
-  updateGardenState: (updateInfo: any) => {
+  updateGardenState: (action: any, updateInfo: any) => {
     const current = db.getGardenState();
 
-    // Update stats
-    current.totalSuccessfulIntercepts +=
-      updateInfo.xpEarned > 0 && updateInfo.milestone ? 1 : 0;
+    // Update stats for real completed actions only
+    if (action === "urge_surfed") current.totalSuccessfulIntercepts += 1;
+    if (action === "journal_written") current.totalJournalEntries += 1;
 
     if (updateInfo.plant) {
       const index = current.plants.findIndex(

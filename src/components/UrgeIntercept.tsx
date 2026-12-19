@@ -198,7 +198,7 @@ export default function UrgeIntercept({ onBack }: UrgeInterceptProps) {
       // Trigger Garden progress
       const gardenState = db.getGardenState();
       const result = processGardenAction("urge_surfed", gardenState);
-      db.updateGardenState(result);
+      db.updateGardenState("urge_surfed", result);
     } catch (error) {
       console.error("Failed to save urge log", error);
     } finally {

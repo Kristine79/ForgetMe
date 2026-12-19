@@ -238,7 +238,7 @@ export default function JournalTab() {
         });
         const gardenState = db.getGardenState();
         const result = processGardenAction("journal_written", gardenState);
-        db.updateGardenState(result);
+        db.updateGardenState("journal_written", result);
       }
       cancelDraftTimer();
       db.clearJournalDraft();
