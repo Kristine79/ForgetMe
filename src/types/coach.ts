@@ -8,7 +8,4 @@ export interface CoachMessage {
 
 export interface CoachContext {
   totalUrgesThisWeek: number;
-  successfulIntercepts: number;
-  currentStreak: number;
-  lastJournalEntry: string;
 }

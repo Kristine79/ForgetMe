@@ -20,6 +20,9 @@ export default function SupportTab() {
   const [phone, setPhone] = useState<string>("");
   const [relationship, setRelationship] = useState<string>("Best Friend");
   const [showAddForm, setShowAddForm] = useState<boolean>(false);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [isSaving, setIsSaving] = useState(false);
+  const [formError, setFormError] = useState<string>("");
 
   useEffect(() => {
     setContacts(db.getContacts());
@@ -28,34 +31,56 @@ export default function SupportTab() {
     });
   }, []);
 
-  const handleAdd = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!name.trim() || !phone.trim()) return;
-
-    if (contacts.length >= 3) {
-      console.log(
-        t(
-          "To preserve direct focus during a crisis, you can save up to 3 trusted contacts in your local Support Circle.",
-          "To preserve direct focus during a crisis, you can save up to 3 trusted contacts in your local Support Circle.",
-        ),
-      );
-      return;
-    }
-
-    db.saveContact({
-      name: name.trim(),
-      phone: phone.trim(),
-      relationship,
-    });
-
+  const resetForm = () => {
     setName("");
     setPhone("");
     setRelationship("Best Friend");
+    setEditingId(null);
+    setFormError("");
     setShowAddForm(false);
   };
 
+  const handleAdd = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!name.trim() || !phone.trim() || isSaving) return;
+    setFormError("");
+
+    if (!editingId && contacts.length >= 3) {
+      setFormError(t(
+        "You can save up to 3 contacts. Edit an existing contact to make changes.",
+        "Можно сохранить до 3 контактов. Чтобы изменить данные, отредактируйте существующий контакт."
+      ));
+      return;
+    }
+
+    setIsSaving(true);
+    try {
+      db.saveContact({
+        id: editingId || undefined,
+        name: name.trim(),
+        phone: phone.trim(),
+        relationship,
+      });
+      resetForm();
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  const handleEdit = (contact: SupportContact) => {
+    setEditingId(contact.id);
+    setName(contact.name);
+    setPhone(contact.phone);
+    setRelationship(contact.relationship);
+    setFormError("");
+    setShowAddForm(true);
+  };
+
   const handleDelete = (id: string) => {
+    const ok = window.confirm(t("Delete this contact?", "Удалить этот контакт?"));
+    if (!ok) return;
     db.deleteContact(id);
+    if (editingId === id) resetForm();
   };
 
   return (
@@ -113,11 +138,11 @@ export default function SupportTab() {
           >
             <form onSubmit={handleAdd} className="space-y-4">
               <h3 className="text-base font-semibold text-brand">
-                {t(
-                  "Add Trusted Accountability Partner",
-                  "Add Trusted Accountability Partner",
-                )}
+                {editingId
+                  ? t("Edit contact", "Редактировать контакт")
+                  : t("Add Trusted Accountability Partner", "Add Trusted Accountability Partner")}
               </h3>
+              {formError && <p className="text-sm text-red-400">{formError}</p>}
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
@@ -180,16 +205,17 @@ export default function SupportTab() {
               <div className="flex justify-end gap-2">
                 <button
                   type="button"
-                  onClick={() => setShowAddForm(false)}
+                  onClick={resetForm}
                   className="px-4 py-2 bg-bg-inner/80 hover:bg-bg-inner rounded-2xl text-sm font-semibold"
                 >
-                  {t("Cancel", "Cancel")}
+                  {t("Cancel", "Отмена")}
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-brand hover:bg-brand-dark rounded-2xl text-sm font-semibold shadow-md text-white"
+                  disabled={isSaving}
+                  className="px-4 py-2 bg-brand hover:bg-brand-dark disabled:opacity-60 rounded-2xl text-sm font-semibold shadow-md text-white"
                 >
-                  {t("Save Partner", "Save Partner")}
+                  {isSaving ? t("Saving...", "Сохранение...") : editingId ? t("Save changes", "Сохранить изменения") : t("Save Partner", "Save Partner")}
                 </button>
               </div>
             </form>
@@ -205,14 +231,23 @@ export default function SupportTab() {
             className="bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border border-white/5 p-5 text-text-main relative group flex flex-col justify-between shadow-lg hover:shadow-xl transition-shadow min-h-[180px]"
             id={`support-card-${contact.id}`}
           >
-            {/* Delete button */}
-            <button
-              onClick={() => handleDelete(contact.id)}
-              className="absolute top-4 right-4 p-1.5 text-text-main/30 hover:text-red-400 hover:bg-red-500/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
-              title="Delete contact"
-            >
-              <Trash2 strokeWidth={1.5} className="w-3.5 h-3.5" />
-            </button>
+            <div className="absolute top-4 right-4 flex items-center gap-1">
+              <button
+                onClick={() => handleEdit(contact)}
+                className="px-2 py-1.5 text-xs font-semibold text-text-main/50 hover:text-brand hover:bg-brand/10 rounded-xl transition-colors cursor-pointer"
+                title={t("Edit contact", "Редактировать")}
+              >
+                {t("Edit", "Ред.")}
+              </button>
+              <button
+                onClick={() => handleDelete(contact.id)}
+                className="min-h-[36px] min-w-[36px] flex items-center justify-center text-text-main/40 hover:text-red-400 hover:bg-red-500/10 rounded-xl transition-colors cursor-pointer"
+                title={t("Delete contact", "Удалить контакт")}
+                aria-label={t("Delete contact", "Удалить контакт")}
+              >
+                <Trash2 strokeWidth={1.5} className="w-3.5 h-3.5" />
+              </button>
+            </div>
 
             <div>
               <span className="bg-brand/10 border border-brand/10 px-2.5 py-0.5 rounded-full text-[10px] text-brand font-semibold tracking-wide">

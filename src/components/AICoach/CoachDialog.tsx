@@ -5,7 +5,7 @@ import { sendCoachMessage } from "../../services/coachService";
 import type { CoachMessage } from "../../types/coach";
 import { CoachMessageComponent } from "./CoachMessage";
 import { QuickReplies } from "./QuickReplies";
-import { db } from "../../utils/db";
+import { db, getAppMode } from "../../utils/db";
 
 interface CoachDialogProps {
   open: boolean;
@@ -65,7 +65,17 @@ export const CoachDialog: React.FC<CoachDialogProps> = ({ open, onClose }) => {
 
   const handleSend = async (text: string = input) => {
     if (!text.trim() || isLoading) return;
+    if (getAppMode() === "demo") {
+      setMessages((prev) => [
+        ...prev,
+        { id: Date.now().toString(), sender: "user", text, timestamp: Date.now() },
+        { id: (Date.now() + 1).toString(), sender: "coach", text: "AI is disabled in Demo Mode. Switch to real mode to send requests.", timestamp: Date.now() },
+      ]);
+      setInput("");
+      return;
+    }
 
+    const existingUserMsg = messages.find((m) => m.sender === "user" && m.text === text && m.id.startsWith("retry-") === false);
     const userMsg: CoachMessage = {
       id: Date.now().toString(),
       sender: "user",
@@ -73,34 +83,48 @@ export const CoachDialog: React.FC<CoachDialogProps> = ({ open, onClose }) => {
       timestamp: Date.now(),
     };
 
-    setMessages((prev) => [...prev, userMsg]);
+    const shouldAddUserMsg = !messages.length || messages[messages.length - 1]?.text !== text || messages[messages.length - 1]?.sender !== "user";
+    if (shouldAddUserMsg) {
+      setMessages((prev) => [...prev, userMsg]);
+    }
     setInput("");
     setIsLoading(true);
 
     try {
-      // Fetch actual stats for context
+      // Minimal aggregated context only (no journal/letters/personal text)
       const urges = db.getUrges();
       const thisWeekUrges = urges.filter(
         (u: any) => u.timestamp > Date.now() - 7 * 24 * 60 * 60 * 1000,
       );
-      const journals = db.getJournals();
-      const lastJournal = journals.length > 0 ? journals[0].notes : "";
 
       const context = {
         totalUrgesThisWeek: thisWeekUrges.length,
-        successfulIntercepts: thisWeekUrges.length, // Simplified
-        currentStreak: 0, // Simplified
-        lastJournalEntry: lastJournal,
       };
 
-      const replyRaw = await sendCoachMessage(
+      const historyForRequest = shouldAddUserMsg ? [...messages, userMsg] : messages;
+      const result = await sendCoachMessage(
         text,
-        messages,
+        historyForRequest,
         context,
         i18n.language,
       );
 
-      const { text: replyText, buttons } = parseCoachResponse(replyRaw);
+      if (!result.ok) {
+        const errorText = (result as { ok: false; error: string }).error;
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: (Date.now() + 1).toString(),
+            sender: "coach",
+            text: errorText,
+            timestamp: Date.now(),
+          },
+        ]);
+        setInput(text);
+        return;
+      }
+
+      const { text: replyText, buttons } = parseCoachResponse((result as { ok: true; reply: string }).reply);
 
       setMessages((prev) => [
         ...prev,
@@ -114,6 +138,18 @@ export const CoachDialog: React.FC<CoachDialogProps> = ({ open, onClose }) => {
       ]);
     } catch (e) {
       console.error(e);
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: (Date.now() + 1).toString(),
+          sender: "coach",
+          text: i18n.language === "ru"
+            ? "Не удалось получить ответ. Проверьте соединение и попробуйте ещё раз."
+            : "Couldn't get a response. Please check your connection and try again.",
+          timestamp: Date.now(),
+        },
+      ]);
+      setInput(text);
     } finally {
       setIsLoading(false);
     }

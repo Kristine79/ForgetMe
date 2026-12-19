@@ -6,6 +6,7 @@ import {
   Clock,
   CheckCircle2,
   PenLine,
+  Trash2,
 } from "lucide-react";
 import { letterService } from "../../services/letterService";
 import { LetterReader } from "./LetterReader";
@@ -50,6 +51,14 @@ export const FutureLetterTab: React.FC<FutureLetterTabProps> = ({
 
   const deliveredLetters = allLetters.filter((l) => l.isRead) || [];
   const waitingLetters = allLetters.filter((l) => !l.isRead) || [];
+
+  const handleDeleteLetter = async (id: string) => {
+    const ok = window.confirm(t("Delete this letter?", "Удалить это письмо?"));
+    if (!ok) return;
+    await letterService.deleteLetter(id);
+    if (readingLetter?.id === id) setReadingLetter(null);
+    await loadData();
+  };
 
   return (
     <div className="space-y-6 pb-24">

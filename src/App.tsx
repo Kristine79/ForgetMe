@@ -44,7 +44,7 @@ import { HomeTab } from "./components/HomeTab";
 import { RecoveryTab } from "./components/RecoveryTab";
 import { FAQTab } from "./components/FAQTab";
 import { Logo } from "./components/Logo";
-import { db, subscribe } from "./utils/db";
+import { db, subscribe, getAppMode } from "./utils/db";
 import { PinSettings, TriggerDomain, ProtectionModeState } from "./types";
 import { motion, AnimatePresence } from "motion/react";
 import { useTranslation } from "react-i18next";
@@ -96,7 +96,7 @@ export default function App() {
   const [isCoachMinimized, setIsCoachMinimized] = useState(true);
   const [readingLetter, setReadingLetter] = useState<any>(null);
 
-  // Intercept state
+  // Intercept / SOS state
   const [interceptActive, setInterceptActive] = useState<boolean>(false);
   const [interceptUrl, setInterceptUrl] = useState<string | null>(null);
 
@@ -110,8 +110,16 @@ export default function App() {
   const [countdownStr, setCountdownStr] = useState<string>("");
 
   useEffect(() => {
-    // Firebase Auth sync
-    const unsubAuth = onAuthStateChanged(auth, async (user) => {
+    // Firebase Auth sync (disabled in demo mode)
+    let unsubAuth = () => {};
+    if (getAppMode() === "demo") {
+      if (localStorage.getItem("coachTooltipDismissed") !== "true") {
+        const timer = setTimeout(() => setShowCoachTooltip(true), 3000);
+        return () => clearTimeout(timer);
+      }
+      return;
+    }
+    unsubAuth = onAuthStateChanged(auth, async (user) => {
       if (user) {
         const state = db.getGamificationState();
         await firebaseService.updateUserProfile(user.uid, state, "User_" + user.uid.slice(0, 4));
@@ -247,6 +255,11 @@ export default function App() {
     setInterceptActive(true);
   };
 
+  const handleOpenSOS = () => {
+    setInterceptUrl(null);
+    setInterceptActive(true);
+  };
+
   const finishIntercept = () => {
     setInterceptActive(false);
     setInterceptUrl(null);
@@ -336,7 +349,7 @@ export default function App() {
   ];
 
   return (
-    <div className="min-h-screen bg-bg-app text-text-main font-sans selection:bg-brand/30 selection:text-brand flex flex-col pb-20 relative overflow-x-hidden">
+    <div className="min-h-screen bg-bg-app text-text-main font-sans selection:bg-brand/30 selection:text-brand flex flex-col pb-[calc(5rem+env(safe-area-inset-bottom))] relative overflow-x-hidden">
       <AnimatePresence>
         {showOnboarding && (
           <Onboarding 
@@ -348,6 +361,11 @@ export default function App() {
         )}
       </AnimatePresence>
       <div className="relative z-10 flex flex-col min-h-screen">
+        {getAppMode() === "demo" && (
+          <div className="sticky top-0 z-50 bg-amber-500/15 border-b border-amber-500/20 px-4 py-2 text-center text-xs font-semibold text-amber-300 pt-[calc(env(safe-area-inset-top)+0.5rem)]">
+            Демонстрационный режим. Изменения не затрагивают ваши реальные данные.
+          </div>
+        )}
         {/* Skip to Content */}
         <a
           href="#main-content"
@@ -357,7 +375,7 @@ export default function App() {
         </a>
 
         {/* App Header */}
-        <header className="sticky top-0 z-40 bg-bg-app/80 backdrop-blur-md border-b border-zinc-800/80 px-4 py-3 flex items-center justify-between">
+        <header className={`sticky top-0 z-40 bg-bg-app/80 backdrop-blur-md border-b border-zinc-800/80 px-4 pb-3 flex items-center justify-between ${getAppMode() === "demo" ? "pt-3" : "pt-[calc(env(safe-area-inset-top)+0.75rem)]"}`}>
           <div
             className="flex items-center gap-2 cursor-pointer"
             onClick={() => setActiveTab("home")}
@@ -466,6 +484,7 @@ export default function App() {
                     countdownStr={countdownStr}
                     onTriggerClick={handleTriggerClick}
                     onNavigate={setActiveTab}
+                    onOpenSOS={handleOpenSOS}
                   />
                 )}
                 {activeTab === "garden" && <GardenTab />}
@@ -587,7 +606,7 @@ export default function App() {
         )}
 
         {/* Bottom Navigation */}
-        <nav className="fixed bottom-0 left-0 right-0 z-40 bg-bg-card shadow-[0_-4px_20px_rgba(0,0,0,0.5)] border-none">
+        <nav className="fixed bottom-0 left-0 right-0 z-40 bg-bg-card shadow-[0_-4px_20px_rgba(0,0,0,0.5)] border-none pb-[env(safe-area-inset-bottom)]">
           <div className="flex items-center justify-around px-1 py-1">
             {[
               { id: "home", icon: Shield, label: t("Home", "Главная") },

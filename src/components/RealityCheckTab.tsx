@@ -18,7 +18,6 @@ import { motion, AnimatePresence } from "motion/react";
 import { useTranslation } from "react-i18next";
 import { db, subscribe } from "../utils/db";
 import { RealityCheckCard } from "../types";
-import { processGardenAction } from "../utils/gardenEngine";
 
 export default function RealityCheckTab() {
   const { t } = useTranslation();
@@ -189,15 +188,6 @@ export default function RealityCheckTab() {
               key={card.id}
               className="perspective-1000 cursor-pointer group"
               onClick={() => {
-                if (!isFlipped) {
-                  // Only count when flipping to the truth
-                  const gardenState = db.getGardenState();
-                  const result = processGardenAction(
-                    "reality_check_done",
-                    gardenState,
-                  );
-                  db.updateGardenState(result);
-                }
                 setFlippedCardId(isFlipped ? null : card.id);
               }}
               id={`reality-card-${card.id}`}
@@ -223,10 +213,13 @@ export default function RealityCheckTab() {
                       <button
                         onClick={(e) => {
                           e.stopPropagation();
+                          const ok = window.confirm(t("Delete this card?", "Удалить эту карточку?"));
+                          if (!ok) return;
                           handleDelete(card.id);
                         }}
-                        className="p-1.5 text-text-main/20 hover:text-red-400 hover:bg-red-500/10 rounded-xl transition-colors cursor-pointer"
-                        title="Delete custom card"
+                        className="min-h-[44px] min-w-[44px] flex items-center justify-center text-text-main/40 hover:text-red-400 hover:bg-red-500/10 rounded-xl transition-colors cursor-pointer"
+                        title={t("Delete card", "Удалить карточку")}
+                        aria-label={t("Delete card", "Удалить карточку")}
                       >
                         <Trash2 strokeWidth={1.5} className="w-4 h-4" />
                       </button>

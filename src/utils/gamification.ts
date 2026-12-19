@@ -55,15 +55,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     requirementType: "urge_intercepts",
     requirementValue: 5,
   },
-  {
-    id: "protection_active",
-    title: "Под защитой",
-    description: "Активируйте режим защиты на 24 часа.",
-    icon: "🔒",
-    unlockedAt: null,
-    requirementType: "protection_mode",
-    requirementValue: 24,
-  },
+
 ];
 
 export function checkAchievements(state: GamificationState): Achievement[] {

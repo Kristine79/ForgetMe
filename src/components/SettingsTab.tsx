@@ -22,7 +22,9 @@ import {
   LogIn,
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
-import { db, subscribe } from "../utils/db";
+import { db, subscribe, getAppMode } from "../utils/db";
+import { setAppMode } from "../utils/appMode";
+import { clearDemoCardDb } from "../utils/cardDb";
 import {
   PinSettings,
   ProtectionModeState,
@@ -47,6 +49,7 @@ export default function SettingsTab() {
   const [newTrigUrl, setNewTrigUrl] = useState<string>("");
 
   const [currentTheme, setCurrentTheme] = useState<AppTheme>(db.getTheme());
+  const [appMode, setAppModeState] = useState(getAppMode());
 
   // Protection mode states
   const [protection, setProtection] = useState<ProtectionModeState>({
@@ -162,6 +165,11 @@ export default function SettingsTab() {
   };
 
   const clearProtection = () => {
+    const ok = window.confirm(t(
+      "Turn off pause mode early? Trigger links inside ForgetMe will become active again.",
+      "Отключить режим паузы раньше? Триггерные ссылки внутри ForgetMe снова станут активными."
+    ));
+    if (!ok) return;
     db.setProtectionState(null);
   };
 
@@ -226,6 +234,10 @@ export default function SettingsTab() {
   const handleEnhanceWithAI = async (planId: string) => {
     const plan = savedPlans.find((p) => p.id === planId);
     if (!plan) return;
+    if (getAppMode() === "demo") {
+      setAiError("AI is disabled in Demo Mode.");
+      return;
+    }
 
     setAiGenerating(true);
     setAiError("");
@@ -271,45 +283,150 @@ export default function SettingsTab() {
   };
 
   // Backups
-  const handleExport = () => {
-    const dataStr = db.exportAllData();
-    const dataUri =
-      "data:application/json;charset=utf-8," + encodeURIComponent(dataStr);
-    const exportFileDefaultName = `no_contact_shield_backup_${Date.now()}.json`;
+  const [backupStatus, setBackupStatus] = useState<string>("");
+  const [backupError, setBackupError] = useState<string>("");
+  const [pendingImportJson, setPendingImportJson] = useState<string | null>(null);
+  const [pendingImportName, setPendingImportName] = useState<string>("");
+  const [preRestoreBackupJson, setPreRestoreBackupJson] = useState<string | null>(null);
 
-    const linkElement = document.createElement("a");
-    linkElement.setAttribute("href", dataUri);
-    linkElement.setAttribute("download", exportFileDefaultName);
-    linkElement.click();
+  const downloadJson = (json: string, filename: string) => {
+    const blob = new Blob([json], { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    link.click();
+    URL.revokeObjectURL(url);
   };
 
-  const handleImport = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const fileReader = new FileReader();
-    if (e.target.files && e.target.files[0]) {
-      fileReader.readAsText(e.target.files[0], "UTF-8");
-      fileReader.onload = (event) => {
-        if (event.target?.result) {
-          const success = db.importAllData(event.target.result as string);
-          if (success) {
-            // alert replaced with a simple visual feedback or console log since alert doesn't work in iframes reliably
-            console.log("Local database backup imported successfully!");
-          } else {
-            console.error(
-              "Failed to parse JSON backup. Make sure the file format is valid.",
-            );
-          }
-        }
-      };
+  const handleExport = async () => {
+    setBackupError("");
+    setBackupStatus("");
+    try {
+      const { exportBackup } = await import("../utils/backup");
+      const result = await exportBackup();
+      const warnings: string[] = [];
+      if (result.envelope.manifest.includesLocationData) warnings.push("Backup содержит геоданные (координаты/зоны). Храните файл осторожно.");
+      if (!result.envelope.manifest.includesAudioBlobs) warnings.push(`Аудиоблобов в backup нет (или они не подтверждены). Метаданные аудио сохранятся, но некоторые аудиозаписи могут не восстановиться.${result.envelope.manifest.missingAudioBlobsCount > 0 ? ` Неподтверждённых аудио: ${result.envelope.manifest.missingAudioBlobsCount}.` : ""}`);
+      if (warnings.length > 0) {
+        const ok = window.confirm(`Перед экспортом:\n\n- ${warnings.join("\n- ")}\n\nПродолжить экспорт?`);
+        if (!ok) return;
+      }
+      downloadJson(result.json, result.filename);
+      setBackupStatus("Backup JSON экспортирован.");
+    } catch (error) {
+      setBackupError(error instanceof Error ? error.message : "Не удалось экспортировать backup.");
     }
   };
 
-  const handleWipeData = () => {
+  const handleImport = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    setBackupError("");
+    setBackupStatus("");
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const { parseBackupJson, validateBackupEnvelope } = await import("../utils/backup");
+      const parsed = parseBackupJson(text);
+      if (parsed.errors.length > 0) { setBackupError(parsed.errors.map((err) => err.message).join(" ")); return; }
+      const validation = await validateBackupEnvelope(parsed.data);
+      if (!validation.ok) { setBackupError(validation.errors.map((err) => err.message).join(" ")); return; }
+      setPendingImportJson(text);
+      setPendingImportName(file.name);
+      setPreRestoreBackupJson(null);
+      const warningText = validation.warnings.map((w) => w.message).join(" ");
+      setBackupStatus(`Файл проверен: ${file.name}. ${warningText ? `Предупреждения: ${warningText} ` : ""}Сначала скачайте резервную копию текущего состояния.`);
+    } catch (error) {
+      setBackupError(error instanceof Error ? error.message : "Не удалось прочитать backup файл.");
+    }
+  };
+
+  const handleCreatePreRestoreBackup = async () => {
+    setBackupError("");
+    try {
+      const { exportBackup } = await import("../utils/backup");
+      const result = await exportBackup();
+      downloadJson(result.json, `pre-restore-${result.filename}`);
+      setPreRestoreBackupJson(result.json);
+      setBackupStatus("Резервная копия текущего состояния скачана. Теперь можно выполнить Replace.");
+    } catch (error) {
+      setPreRestoreBackupJson(null);
+      setBackupError(error instanceof Error ? error.message : "Не удалось создать резервную копию. Replace запрещён.");
+    }
+  };
+
+  const handleConfirmReplace = async () => {
+    if (!pendingImportJson) return;
+    if (!preRestoreBackupJson) { setBackupError("Сначала скачайте резервную копию текущего состояния. Replace запрещён без резервной копии."); return; }
+    const ok = window.confirm("Replace полностью заменит текущие локальные данные (localStorage + Dexie) из выбранного backup. Продолжить?");
+    if (!ok) return;
+    setBackupError("");
+    setBackupStatus("Выполняется Replace...");
+    try {
+      const { restoreBackupReplace, parseBackupJson, validateBackupEnvelope } = await import("../utils/backup");
+      const preParsed = parseBackupJson(preRestoreBackupJson);
+      if (preParsed.errors.length > 0) throw new Error("Pre-restore backup повреждён. Replace отменён.");
+      const preValidation = await validateBackupEnvelope(preParsed.data);
+      if (!preValidation.ok) throw new Error("Pre-restore backup не прошёл проверку. Replace отменён.");
+      const report = await restoreBackupReplace(pendingImportJson, { preApplyBackup: preParsed.data as any });
+      if (!report.ok) {
+        setBackupError(report.errors.map((e) => e.message).join(" ") || "Replace завершился ошибкой.");
+        setBackupStatus("");
+        return;
+      }
+      setBackupStatus("Replace выполнен успешно. Перезагрузите страницу, чтобы увидеть обновлённые данные.");
+      setPendingImportJson(null);
+      setPendingImportName("");
+      setPreRestoreBackupJson(null);
+    } catch (error) {
+      setBackupError(error instanceof Error ? error.message : "Replace завершился ошибкой.");
+      setBackupStatus("");
+    }
+  };
+
+
+  const handleToggleDemoMode = () => {
+    const next = appMode === "demo" ? "real" : "demo";
+    const ok = window.confirm(next === "demo"
+      ? "Включить демо-режим? Будут показаны демонстрационные данные. Ваши реальные данные не изменятся."
+      : "Выключить демо-режим и вернуться к реальным данным?");
+    if (!ok) return;
+    setAppMode(next);
+    setAppModeState(next);
+    window.location.reload();
+  };
+
+  const handleResetDemoData = async () => {
+    const ok = window.confirm("Сбросить демо-данные? Будут очищены только демо-данные (localStorage + CardDeckDB_demo). Реальные данные не изменятся.");
+    if (!ok) return;
+    try {
+      db.clearDemoData();
+      await clearDemoCardDb();
+      setAppMode("demo");
+      db.initDemoSeed();
+      setAppModeState("demo");
+      setBackupStatus("Демо-данные сброшены.");
+      setBackupError("");
+      window.location.reload();
+    } catch (error) {
+      setBackupError(error instanceof Error ? error.message : "Не удалось сбросить демо-данные.");
+    }
+  };
+  const handleWipeData = async () => {
     if (!wipeConfirm) {
       setWipeConfirm(true);
       setTimeout(() => setWipeConfirm(false), 3000);
       return;
     }
+    const wasDemo = appMode === "demo";
     db.clearAllData();
+    if (wasDemo) {
+      try { await clearDemoCardDb(); } catch {}
+      setWipeConfirm(false);
+      window.location.reload();
+      return;
+    }
     setWipeConfirm(false);
   };
 
@@ -501,18 +618,46 @@ export default function SettingsTab() {
           </p>
         </div>
 
+        {/* Demo Mode */}
+        <div className="bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5 shadow-xl space-y-4">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <h2 className="text-lg font-display text-text-main leading-[1.35]">{t("Demo mode", "Демо-режим")}</h2>
+              <p className="text-xs text-text-main/40 leading-relaxed mt-1">
+                {appMode === "demo"
+                  ? t("Demo mode is active. Changes do not affect your real data.", "Демонстрационный режим активен. Изменения не затрагивают ваши реальные данные.")
+                  : t("Enable demo mode to explore the app with sample data. Your real data stays unchanged.", "Включите демо-режим, чтобы посмотреть приложение с примерными данными. Ваши реальные данные не изменятся.")}
+              </p>
+            </div>
+            <button
+              onClick={handleToggleDemoMode}
+              className={`px-3 py-1.5 rounded-xl text-sm font-bold transition-all cursor-pointer ${appMode === "demo" ? "bg-amber-500/15 text-amber-300 border border-amber-500/25" : "bg-brand text-white"}`}
+            >
+              {appMode === "demo" ? t("Disable", "Выключить") : t("Enable", "Включить")}
+            </button>
+          </div>
+          {appMode === "demo" && (
+            <button
+              onClick={handleResetDemoData}
+              className="w-full py-2.5 bg-bg-inner hover:bg-bg-inner/80 border border-white/5 rounded-xl text-sm font-bold text-text-main cursor-pointer"
+            >
+              {t("Reset demo data", "Сбросить демо-данные")}
+            </button>
+          )}
+        </div>
+
         {/* 1. Trigger Domain Freeze (Protection Mode) */}
         <div className="bg-bg-card shadow-[4px_4px_10px_rgba(0,0,0,0.5)] rounded-3xl border-none p-5 shadow-xl relative overflow-hidden">
           <div className="flex items-center gap-2 mb-3">
             <Clock strokeWidth={1.5} className="w-5 h-5 text-brand" />
             <h2 className="text-lg font-display text-text-main leading-[1.35]">
-              {t("Trigger link Freeze Mode", "Trigger link Freeze Mode")}
+              {t("In-app pause mode", "Режим паузы в приложении")}
             </h2>
           </div>
           <p className="text-sm text-text-main/50 mb-4 leading-relaxed">
             {t(
-              "Going through a severe relapse craving? Freeze Saved ex-partner profiles. During active Protection Mode, clicking saved triggers inside the app is completely deactivated to protect your boundaries.",
-              "Going through a severe relapse craving? Freeze Saved ex-partner profiles. During active Protection Mode, clicking saved triggers inside the app is completely deactivated to protect your boundaries.",
+              "Need a pause? This mode limits interaction with saved trigger links inside ForgetMe for a selected time. It does not block Instagram, TikTok, browsers, or other apps on your device.",
+              "Нужна пауза? Этот режим на выбранное время ограничивает взаимодействие с сохранёнными триггерными ссылками внутри ForgetMe. Он не блокирует Instagram, TikTok, браузеры и другие приложения на устройстве.",
             )}
           </p>
 
@@ -523,7 +668,7 @@ export default function SettingsTab() {
                 <span className="relative inline-flex rounded-full h-3 w-3 bg-rose-500"></span>
               </span>
               <p className="text-sm text-rose-400 font-bold uppercase tracking-wider">
-                {t("Freeze Lock Active")}
+                {t("Pause mode active", "Режим паузы активен")}
               </p>
               <p className="text-4xl font-black font-mono text-text-main tracking-widest my-2">
                 {countdownStr || "00:00:00"}
@@ -532,13 +677,13 @@ export default function SettingsTab() {
                 onClick={clearProtection}
                 className="mt-2.5 px-3 py-1 bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/20 rounded-xl text-[10px] font-semibold text-rose-300 transition-colors cursor-pointer"
               >
-                {t("Request early deactivate (requires cooling check)")}
+                {t("Turn off pause mode early", "Отключить режим паузы раньше")}
               </button>
             </div>
           ) : (
             <div className="space-y-3">
               <p className="text-sm text-text-main/40 font-semibold">
-                {t("Freeze durations:")}
+                {t("Pause duration (inside ForgetMe):", "Длительность паузы (внутри ForgetMe):")}
               </p>
               <div className="grid grid-cols-3 gap-2">
                 <button
@@ -1096,28 +1241,59 @@ export default function SettingsTab() {
             )}
           </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {/* Export */}
-            <button
-              onClick={handleExport}
-              className="py-3 bg-bg-inner hover:bg-bg-inner/80 border border-white/5 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer text-text-main"
-            >
-              <Download strokeWidth={1.5} className="w-4 h-4 text-brand" />{" "}
-              {t("Export Backup (JSON)")}
-            </button>
+          {appMode === "demo" ? (
+            <div className="rounded-2xl border border-amber-500/20 bg-amber-500/10 p-3">
+              <p className="text-xs text-amber-200 leading-relaxed">
+                Резервное копирование и восстановление доступны в обычном режиме. Демонстрационные данные не входят в вашу резервную копию.
+              </p>
+            </div>
+          ) : (
+            <>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {/* Export */}
+                <button
+                  onClick={handleExport}
+                  className="py-3 bg-bg-inner hover:bg-bg-inner/80 border border-white/5 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer text-text-main"
+                >
+                  <Download strokeWidth={1.5} className="w-4 h-4 text-brand" />{" "}
+                  {t("Export Backup (JSON)")}
+                </button>
 
-            {/* Import */}
-            <label className="py-3 bg-bg-inner hover:bg-bg-inner/80 border border-white/5 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer text-center relative text-text-main">
-              <Upload strokeWidth={1.5} className="w-4 h-4 text-brand" />{" "}
-              {t("Import Backup (JSON)")}
-              <input
-                type="file"
-                accept=".json"
-                onChange={handleImport}
-                className="hidden"
-              />
-            </label>
-          </div>
+                {/* Import */}
+                <label className="py-3 bg-bg-inner hover:bg-bg-inner/80 border border-white/5 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer text-center relative text-text-main">
+                  <Upload strokeWidth={1.5} className="w-4 h-4 text-brand" />{" "}
+                  {t("Import Backup (JSON)")}
+                  <input
+                    type="file"
+                    accept=".json"
+                    onChange={handleImport}
+                    className="hidden"
+                  />
+                </label>
+              </div>
+
+              {(backupStatus || backupError || pendingImportJson) && (
+                <div className="space-y-2 rounded-2xl border border-white/5 bg-bg-inner/40 p-3">
+                  <p className="text-xs text-text-main/60 leading-relaxed">
+                    Экспорт/импорт включает зарегистрированные localStorage keys и Dexie stores. Геоданные экспортируются только в файл и не отправляются автоматически. Аудиометаданные экспортируются; бинарные аудиоблоба могут быть недоступны для восстановления.
+                  </p>
+                  {backupStatus && <p className="text-xs text-brand leading-relaxed">{backupStatus}</p>}
+                  {backupError && <p className="text-xs text-red-400 leading-relaxed">{backupError}</p>}
+                  {pendingImportJson && (
+                    <div className="flex flex-col gap-2">
+                      <p className="text-xs text-text-main/60">Выбран файл для Replace: {pendingImportName}</p>
+                      <button onClick={handleCreatePreRestoreBackup} className="py-2 bg-bg-inner hover:bg-bg-inner/80 border border-white/5 rounded-xl text-xs font-bold text-text-main cursor-pointer">
+                        Скачать резервную копию текущего состояния
+                      </button>
+                      <button onClick={handleConfirmReplace} disabled={!preRestoreBackupJson} className="py-2 bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/20 rounded-xl text-xs font-bold text-amber-300 disabled:opacity-50 cursor-pointer">
+                        Выполнить Replace (только после резервной копии)
+                      </button>
+                    </div>
+                  )}
+                </div>
+              )}
+            </>
+          )}
 
           <div className="pt-2 border-t border-white/5">
             <button
